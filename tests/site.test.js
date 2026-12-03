@@ -142,3 +142,10 @@ test('memory budget: trimmed wall and carousel, shared card size, no extra hero 
   assert.match(js, /data-wall/);
   assert.match(js, /prefersReducedMotion && !heroIdle/);
 });
+
+test('LinkedIn icon links to the founder profile on every page', async () => {
+  for (const page of PAGES) {
+    const html = await read(page);
+    assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="[^"]*LinkedIn" data-social="linkedin" rel="noopener" target="_blank">/, page);
+  }
+});
