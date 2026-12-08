@@ -1,8 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!Assets/)(?!.*\\.(?:css|js|ico|xml|txt|md|json)$).*)",
       "headers": [
         {
           "key": "Vary",

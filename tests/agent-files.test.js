@@ -4,11 +4,13 @@ import { readFile, access } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const SITE = 'https://presageretention.com';
+const SITE = 'https://www.presageretention.com';
 // Map a site URL onto the file Vercel serves for it.
 const fileFor = (url) => {
   const { pathname } = new URL(url);
-  return pathname === '/' ? 'index.html' : pathname.slice(1);
+  if (pathname === '/') return 'index.html';
+  // vercel.json cleanUrls: /privacy is served from privacy.html
+  return /\.[a-z0-9]+$/.test(pathname) ? pathname.slice(1) : `${pathname.slice(1)}.html`;
 };
 
 test('llms.txt follows the llmstxt.org structure and has when-to-use guidance', async () => {
@@ -34,7 +36,7 @@ test('sitemap.xml is a valid urlset listing every indexable page', async () => {
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length, 'every <url> has loc and lastmod');
   const locs = entries.map((e) => e[1]);
-  assert.deepEqual(locs.sort(), [`${SITE}/`, `${SITE}/privacy.html`, `${SITE}/terms.html`]);
+  assert.deepEqual(locs.sort(), [`${SITE}/`, `${SITE}/privacy`, `${SITE}/terms`]);
   for (const [, loc, lastmod] of entries) {
     assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(lastmod)));
@@ -47,7 +49,7 @@ test('robots.txt points to the sitemap', async () => {
 });
 
 test('HTML pages declare canonical URLs and their Markdown alternates', async () => {
-  for (const [file, path] of [['index.html', '/'], ['privacy.html', '/privacy.html'], ['terms.html', '/terms.html']]) {
+  for (const [file, path] of [['index.html', '/'], ['privacy.html', '/privacy'], ['terms.html', '/terms']]) {
     const html = await read(file);
     assert.ok(html.includes(`<link rel="canonical" href="${SITE}${path}">`), file);
     const md = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/)[1];
@@ -58,9 +60,28 @@ test('HTML pages declare canonical URLs and their Markdown alternates', async ()
 test('homepage names the brand with its product in title and structured data', async () => {
   const html = await read('index.html');
   assert.match(html, /<title>Presage Retention \| Email &amp; SMS retention studio for ecommerce brands<\/title>/);
-  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(data.name, 'Presage Retention');
-  assert.equal(data.url, `${SITE}/`);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const site = graph.find((n) => n['@type'] === 'WebSite');
+  const business = graph.find((n) => n['@type'] === 'ProfessionalService');
+  assert.equal(site.name, 'Presage Retention');
+  assert.equal(business.name, 'Presage Retention');
+  assert.equal(business.url, `${SITE}/`);
+  // the logo Google shows must be visible on white: the dark square icon, not the white wordmark
+  assert.equal(business.logo.url, `${SITE}/Assets/icon-192.png`);
+  // site navigation lists the homepage sections plus both legal pages
+  const nav = graph.find((n) => n['@type'] === 'ItemList').itemListElement.map((i) => i.url);
+  for (const url of [`${SITE}/#first-60-days`, `${SITE}/#faqs`, `${SITE}/privacy`, `${SITE}/terms`]) assert.ok(nav.includes(url), url);
+});
+
+test('privacy and terms pages carry their own titles, breadcrumbs and clean canonical URLs', async () => {
+  for (const [file, slug, title] of [['privacy.html', 'privacy', 'Privacy Policy'], ['terms.html', 'terms', 'Terms &amp; Conditions']]) {
+    const html = await read(file);
+    assert.ok(html.includes(`<title>${title} | Presage Retention</title>`), file);
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE}/${slug}">`), file);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(crumbs.map((c) => c.item), [`${SITE}/`, `${SITE}/${slug}`]);
+  }
 });
 
 test('static 404 page links to the sitemap and llms.txt with root-relative assets', async () => {
@@ -73,6 +94,11 @@ test('static 404 page links to the sitemap and llms.txt with root-relative asset
 
 test('vercel.json is valid and sends Vary: Accept', async () => {
   const config = JSON.parse(await read('vercel.json'));
-  const all = config.headers.find((h) => h.source === '/(.*)');
-  assert.deepEqual(all.headers, [{ key: 'Vary', value: 'Accept' }]);
+  const pages = config.headers.find((h) => h.headers.some((x) => x.key === 'Vary'));
+  assert.deepEqual(pages.headers, [{ key: 'Vary', value: 'Accept' }]);
+  // pages vary by Accept (Markdown negotiation); assets do not
+  const re = new RegExp(`^${pages.source}$`);
+  for (const p of ['/', '/privacy', '/terms', '/missing-page']) assert.ok(re.test(p), p);
+  for (const p of ['/Assets/wall-1.avif', '/styles.css', '/script.js', '/sitemap.xml', '/llms.txt', '/index.md']) assert.ok(!re.test(p), p);
+  assert.equal(config.cleanUrls, true);
 });

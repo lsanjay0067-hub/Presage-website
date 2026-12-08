@@ -22,7 +22,7 @@ beforeEach(() => {
 afterEach(() => { globalThis.fetch = realFetch; });
 
 const request = (path, accept, method = 'GET') =>
-  new Request(`https://presageretention.com${path}`, { method, headers: accept ? { accept } : {} });
+  new Request(`https://www.presageretention.com${path}`, { method, headers: accept ? { accept } : {} });
 
 test('homepage returns Markdown for Accept: text/markdown', async () => {
   const res = await middleware(request('/', 'text/markdown'));
@@ -78,8 +78,8 @@ test('unknown paths return a Markdown 404 that links to llms.txt and the sitemap
     const body = await res.text();
     assert.ok(body.length >= 20);
     assert.match(body, /^# 404/);
-    assert.match(body, /https:\/\/presageretention\.com\/llms\.txt/);
-    assert.match(body, /https:\/\/presageretention\.com\/sitemap\.xml/);
+    assert.match(body, /https:\/\/www\.presageretention\.com\/llms\.txt/);
+    assert.match(body, /https:\/\/www\.presageretention\.com\/sitemap\.xml/);
   }
   assert.deepEqual(fetched, []);
 });

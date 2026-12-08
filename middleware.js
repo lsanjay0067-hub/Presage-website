@@ -2,7 +2,7 @@
 // `Accept: text/markdown` (https://acceptmarkdown.com). Browsers and anything
 // else that prefers HTML fall through to the static site untouched.
 
-const SITE = 'https://presageretention.com';
+const SITE = 'https://www.presageretention.com';
 
 // Page path -> Markdown mirror shipped alongside the HTML.
 export const MARKDOWN_PAGES = {
