@@ -59,7 +59,7 @@ test('HTML pages declare canonical URLs and their Markdown alternates', async ()
 
 test('homepage names the brand with its product in title and structured data', async () => {
   const html = await read('index.html');
-  assert.match(html, /<title>Presage Retention \| Email &amp; SMS retention studio for ecommerce brands<\/title>/);
+  assert.match(html, /<title>Presage Retention \| Email &amp; SMS Retention Studio for Ecommerce<\/title>/);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const site = graph.find((n) => n['@type'] === 'WebSite');
   const business = graph.find((n) => n['@type'] === 'ProfessionalService');
@@ -101,4 +101,33 @@ test('vercel.json is valid and sends Vary: Accept', async () => {
   for (const p of ['/', '/privacy', '/terms', '/missing-page']) assert.ok(re.test(p), p);
   for (const p of ['/Assets/wall-1.avif', '/styles.css', '/script.js', '/sitemap.xml', '/llms.txt', '/index.md']) assert.ok(!re.test(p), p);
   assert.equal(config.cleanUrls, true);
+});
+
+test('SEO/AEO: titles and descriptions fit search snippets on every page', async () => {
+  for (const slug of ['index', 'process', 'services', 'work-with-us', 'security', 'privacy', 'terms']) {
+    const html = await read(`${slug}.html`);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
+    const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(title.length <= 65, `${slug} title ${title.length}`);
+    assert.ok(desc.length >= 70 && desc.length <= 160, `${slug} description ${desc.length}`);
+    assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.presageretention\.com\/[^"]*">/);
+    assert.match(html, /<meta name="twitter:title" content="/);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const page = graph.find((n) => ['WebPage', 'ContactPage'].includes(n['@type']));
+    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/, slug);
+  }
+});
+
+test('AEO: founder entity, process steps, crawler files', async () => {
+  const graph = JSON.parse((await read('index.html')).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const person = graph.find((n) => n['@type'] === 'Person');
+  assert.equal(person.name, 'Sanjay Tamang');
+  assert.equal(graph.find((n) => n['@type'] === 'ProfessionalService').founder['@id'], person['@id']);
+  const proc = JSON.parse((await read('process.html')).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(proc.find((n) => n['@type'] === 'HowTo').step.length, 5);
+  const robots = await read('robots.txt');
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`^User-agent: ${bot}$`, 'm'));
+  const full = await read('llms-full.txt');
+  for (const slug of ['services', 'process', 'work-with-us', 'security', 'privacy', 'terms']) assert.ok(full.includes(`${SITE}/${slug}"`), slug);
+  assert.match(await read('llms.txt'), /llms-full\.txt/);
 });
