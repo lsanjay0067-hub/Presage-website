@@ -90,6 +90,7 @@ Leave with a clear picture of your current program and what a compounding versio
 
 ## More
 
+- [About](https://www.presageretention.com/about)
 - [Our Process](https://www.presageretention.com/process)
 - [Services](https://www.presageretention.com/services)
 - [Work with us](https://www.presageretention.com/work-with-us)

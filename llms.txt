@@ -4,6 +4,18 @@
 
 Every page on this site is also available as Markdown: send `Accept: text/markdown`, or append `.md` to the page path (for example `/index.md`).
 
+## Presage Retention at a glance
+
+- **What it is:** A brand-focused retention studio for ecommerce brands that uses email as a brand channel.
+- **What it builds:** Email flows and campaigns, with SMS alongside, that carry a brand's story and turn it into repeat purchases and customer lifetime value.
+- **Platforms:** Klaviyo and Shopify. Presage is a Klaviyo partner and a Shopify partner.
+- **Who it works with:** Ecommerce brands worldwide, typically doing one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model.
+- **How it works:** The Audit, the Architecture, then monthly Compounding, starting with a structured first 60 days.
+- **Who does the work:** The founder, Sanjay Tamang, builds and runs every program. The roster is capped so each brand gets depth.
+- **How it is measured:** Revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value, not sends or hours.
+- **Ownership:** Brands keep their accounts, data, flows, templates, segments and copy.
+- **Engagement:** A flat monthly retainer agreed before work starts; a 90-day initial period, then month to month.
+
 ## What Presage is
 
 - **Brand-focused retention.** Presage treats email as a brand channel, not a discount channel. Every flow and campaign carries the story the brand's customers stay for, so buyers come back because of the brand, not because of a code.
@@ -48,6 +60,7 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 ## Pages
 
 - [Home](https://www.presageretention.com/index.md): services, the first 60 days, the Audit / Architecture / Compounding process, results, and FAQ.
+- [About](https://www.presageretention.com/about.md): who Presage Retention is, at a glance, and why it treats email as a brand channel.
 - [Our Process](https://www.presageretention.com/process.md): the first 60 days and the three phases that follow.
 - [Services](https://www.presageretention.com/services.md): what is included, the customer journey built, how engagements work, and who it is for.
 - [Work with us](https://www.presageretention.com/work-with-us.md): how to book the free call and what happens next.

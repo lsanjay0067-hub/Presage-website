@@ -9,6 +9,8 @@ export const MARKDOWN_PAGES = {
   '/': '/index.md',
   '/index': '/index.md',
   '/index.html': '/index.md',
+  '/about': '/about.md',
+  '/about.html': '/about.md',
   '/process': '/process.md',
   '/process.html': '/process.md',
   '/services': '/services.md',

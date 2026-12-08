@@ -1691,6 +1691,56 @@ p {
   color: var(--green);
 }
 
+.about-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.about-fact {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.4fr) 1fr;
+  gap: 18px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  background: var(--surface-1);
+}
+
+.about-fact dt {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.about-fact dd {
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.about-copy h2 {
+  margin: 40px 0 12px;
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+
+.about-copy p {
+  color: #d0d0d0;
+  line-height: 1.75;
+}
+
+.about-copy a {
+  color: var(--green);
+}
+
+@media (max-width: 540px) {
+  .about-fact {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
 /* ---------- legal pages ---------- */
 
 .legal-page {

@@ -36,7 +36,7 @@ test('sitemap.xml is a valid urlset listing every indexable page', async () => {
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length, 'every <url> has loc and lastmod');
   const locs = entries.map((e) => e[1]);
-  assert.deepEqual(locs.sort(), ['/', '/privacy', '/process', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
+  assert.deepEqual(locs.sort(), ['/', '/about', '/privacy', '/process', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
   for (const [, loc, lastmod] of entries) {
     assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(lastmod)));
@@ -104,7 +104,7 @@ test('vercel.json is valid and sends Vary: Accept', async () => {
 });
 
 test('SEO/AEO: titles and descriptions fit search snippets on every page', async () => {
-  for (const slug of ['index', 'process', 'services', 'work-with-us', 'security', 'privacy', 'terms']) {
+  for (const slug of ['index', 'about', 'process', 'services', 'work-with-us', 'security', 'privacy', 'terms']) {
     const html = await read(`${slug}.html`);
     const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
     const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
@@ -113,7 +113,7 @@ test('SEO/AEO: titles and descriptions fit search snippets on every page', async
     assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.presageretention\.com\/[^"]*">/);
     assert.match(html, /<meta name="twitter:title" content="/);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    const page = graph.find((n) => ['WebPage', 'ContactPage'].includes(n['@type']));
+    const page = graph.find((n) => ['WebPage', 'ContactPage', 'AboutPage'].includes(n['@type']));
     assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/, slug);
   }
 });
@@ -128,6 +128,6 @@ test('AEO: founder entity, process steps, crawler files', async () => {
   const robots = await read('robots.txt');
   for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) assert.match(robots, new RegExp(`^User-agent: ${bot}$`, 'm'));
   const full = await read('llms-full.txt');
-  for (const slug of ['services', 'process', 'work-with-us', 'security', 'privacy', 'terms']) assert.ok(full.includes(`${SITE}/${slug}"`), slug);
+  for (const slug of ['about', 'services', 'process', 'work-with-us', 'security', 'privacy', 'terms']) assert.ok(full.includes(`${SITE}/${slug}"`), slug);
   assert.match(await read('llms.txt'), /llms-full\.txt/);
 });
