@@ -212,3 +212,14 @@ test('about page gives answer engines a complete, location-free description', as
   assert.equal(graph.find((n) => n['@type'] === 'ProfessionalService').areaServed, 'Worldwide');
   assert.match(await read('llms.txt'), /## Presage Retention at a glance/);
 });
+
+test('homepage defers the carousel and loads only the hero columns it shows', async () => {
+  const html = await read('index.html');
+  const strip = html.match(/<div class="strip-track">([\s\S]*?)<\/div>/)[1];
+  assert.equal((strip.match(/ data-src="Assets\/email-\d\d\.webp"/g) || []).length, 15);
+  assert.equal((strip.match(/<source data-srcset="Assets\/email-\d\d\.avif"/g) || []).length, 15);
+  assert.ok(!/<img src="Assets\/email-/.test(strip), 'no carousel image is fetched with the first load');
+  const js = await read('script.js');
+  assert.match(js, /ensureImages\(cols\)/);
+  assert.match(js, /requestIdleCallback/);
+});
