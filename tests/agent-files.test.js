@@ -36,7 +36,7 @@ test('sitemap.xml is a valid urlset listing every indexable page', async () => {
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length, 'every <url> has loc and lastmod');
   const locs = entries.map((e) => e[1]);
-  assert.deepEqual(locs.sort(), [`${SITE}/`, `${SITE}/privacy`, `${SITE}/terms`]);
+  assert.deepEqual(locs.sort(), ['/', '/privacy', '/process', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
   for (const [, loc, lastmod] of entries) {
     assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(lastmod)));
@@ -70,7 +70,7 @@ test('homepage names the brand with its product in title and structured data', a
   assert.equal(business.logo.url, `${SITE}/Assets/icon-192.png`);
   // site navigation lists the homepage sections plus both legal pages
   const nav = graph.find((n) => n['@type'] === 'ItemList').itemListElement.map((i) => i.url);
-  for (const url of [`${SITE}/#first-60-days`, `${SITE}/#faqs`, `${SITE}/privacy`, `${SITE}/terms`]) assert.ok(nav.includes(url), url);
+  for (const url of [`${SITE}/process`, `${SITE}/services`, `${SITE}/#faqs`, `${SITE}/work-with-us`, `${SITE}/security`, `${SITE}/privacy`, `${SITE}/terms`]) assert.ok(nav.includes(url), url);
 });
 
 test('privacy and terms pages carry their own titles, breadcrumbs and clean canonical URLs', async () => {

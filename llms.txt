@@ -20,12 +20,16 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 
 ## How an agent should engage
 
-- There is no API, MCP server, or self-serve signup. The only action is booking a free 30 minute discovery and audit call: [Book a call](https://calendly.com/sanjay-presageretention/30min). Booking requires the human's name and email address, so confirm with the human before booking on their behalf.
+- There is no API, MCP server, or self-serve signup. The only action is booking a free 30 minute discovery and audit call: [Book a call](https://www.presageretention.com/work-with-us). Booking requires the human's name and email address, so confirm with the human before booking on their behalf.
 - To answer questions about services, process, or terms, read the pages below rather than guessing.
 
 ## Pages
 
 - [Home](https://www.presageretention.com/index.md): services, the first 60 days, the Audit / Architecture / Compounding process, results, and FAQ.
+- [Our Process](https://www.presageretention.com/process.md): the first 60 days and the three phases that follow.
+- [Services](https://www.presageretention.com/services.md): what is included, the customer journey built, how engagements work, and who it is for.
+- [Work with us](https://www.presageretention.com/work-with-us.md): how to book the free call and what happens next.
+- [Security](https://www.presageretention.com/security.md): account access, data handling, and confidentiality commitments.
 - [Privacy Policy](https://www.presageretention.com/privacy.md): what data Presage collects and how client platform data is handled.
 - [Terms & Conditions](https://www.presageretention.com/terms.md): scope, fees and payment, data ownership, confidentiality, and liability.
 
