@@ -180,3 +180,13 @@ test('LinkedIn icon links to the founder profile on every page', async () => {
     assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="[^"]*LinkedIn" data-social="linkedin" rel="noopener" target="_blank">/, page);
   }
 });
+
+test('no business location is revealed anywhere on the site', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const files = (await readdir(root)).filter((f) => /\.(html|md|txt|xml|json|js|css)$/.test(f));
+  const banned = /kathmandu|nepal|asia\/kathmandu|\+977|addressLocality|addressCountry|"geo"|latitude|longitude/i;
+  for (const f of files) assert.ok(!banned.test(await read(f)), `${f} mentions a location`);
+  // images carry no location metadata either
+  const og = await readFile(new URL('Assets/og-image.jpg', root));
+  assert.ok(!og.includes('GPS') && !og.includes('Exif'), 'og-image has no EXIF');
+});
