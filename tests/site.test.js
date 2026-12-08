@@ -59,15 +59,18 @@ test('footer closes with the oversized wordmark below the legal row', async () =
   }
 });
 
-test('homepage has eight FAQs mirrored in FAQPage structured data', async () => {
+test('homepage FAQs lead with what Presage is, mirrored in FAQPage structured data', async () => {
   const html = await read('index.html');
   const questions = [...html.matchAll(/<button class="faq-question"[^>]*>\s*<span[^>]*><\/span>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.equal(questions.length, 8);
+  assert.equal(questions.length, 10);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = blocks.find((b) => b['@type'] === 'FAQPage');
   assert.ok(faq, 'FAQPage JSON-LD present');
   const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
   assert.deepEqual(faq.mainEntity.map((q) => q.name), questions.map(decode));
+  assert.equal(questions[0], 'What is Presage Retention?');
+  assert.equal(questions[1], 'How do you work with brands over the long term?');
+  assert.ok(questions.indexOf('How does pricing work?') > 4, 'pricing is not near the top');
 });
 
 test('hero: headline, normal-case note, and partner logos under it', async () => {
@@ -176,4 +179,14 @@ test('LinkedIn icon links to the founder profile on every page', async () => {
     const html = await read(page);
     assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="[^"]*LinkedIn" data-social="linkedin" rel="noopener" target="_blank">/, page);
   }
+});
+
+test('no business location is revealed anywhere on the site', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const files = (await readdir(root)).filter((f) => /\.(html|md|txt|xml|json|js|css)$/.test(f));
+  const banned = /kathmandu|nepal|asia\/kathmandu|\+977|addressLocality|addressCountry|"geo"|latitude|longitude/i;
+  for (const f of files) assert.ok(!banned.test(await read(f)), `${f} mentions a location`);
+  // images carry no location metadata either
+  const og = await readFile(new URL('Assets/og-image.jpg', root));
+  assert.ok(!og.includes('GPS') && !og.includes('Exif'), 'og-image has no EXIF');
 });

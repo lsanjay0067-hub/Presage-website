@@ -1,9 +1,9 @@
-# Presage Retention: email and SMS retention studio for ecommerce brands
+# Presage Retention: brand-focused email retention for ecommerce brands
 
-> Presage is an email and SMS retention studio for ecommerce brands. We turn product into rituals with on-brand emails that grow lifetime value and repeat purchases.
+> Presage Retention is a brand-focused retention studio for ecommerce brands that uses email as a brand channel. It builds and runs the email flows and campaigns, on platforms like Klaviyo and Shopify (with SMS alongside), that carry a brand's story to its customers and turn it into repeat purchases and customer lifetime value, so retention compounds over time. It is a done-for-you service run by the founder, not software or an API.
 
 Website: https://www.presageretention.com/
-Book a free audit call: https://calendly.com/sanjay-presageretention/30min
+Book a free audit call: https://www.presageretention.com/work-with-us
 Agent guide: https://www.presageretention.com/llms.txt
 
 ## Product into rituals with emails as brand channel
@@ -42,33 +42,41 @@ Klaviyo partner and Shopify partner.
 
 ## FAQ
 
+### What is Presage Retention?
+
+Presage Retention is a brand-focused retention studio for ecommerce brands that uses email as a brand channel. We build the email flows and campaigns, on platforms like Klaviyo and Shopify, that carry a brand's story to its customers and turn it into repeat purchases and lifetime value, so retention compounds instead of fading the moment a discount code expires.
+
+### How do you work with brands over the long term?
+
+Every brand starts with the Audit, which ranks every gap in its brand, deliverability, data and core flows by impact on repeat revenue. The Architecture then rebuilds the flows that carry the revenue floor and sets the narrative, segmentation and campaign foundations. From there the program compounds: every month we improve the system and measure revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value, with the founder running the work and a capped roster so each brand gets depth.
+
 ### What does Presage take off our plate?
 
 The whole email and SMS channel, end to end: strategy, flow architecture, campaign design and copy, segmentation, deliverability, and reporting. Your team stays focused on product and growth while retention runs as its own system.
-
-### Is my brand the right fit for Presage?
-
-The best fit is an ecommerce brand doing roughly one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. If you are close to that, the free audit call will tell us both quickly whether it makes sense.
 
 ### Will you rebuild our Klaviyo flows?
 
 Only where it pays. The Audit reads your brand, revenue mix, deliverability, data health, and twelve core flows, then ranks every gap by its impact on repeat revenue and lifetime value. We rebuild the flows that carry the revenue floor and keep what is already working.
 
-### How does pricing work?
+### Is my brand the right fit for Presage?
 
-One flat monthly retainer, set by the size and scope of your program and agreed before any work starts. It covers strategy, flows, campaigns, design, and reporting, and the program is measured on revenue, not sends or hours.
+The best fit is an ecommerce brand doing roughly one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. If you are close to that, the free audit call will tell us both quickly whether it makes sense.
+
+### Who actually works on our account?
+
+The founder. Every program is built and run by the founder and never handed to a junior. The client roster is capped so the work stays deep.
 
 ### How soon will our email revenue lift?
 
 Rebuilt welcome, cart, and post-purchase flows can move revenue within weeks. The deeper lifetime-value effect, from repeat purchase rate and cohort value, builds over the following quarters.
 
+### How does pricing work?
+
+One flat monthly retainer, set by the size and scope of your program and agreed before any work starts. It covers strategy, flows, campaigns, design, and reporting, and the program is measured on revenue, not sends or hours.
+
 ### Are we locked into a long contract?
 
 No long lock-in. The first ninety days give the flows and the initial narrative arc time to prove out. After that the engagement runs month to month, and either side can end it with thirty days' written notice.
-
-### Who actually works on our account?
-
-The founder. Every program is built and run by the founder and never handed to a junior. The client roster is capped so the work stays deep.
 
 ### Do we keep our accounts and data?
 
