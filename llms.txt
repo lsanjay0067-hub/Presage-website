@@ -35,5 +35,7 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 
 ## Optional
 
+- [Full text of every page](https://www.presageretention.com/llms-full.txt): all pages above in one file
+
 - [Sitemap](https://www.presageretention.com/sitemap.xml)
 - [Instagram](https://www.instagram.com/presage.retention)
