@@ -25,11 +25,11 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 
 ## Pages
 
-- [Home](https://presageretention.com/index.md): services, the first 60 days, the Audit / Architecture / Compounding process, results, and FAQ.
-- [Privacy Policy](https://presageretention.com/privacy.md): what data Presage collects and how client platform data is handled.
-- [Terms & Conditions](https://presageretention.com/terms.md): scope, fees and payment, data ownership, confidentiality, and liability.
+- [Home](https://www.presageretention.com/index.md): services, the first 60 days, the Audit / Architecture / Compounding process, results, and FAQ.
+- [Privacy Policy](https://www.presageretention.com/privacy.md): what data Presage collects and how client platform data is handled.
+- [Terms & Conditions](https://www.presageretention.com/terms.md): scope, fees and payment, data ownership, confidentiality, and liability.
 
 ## Optional
 
-- [Sitemap](https://presageretention.com/sitemap.xml)
+- [Sitemap](https://www.presageretention.com/sitemap.xml)
 - [Instagram](https://www.instagram.com/presage.retention)

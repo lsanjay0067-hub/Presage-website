@@ -68,7 +68,7 @@ test('Calendly is not loaded up front; script.js loads it on demand', async () =
 
 test('every image the homepage references exists', async () => {
   const html = await read('index.html');
-  const srcs = new Set([...html.matchAll(/(?:src|href)="\.?\/?(Assets\/[^"]+)"/g)].map((m) => m[1]));
+  const srcs = new Set([...html.matchAll(/(?:src|href|srcset)="\.?\/?(Assets\/[^"]+)"/g)].map((m) => m[1]));
   assert.ok(srcs.size > 10);
   for (const src of srcs) await access(new URL(src, root));
 });
@@ -124,12 +124,16 @@ test('email carousel starts right below the hero with no top padding', async () 
 
 test('memory budget: trimmed wall and carousel, shared card size, no extra hero layers', async () => {
   const html = await read('index.html');
-  const wall = html.match(/<canvas class="hero-wall" aria-hidden="true" data-wall data-srcs="([^"]+)" data-atmos="Assets\/hero-atmos\.webp"><\/canvas>/);
+  const wall = html.match(/<canvas class="hero-wall" aria-hidden="true" data-wall data-srcs="([^"]+)" data-atmos="Assets\/hero-atmos"><\/canvas>/);
   assert.ok(wall, 'hero wall is a canvas');
   const srcs = wall[1].split(' ');
   assert.equal(srcs.length, 5);
-  for (const src of srcs) await access(new URL(src, root));
-  assert.ok(!html.includes('hero-col') && !html.includes('hero-overlay') && !html.includes('hero-atmos"'));
+  for (const src of [...srcs, 'Assets/hero-atmos']) {
+    // AVIF first, WebP fallback: both must exist
+    await access(new URL(`${src}.avif`, root));
+    await access(new URL(`${src}.webp`, root));
+  }
+  assert.ok(!html.includes('hero-col') && !html.includes('hero-overlay') && !html.includes('class="hero-atmos'));
   const strip = html.match(/<div class="strip-track">([\s\S]*?)<\/div>/)[1];
   assert.equal((strip.match(/<img /g) || []).length, 15);
   const css = await read('styles.css');

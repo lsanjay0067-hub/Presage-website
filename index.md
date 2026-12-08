@@ -2,9 +2,9 @@
 
 > Presage is an email and SMS retention studio for ecommerce brands. We turn product into rituals with on-brand emails that grow lifetime value and repeat purchases.
 
-Website: https://presageretention.com/
+Website: https://www.presageretention.com/
 Book a free audit call: https://calendly.com/sanjay-presageretention/30min
-Agent guide: https://presageretention.com/llms.txt
+Agent guide: https://www.presageretention.com/llms.txt
 
 ## Product into rituals with emails as brand channel
 
@@ -82,6 +82,6 @@ Leave with a clear picture of your current program and what a compounding versio
 
 ## More
 
-- [Privacy Policy](https://presageretention.com/privacy.html)
-- [Terms & Conditions](https://presageretention.com/terms.html)
+- [Privacy Policy](https://www.presageretention.com/privacy)
+- [Terms & Conditions](https://www.presageretention.com/terms)
 - [Instagram](https://www.instagram.com/presage.retention)

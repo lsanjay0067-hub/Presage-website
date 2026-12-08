@@ -59,18 +59,21 @@ if (wall && wall.getContext) {
   const SRC_W = 340; // stitched column image width in px
   const ALPHA = 0.28;
   const MAX_PIXELS = 2e6;
-  const images = wall.dataset.srcs.split(" ").map((src, i) => {
+  // Each source is given without an extension: AVIF first (about half the
+  // bytes), falling back to WebP on browsers that cannot decode AVIF.
+  const loadImage = (base, high) => {
     const img = new Image();
     img.decoding = "async";
-    if (i < 2) img.fetchPriority = "high";
+    if (high) img.fetchPriority = "high";
     img.onload = () => { img.ready = true; wallKick(true); };
-    img.src = src;
+    img.onerror = () => {
+      if (img.src.endsWith(".avif")) img.src = `${base}.webp`;
+    };
+    img.src = `${base}.avif`;
     return img;
-  });
-  const atmos = new Image();
-  atmos.decoding = "async";
-  atmos.onload = () => { atmos.ready = true; wallKick(true); };
-  atmos.src = wall.dataset.atmos;
+  };
+  const images = wall.dataset.srcs.split(" ").map((base, i) => loadImage(base, i < 2));
+  const atmos = loadImage(wall.dataset.atmos, false);
 
   // Fine static grain: a small tile of white specks with random alpha.
   const grainTile = document.createElement("canvas");

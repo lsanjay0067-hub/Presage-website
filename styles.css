@@ -643,7 +643,6 @@ p {
   box-shadow: 0 0 12px rgba(189, 247, 184, 0.6);
   transform: scaleY(0);
   transform-origin: top;
-  will-change: transform;
 }
 
 .days-step {
@@ -736,8 +735,11 @@ p {
   animation: logos-scroll var(--logos-time, 30s) linear infinite;
 }
 
-.hero.is-idle .hero-logos-track {
-  animation-play-state: paused;
+/* Off-screen, drop the animation rather than pause it: a paused animation
+   still keeps its own pre-drawn layer in memory. */
+.hero.is-idle .hero-logos-track,
+.hero.is-idle .hero-badge strong::after {
+  animation: none;
 }
 
 .hero-logos img {
@@ -1226,7 +1228,7 @@ p {
 }
 
 .proof-section:not(.is-near) .quote-card {
-  animation-play-state: paused;
+  animation: none;
 }
 
 @keyframes quote-float {
