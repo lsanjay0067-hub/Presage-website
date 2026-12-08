@@ -4,7 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html'];
+const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html', 'about.html'];
 
 test('every page links the dark search icons, and the files exist', async () => {
   for (const page of PAGES) {
@@ -22,7 +22,7 @@ test('every page shares the header and footer that link the real pages', async (
     const nav = html.match(/<div class="nav-links">([\s\S]*?)<\/div>/)[1];
     for (const href of ['/process', '/services', '/#results', '/#faqs']) assert.ok(nav.includes(`href="${href}"`), `${page} nav ${href}`);
     const footer = html.slice(html.indexOf('<footer'));
-    for (const href of ['/process', '/services', '/work-with-us', '/privacy', '/terms', '/security']) assert.ok(footer.includes(`href="${href}"`), `${page} footer ${href}`);
+    for (const href of ['/about', '/process', '/services', '/work-with-us', '/privacy', '/terms', '/security']) assert.ok(footer.includes(`href="${href}"`), `${page} footer ${href}`);
     // booking buttons point at the booking page, never at a same-page anchor
     for (const m of html.matchAll(/class="[^"]*js-cta[^"]*" href="([^"]+)"/g)) assert.equal(m[1], '/work-with-us', page);
   }
@@ -31,7 +31,7 @@ test('every page shares the header and footer that link the real pages', async (
 test('new pages: own title, description, canonical, breadcrumb and Markdown mirror', async () => {
   const SITE = 'https://www.presageretention.com';
   const titles = new Set();
-  for (const slug of ['process', 'services', 'work-with-us', 'security']) {
+  for (const slug of ['about', 'process', 'services', 'work-with-us', 'security']) {
     const html = await read(`${slug}.html`);
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
     assert.match(title, /\| Presage Retention$/, slug);
@@ -200,4 +200,15 @@ test('no business location is revealed anywhere on the site', async () => {
   // images carry no location metadata either
   const og = await readFile(new URL('Assets/og-image.jpg', root));
   assert.ok(!og.includes('GPS') && !og.includes('Exif'), 'og-image has no EXIF');
+});
+
+test('about page gives answer engines a complete, location-free description', async () => {
+  const html = await read('about.html');
+  assert.match(html, /<h1>About Presage Retention<\/h1>/);
+  const facts = [...html.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]);
+  for (const f of ['What it is', 'What it builds', 'Platforms', 'Who it works with', 'How it works', 'Who does the work']) assert.ok(facts.includes(f), f);
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find((n) => n['@type'] === 'AboutPage').mainEntity['@id'], 'https://www.presageretention.com/#business');
+  assert.equal(graph.find((n) => n['@type'] === 'ProfessionalService').areaServed, 'Worldwide');
+  assert.match(await read('llms.txt'), /## Presage Retention at a glance/);
 });
