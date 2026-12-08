@@ -174,10 +174,21 @@ test('memory budget: trimmed wall and carousel, shared card size, no extra hero 
   assert.match(js, /prefersReducedMotion && !heroIdle/);
 });
 
-test('LinkedIn icon links to the founder profile on every page', async () => {
+test('social profiles are visible links only, never claimed as the same entity', async () => {
   for (const page of PAGES) {
     const html = await read(page);
-    assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="[^"]*LinkedIn" data-social="linkedin" rel="noopener" target="_blank">/, page);
+    // footer icons stay for visitors, but crawlers are told not to follow them
+    assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="LinkedIn" data-social="linkedin" rel="nofollow noopener noreferrer" target="_blank">/, page);
+    assert.match(html, /<a href="https:\/\/www\.instagram\.com\/presage\.retention" aria-label="Instagram" data-social="instagram" rel="nofollow noopener noreferrer" target="_blank">/, page);
+    // no rel="me" and no JSON-LD sameAs, so search and AI engines do not merge
+    // profile details (such as a location) into the Presage business entity
+    assert.ok(!html.includes('rel="me"'), page);
+    for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.ok(!block[1].includes('sameAs'), `${page} JSON-LD sameAs`);
+    }
+  }
+  for (const f of ['llms.txt', 'llms-full.txt', 'index.md']) {
+    assert.ok(!/instagram\.com|linkedin\.com/.test(await read(f)), f);
   }
 });
 

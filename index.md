@@ -96,4 +96,3 @@ Leave with a clear picture of your current program and what a compounding versio
 - [Security](https://www.presageretention.com/security)
 - [Privacy Policy](https://www.presageretention.com/privacy)
 - [Terms & Conditions](https://www.presageretention.com/terms)
-- [Instagram](https://www.instagram.com/presage.retention)
