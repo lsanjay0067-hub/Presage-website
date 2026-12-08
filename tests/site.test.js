@@ -59,15 +59,18 @@ test('footer closes with the oversized wordmark below the legal row', async () =
   }
 });
 
-test('homepage has eight FAQs mirrored in FAQPage structured data', async () => {
+test('homepage FAQs lead with what Presage is, mirrored in FAQPage structured data', async () => {
   const html = await read('index.html');
   const questions = [...html.matchAll(/<button class="faq-question"[^>]*>\s*<span[^>]*><\/span>\s*<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.equal(questions.length, 8);
+  assert.equal(questions.length, 10);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = blocks.find((b) => b['@type'] === 'FAQPage');
   assert.ok(faq, 'FAQPage JSON-LD present');
   const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&');
   assert.deepEqual(faq.mainEntity.map((q) => q.name), questions.map(decode));
+  assert.equal(questions[0], 'What is Presage Retention?');
+  assert.equal(questions[1], 'How do you work with brands over the long term?');
+  assert.ok(questions.indexOf('How does pricing work?') > 4, 'pricing is not near the top');
 });
 
 test('hero: headline, normal-case note, and partner logos under it', async () => {
