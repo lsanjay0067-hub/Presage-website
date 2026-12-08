@@ -67,7 +67,13 @@ if (wall && wall.getContext) {
     img.src = `${base}.avif`;
     return img;
   };
-  const images = wall.dataset.srcs.split(" ").map((base, i) => loadImage(base, i < 2));
+  // Only the columns on screen are downloaded: phones show two of the five,
+  // so they skip three images. More load if the window widens.
+  const sources = wall.dataset.srcs.split(" ");
+  const images = [];
+  const ensureImages = (count) => {
+    for (let i = images.length; i < Math.min(count, sources.length); i += 1) images.push(loadImage(sources[i], i < 2));
+  };
   const atmos = loadImage(wall.dataset.atmos, false);
 
   // Fine static grain: a small tile of white specks with random alpha.
@@ -88,6 +94,7 @@ if (wall && wall.getContext) {
   const measure = () => {
     const root = getComputedStyle(document.documentElement);
     cols = parseInt(root.getPropertyValue("--wall-cols"), 10) || 5;
+    ensureImages(cols);
     gap = parseFloat(root.getPropertyValue("--wall-gap")) || 18;
     loopSeconds = parseFloat(root.getPropertyValue("--wall-speed")) || 46;
     const width = wall.clientWidth;
@@ -454,6 +461,36 @@ bookingModal?.querySelectorAll("[data-booking-close]").forEach((el) => el.addEve
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeBooking();
 });
+
+// ---------- horizontal email strip: images load after the hero ----------
+// The carousel sits right under the hero, so the browser would otherwise
+// fetch all its emails during the first load. They start when the visitor
+// heads towards the carousel, or once the page has finished loading and the
+// browser is idle, whichever comes first.
+const stripImages = [...document.querySelectorAll(".strip-track [data-src]")];
+if (stripImages.length) {
+  let started = false;
+  const startStrip = () => {
+    if (started) return;
+    started = true;
+    stripImages.forEach((img) => {
+      const source = img.parentElement.querySelector("source[data-srcset]");
+      if (source) source.srcset = source.dataset.srcset;
+      img.src = img.dataset.src;
+    });
+  };
+  const stripEl = document.querySelector("[data-strip]");
+  if (stripEl && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      startStrip();
+    }, { rootMargin: "0px" }).observe(stripEl);
+  }
+  const whenIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1200));
+  if (document.readyState === "complete") whenIdle(startStrip);
+  else window.addEventListener("load", () => whenIdle(startStrip), { once: true });
+}
 
 // ---------- horizontal email strip: pause when out of view ----------
 const strip = document.querySelector("[data-strip]");
