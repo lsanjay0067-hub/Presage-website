@@ -6,7 +6,7 @@ This policy explains what personal information Presage collects, why, and how it
 
 ## What we collect from visitors
 
-When you book a call, the scheduling form is provided by Calendly and collects your name, email address, and any notes you choose to add. We use that information to hold the call and to follow up afterwards. This site loads fonts from Google Fonts and the booking widget from Calendly; each of those services may set its own cookies and is governed by its own privacy policy. We do not run advertising trackers.
+When you book a call, the scheduling form is provided by Calendly and collects your name, email address, and any notes you choose to add. We use that information to hold the call and to follow up afterwards. This site hosts its own fonts and loads the booking widget from Calendly only when you open or scroll to the booking calendar; Calendly may set its own cookies and is governed by its own privacy policy. We do not run advertising trackers.
 
 ## What we access during an engagement
 

@@ -4,7 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html'];
+const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html'];
 
 test('every page links the dark search icons, and the files exist', async () => {
   for (const page of PAGES) {
@@ -16,14 +16,38 @@ test('every page links the dark search icons, and the files exist', async () => 
   }
 });
 
-test('nav and footer use the Process and System labels', async () => {
+test('every page shares the header and footer that link the real pages', async () => {
   for (const page of PAGES) {
     const html = await read(page);
-    assert.ok(!html.includes('>The method</a>'), page);
-    assert.ok(!html.includes('>How it works</a>'), page);
-    assert.equal((html.match(/>Process<\/a>/g) || []).length, 2, page);
-    assert.equal((html.match(/>System<\/a>/g) || []).length, 2, page);
+    const nav = html.match(/<div class="nav-links">([\s\S]*?)<\/div>/)[1];
+    for (const href of ['/process', '/services', '/#results', '/#faqs']) assert.ok(nav.includes(`href="${href}"`), `${page} nav ${href}`);
+    const footer = html.slice(html.indexOf('<footer'));
+    for (const href of ['/process', '/services', '/work-with-us', '/privacy', '/terms', '/security']) assert.ok(footer.includes(`href="${href}"`), `${page} footer ${href}`);
+    // booking buttons point at the booking page, never at a same-page anchor
+    for (const m of html.matchAll(/class="[^"]*js-cta[^"]*" href="([^"]+)"/g)) assert.equal(m[1], '/work-with-us', page);
   }
+});
+
+test('new pages: own title, description, canonical, breadcrumb and Markdown mirror', async () => {
+  const SITE = 'https://www.presageretention.com';
+  const titles = new Set();
+  for (const slug of ['process', 'services', 'work-with-us', 'security']) {
+    const html = await read(`${slug}.html`);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.match(title, /\| Presage Retention$/, slug);
+    assert.ok(!titles.has(title), `${slug} title is unique`); titles.add(title);
+    const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(desc.length > 90 && desc.length < 260, `${slug} description length ${desc.length}`);
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE}/${slug}">`), slug);
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${slug} has one h1`);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((c) => c.item);
+    assert.deepEqual(crumbs, [`${SITE}/`, `${SITE}/${slug}`]);
+    await access(new URL(`${slug}.md`, root));
+  }
+  const booking = await read('work-with-us.html');
+  assert.match(booking, /<h1>Partner with Presage to grow your brand's retention\.<\/h1>/);
+  assert.match(booking, /class="calendly-inline-widget"/);
 });
 
 test('footer closes with the oversized wordmark below the legal row', async () => {

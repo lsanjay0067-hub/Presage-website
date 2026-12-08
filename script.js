@@ -1,15 +1,10 @@
-const CTA_URL = "#booking";
 const CALENDLY_URL = "https://calendly.com/sanjay-presageretention/30min?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=1fab54";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// On the homepage CTAs open the booking modal; elsewhere (legal pages) they
-// keep their own href back to the homepage's booking section.
-if (document.querySelector(CTA_URL)) {
-  document.querySelectorAll(".js-cta").forEach((link) => {
-    link.setAttribute("href", CTA_URL);
-  });
-}
+// Booking CTAs link to /work-with-us everywhere (what search engines and
+// no-JS visitors follow). On the homepage script.js opens the booking modal
+// instead; see the .js-cta click handler further down.
 
 document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = new Date().getFullYear();
@@ -244,25 +239,36 @@ if (prefersReducedMotion) {
   queueSweep();
 }
 
+// Nav links are real page URLs (/process, /services) or homepage sections
+// (/#results). A link to the page you are on is marked current; a link to a
+// section on this page lights up while that section is in view.
+const samePage = (link) => link.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\.html$|\/$/, "");
 const navLinks = [...document.querySelectorAll(".nav-links a")];
-const navTargets = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+navLinks.forEach((link) => {
+  if (samePage(link) && !link.hash) {
+    link.classList.add("is-active");
+    link.setAttribute("aria-current", "page");
+  }
+});
+const navSections = navLinks
+  .filter((link) => samePage(link) && link.hash)
+  .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+  .filter((item) => item.section);
 
-if (navTargets.length) {
+if (navSections.length && "IntersectionObserver" in window) {
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const link = navLinks.find((item) => item.getAttribute("href") === `#${entry.target.id}`);
-        if (!link) return;
-        link.classList.toggle("is-active", entry.isIntersecting);
-        if (entry.isIntersecting) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
+        const item = navSections.find((n) => n.section === entry.target);
+        if (!item) return;
+        item.link.classList.toggle("is-active", entry.isIntersecting);
+        if (entry.isIntersecting) item.link.setAttribute("aria-current", "location");
+        else item.link.removeAttribute("aria-current");
       });
     },
     { rootMargin: "-42% 0px -42%", threshold: 0 }
   );
-  navTargets.forEach((section) => sectionObserver.observe(section));
+  navSections.forEach(({ section }) => sectionObserver.observe(section));
 }
 
 document.querySelectorAll("[data-faq]").forEach((faq) => {
@@ -425,20 +431,20 @@ document.querySelectorAll(".js-cta").forEach((trigger) => {
       event.preventDefault();
       return;
     }
-    // Widget not ready yet: hold the click briefly for it, else fall through to #booking.
+    // Widget not ready yet: hold the click briefly for it, else go to the booking page.
     event.preventDefault();
     let done = false;
     const fallback = () => {
       if (done) return;
       done = true;
-      document.querySelector("#booking")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      window.location.assign(trigger.href);
     };
     setTimeout(fallback, 2500);
     loadCalendly()
       .then(() => {
         if (done) return;
         done = true;
-        if (!openBooking()) document.querySelector("#booking")?.scrollIntoView();
+        if (!openBooking()) window.location.assign(trigger.href);
       })
       .catch(fallback);
   });

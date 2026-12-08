@@ -78,10 +78,14 @@ Always. Your Klaviyo and Shopify accounts stay yours, Presage works under named,
 
 Leave with a clear picture of your current program and what a compounding version looks like.
 
-[Book a 30 minute discovery call with Sanjay Tamang](https://calendly.com/sanjay-presageretention/30min)
+[Book a 30 minute discovery call with Sanjay Tamang](https://www.presageretention.com/work-with-us)
 
 ## More
 
+- [Our Process](https://www.presageretention.com/process)
+- [Services](https://www.presageretention.com/services)
+- [Work with us](https://www.presageretention.com/work-with-us)
+- [Security](https://www.presageretention.com/security)
 - [Privacy Policy](https://www.presageretention.com/privacy)
 - [Terms & Conditions](https://www.presageretention.com/terms)
 - [Instagram](https://www.instagram.com/presage.retention)
