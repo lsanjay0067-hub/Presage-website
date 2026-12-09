@@ -37,8 +37,16 @@ Presage is an email and SMS retention studio for ecommerce brands. Try one of th
 `;
 
 export const config = {
-  // Skip static files (anything with an extension) except .html pages.
-  matcher: ['/((?!.*\\.(?!html$)[^/]+$).*)'],
+  // Only requests that ask for Markdown reach the middleware; everyone else
+  // (browsers, search crawlers) is served the static page with no function
+  // in the way. Static files (anything with an extension except .html) are
+  // never matched.
+  matcher: [
+    {
+      source: '/((?!.*\\.(?!html$)[^/]+$).*)',
+      has: [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }],
+    },
+  ],
 };
 
 // Quality value the Accept header gives a media type, honouring wildcards.
