@@ -88,7 +88,7 @@ test('hero: headline, normal-case note, and partner logos under it', async () =>
 test('Calendly is not loaded up front; script.js loads it on demand', async () => {
   const html = await read('index.html');
   assert.ok(!html.includes('assets.calendly.com/assets/external/widget.js'));
-  assert.match(html, /<script src="script\.js" defer><\/script>/);
+  assert.match(html, /<script src="\/script\.js" defer><\/script>/);
   const js = await read('script.js');
   assert.match(js, /assets\.calendly\.com\/assets\/external\/widget\.js/);
 });
