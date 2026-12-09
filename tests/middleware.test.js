@@ -102,20 +102,11 @@ test('falls back to HTML if the Markdown mirror cannot be fetched', async () => 
 });
 
 test('matcher skips static assets but covers pages and unknown paths', () => {
-  const matcher = new RegExp(`^${config.matcher[0].source}$`);
+  const matcher = new RegExp(`^${config.matcher[0]}$`);
   for (const path of ['/', '/privacy.html', '/terms', '/__ora-404-probe-gaa8xrfw', '/a/b/c']) {
     assert.ok(matcher.test(path), path);
   }
   for (const path of ['/styles.css', '/script.js', '/Assets/Logo.png', '/llms.txt', '/index.md', '/sitemap.xml', '/robots.txt']) {
     assert.ok(!matcher.test(path), path);
   }
-});
-
-test('middleware only runs for requests that ask for Markdown', () => {
-  const [rule] = config.matcher;
-  assert.deepEqual(rule.has, [{ type: 'header', key: 'accept', value: '(.*)text/markdown(.*)' }]);
-  const accepts = new RegExp(`^${rule.has[0].value}$`, 'i');
-  assert.ok(accepts.test('text/markdown'));
-  assert.ok(accepts.test('text/html, text/markdown;q=0.9'));
-  assert.ok(!accepts.test('text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'));
 });
