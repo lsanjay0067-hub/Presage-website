@@ -3,7 +3,10 @@
 A private, local sales desk for Presage. One page with:
 
 - **Chat** with Claude about the pipeline: who to reach out to, where every conversation stands, drafting cold emails, DMs and follow-ups. Claude reads and updates the pipeline itself.
-- **Today**: who to reach out to now (and why), high prospects, where every email/DM stands per brand, and the pipeline by stage.
+- **Today**: who to reach out to now (and why), drafts ready to send, new leads, and where every conversation stands.
+- **Drafts**: Claude writes the next message for any brand from its full history and your context. Edit it in place, copy it, then press *Mark as sent* to log it and set a follow-up in 4 days.
+- **Leads**: Claude searches the web for founders who said in the last 7 days that they need retention, email, Klaviyo or CRM help (LinkedIn posts, Upwork jobs, Reddit, X, Contra). Each lead keeps the quote, the link, the date and an intent score. *Add and draft* turns it into a brand with a first message ready.
+- **Context**: what Claude knows about Presage (who we are, who we want, the offer, proof, voice, how to hunt). Edit it once and every chat, draft and lead search uses it.
 - **Brands**: every prospect with fit (1–5), stage, status, next step and the full timeline across email, LinkedIn and Instagram.
 - **Import**: drop in LinkedIn, Instagram and Gmail exports or a CSV.
 - **MCP server**: the same pipeline as tools inside Claude Desktop or Claude Code.
@@ -82,7 +85,14 @@ claude mcp add sales-desk -- node /full/path/to/sales-desk/mcp.js
 }
 ```
 
-Tools: `pipeline_overview`, `reach_out_queue`, `list_brands`, `get_brand`, `save_brand`, `log_message`, `search_messages`. The web app picks up changes Claude makes within a few seconds.
+Tools: `pipeline_overview`, `reach_out_queue`, `list_brands`, `get_brand`, `save_brand`, `log_message`, `search_messages`, `save_draft`, `save_lead`, `list_leads`, `get_context`. Everything Claude writes through them (drafts, leads, brands, messages) is stored in the desk. The web app picks up changes Claude makes within a few seconds.
+
+## Lead search
+
+- Runs once a day while the app is open (turn it off with the *Search daily* switch on Leads), or any time with *Find leads now*.
+- Each run makes up to 25 narrow web searches and saves at most 12 leads. It skips posts older than 7 days, posts with no visible date, people selling the same service, and anyone already in your leads or brands.
+- Cost: web search is billed per search on top of tokens, so one run costs a little each day. Turn the daily switch off if you would rather run it by hand.
+- Search engines index only part of LinkedIn, so some posts will be missed. Treat the list as a head start, not the whole market, and open each post before reaching out.
 
 ## Settings
 

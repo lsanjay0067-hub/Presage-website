@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sales Desk</title>
+  <title>Sales Desk · Presage</title>
   <link rel="icon" href="/assets/icon-96.png">
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
-    <div class="brand-row">
+    <a class="brand-row" href="#/chat">
       <img class="logo" src="/assets/Logo.png" alt="Presage" width="340" height="91">
       <span class="brand-name">Sales Desk</span>
-    </div>
+    </a>
 
     <button class="new-chat" data-action="new-chat">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
@@ -21,33 +21,26 @@
     </button>
 
     <nav class="nav">
-      <a href="#/chat" data-view="chat">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12v7H9l-3.5 3v-3H4z"/></svg>Chat
-      </a>
-      <a href="#/today" data-view="today">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/></svg>Today
-        <span class="count" id="nav-asap"></span>
-      </a>
-      <a href="#/brands" data-view="brands">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8"/></svg>Brands
-      </a>
-      <a href="#/import" data-view="import">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8m-3.5-3.5L10 12l3.5-3.5M4.5 15.5h11"/></svg>Import
-      </a>
+      <a href="#/chat" data-view="chat">Chat</a>
+      <a href="#/today" data-view="today">Today <span class="count" id="nav-asap"></span></a>
+      <a href="#/leads" data-view="leads">Leads <span class="count c-cyan" id="nav-leads"></span></a>
+      <a href="#/brands" data-view="brands">Brands</a>
     </nav>
 
-    <div class="recents-label">Recent chats</div>
     <ul class="recents" id="recents"></ul>
 
-    <div class="sidebar-foot" id="conn"></div>
+    <div class="sidebar-foot">
+      <a href="#/context" data-view="context">Context</a>
+      <a href="#/import" data-view="import">Import</a>
+      <span class="conn" id="conn"></span>
+    </div>
   </aside>
 
   <main class="main">
     <button class="menu-btn" data-action="menu" aria-label="Menu">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h12M4 13h12"/></svg>
     </button>
 
-    <!-- Chat -->
     <section class="view view-chat" id="view-chat">
       <div class="thread" id="thread"></div>
       <div class="empty" id="empty">
@@ -58,99 +51,49 @@
       <div class="composer-dock" id="dock-slot"></div>
     </section>
 
-    <!-- Today -->
-    <section class="view" id="view-today">
-      <div class="page">
-        <header class="page-head">
-          <h1>Today</h1>
-          <p class="sub" id="today-sub"></p>
-        </header>
-        <div class="tiles" id="tiles"></div>
+    <section class="view" id="view-today"><div class="page" id="today"></div></section>
+    <section class="view" id="view-leads"><div class="page" id="leads"></div></section>
+    <section class="view" id="view-brands"><div class="page" id="brands"></div></section>
+    <section class="view" id="view-context"><div class="page narrow" id="context"></div></section>
 
-        <div class="grid-2">
-          <section class="card">
-            <div class="card-head"><h2>Reach out now</h2><span class="hint">Most urgent first</span></div>
-            <ul class="queue" id="queue"></ul>
-          </section>
-          <section class="card">
-            <div class="card-head"><h2>High prospects</h2><span class="hint">Fit 4–5</span></div>
-            <ul class="queue" id="high"></ul>
-          </section>
-        </div>
-
-        <section class="card">
-          <div class="card-head"><h2>Where every conversation stands</h2><span class="hint">Last message we sent, per brand</span></div>
-          <div class="table-wrap"><table class="table" id="where"></table></div>
-        </section>
-
-        <section class="card">
-          <div class="card-head"><h2>Pipeline</h2></div>
-          <div class="stages" id="stages"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- Brands -->
-    <section class="view" id="view-brands">
-      <div class="page">
-        <header class="page-head row">
-          <h1>Brands</h1>
-          <div class="head-actions">
-            <input class="search" id="brand-search" type="search" placeholder="Search brands">
-            <button class="btn primary" data-action="add-brand">Add brand</button>
-          </div>
-        </header>
-        <div class="filters" id="brand-filters"></div>
-        <div class="table-wrap card flush"><table class="table clickable" id="brand-table"></table></div>
-      </div>
-    </section>
-
-    <!-- Import -->
     <section class="view" id="view-import">
       <div class="page narrow">
         <header class="page-head">
-          <h1>Import messages</h1>
-          <p class="sub">Drop an export here. Everything stays on this computer. Re-importing the same file is safe.</p>
+          <h1>Import</h1>
+          <p class="sub">Drop an export. It stays on this computer, and importing the same file twice is safe.</p>
         </header>
 
-        <section class="card">
-          <div class="card-head"><h2>Who are you?</h2><span class="hint">So we know which messages you sent</span></div>
-          <div class="form-grid">
-            <label>Your names (LinkedIn / Instagram)<input id="set-names" placeholder="Sanjay Tamang, presageretention"></label>
-            <label>Your email addresses<input id="set-emails" placeholder="you@presageretention.com"></label>
-          </div>
-          <div class="form-actions"><button class="btn" data-action="save-settings">Save</button></div>
-        </section>
+        <div class="field-row">
+          <label>Your names<input id="set-names" placeholder="Sanjay Tamang, presageretention"></label>
+          <label>Your emails<input id="set-emails" placeholder="you@presageretention.com"></label>
+          <button class="btn" data-action="save-settings">Save</button>
+        </div>
+        <p class="fine">So Sales Desk knows which messages you sent.</p>
 
         <label class="drop" id="drop">
           <input type="file" id="file" multiple hidden accept=".csv,.json,.mbox,.eml,.txt">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8m-3.5-3.5L10 12l3.5-3.5M4.5 15.5h11"/></svg>
-          <strong>Drop files or click to choose</strong>
-          <span>LinkedIn messages.csv · Instagram message_1.json · Gmail .mbox / .eml · any CSV</span>
+          <strong>Drop files or click</strong>
+          <span>LinkedIn messages.csv · Instagram message_1.json · Gmail .mbox or .eml · CSV</span>
         </label>
         <div class="import-log" id="import-log"></div>
 
-        <section class="card how">
-          <h2>Where to get each export</h2>
-          <dl>
-            <dt>LinkedIn</dt><dd>Settings → Data privacy → Get a copy of your data → Messages. Upload <code>messages.csv</code>.</dd>
-            <dt>Instagram</dt><dd>Accounts Centre → Your information → Download your information → Messages, format JSON. Upload each <code>inbox/…/message_1.json</code>.</dd>
-            <dt>Email</dt><dd>Google Takeout → Mail (pick a label like “Outreach”) → <code>.mbox</code>. Or drag a single email out of your mail app as <code>.eml</code>.</dd>
-            <dt>Spreadsheet</dt><dd>CSV with <code>brand</code> plus any of <code>domain, instagram, contact, email, fit, stage, category, notes</code>. Add <code>direction, channel, date, subject, body</code> columns to import messages.</dd>
-            <dt>Live</dt><dd>Connect Sales Desk to Claude as an MCP server (see README) and ask Claude to read your Gmail outreach and log it here.</dd>
-          </dl>
-        </section>
+        <dl class="how">
+          <dt>LinkedIn</dt><dd>Settings → Data privacy → Get a copy of your data → Messages.</dd>
+          <dt>Instagram</dt><dd>Accounts Centre → Download your information → Messages, JSON.</dd>
+          <dt>Gmail</dt><dd>Google Takeout → Mail, your outreach label. Or drag one email out as .eml.</dd>
+          <dt>CSV</dt><dd><code>brand</code> plus any of <code>domain, instagram, contact, email, fit, stage, category, notes</code>.</dd>
+        </dl>
       </div>
     </section>
   </main>
 
-  <!-- Brand panel -->
   <div class="scrim" id="scrim" data-action="close-panel"></div>
   <aside class="panel" id="panel" aria-hidden="true"></aside>
+  <div id="toasts"></div>
 
   <template id="composer-tpl">
     <form class="composer" id="composer">
-      <textarea id="input" rows="1" placeholder="Ask about the pipeline, a prospect, or draft outreach…"></textarea>
+      <textarea id="input" rows="1" placeholder="Ask anything about sales, a prospect, or a draft"></textarea>
       <button class="send" type="submit" aria-label="Send">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5m-4.5 4.5L10 5l4.5 4.5"/></svg>
       </button>

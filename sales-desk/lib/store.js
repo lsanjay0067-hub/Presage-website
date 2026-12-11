@@ -13,7 +13,7 @@ export const CHANNELS = ['email', 'linkedin', 'instagram', 'other'];
 const DAY = 86400000;
 const CHANNEL_NAMES = { email: 'email', linkedin: 'LinkedIn', instagram: 'Instagram', other: 'message' };
 
-const empty = () => ({ brands: [], messages: [], chats: [], settings: { myNames: '', myEmails: '' } });
+const empty = () => ({ brands: [], messages: [], drafts: [], leads: [], leadRuns: [], chats: [], context: {}, settings: { myNames: '', myEmails: '', leadSchedule: 'daily' } });
 
 let cache = null;
 let cacheMtime = 0;
@@ -23,7 +23,9 @@ export function load() {
     const stat = fs.statSync(FILE);
     // Re-read when another process (the MCP server) wrote the file.
     if (!cache || stat.mtimeMs !== cacheMtime) {
-      cache = { ...empty(), ...JSON.parse(fs.readFileSync(FILE, 'utf8')) };
+      const base = empty();
+      const disk = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+      cache = { ...base, ...disk, settings: { ...base.settings, ...disk.settings } };
       cacheMtime = stat.mtimeMs;
     }
   } catch (err) {
@@ -205,7 +207,62 @@ export function overview(db, now = Date.now()) {
       sentThisWeek: db.messages.filter((m) => m.direction === 'out' && m.at >= weekAgo).length,
       repliesThisWeek: db.messages.filter((m) => m.direction === 'in' && m.at >= weekAgo).length,
       won: brands.filter((b) => b.stage === 'Won').length,
+      newLeads: (db.leads || []).filter((l) => l.status === 'new').length,
+      drafts: (db.drafts || []).length,
     },
     byStage: Object.fromEntries(STAGES.map((s) => [s, brands.filter((b) => b.stage === s).length])),
   };
+}
+
+// ---------- Drafts ----------
+export function addDraft(db, { brandId, channel, subject, body, note }) {
+  const draft = {
+    id: id(), brandId, channel: CHANNELS.includes(channel) ? channel : 'email',
+    subject: (subject || '').trim(), body: (body || '').trim(), note: (note || '').trim(), createdAt: new Date().toISOString(),
+  };
+  // One live draft per brand and channel: a new one replaces the old.
+  db.drafts = db.drafts.filter((d) => !(d.brandId === brandId && d.channel === draft.channel));
+  db.drafts.push(draft);
+  return draft;
+}
+
+export const draftsFor = (db, brandId) => db.drafts.filter((d) => d.brandId === brandId).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+// ---------- Leads ----------
+const urlKey = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/$/, '');
+
+export function addLead(db, lead) {
+  const key = urlKey(lead.url);
+  const companyKey = norm(lead.company);
+  if (key && db.leads.some((l) => urlKey(l.url) === key)) return null;
+  if (companyKey && db.leads.some((l) => norm(l.company) === companyKey && l.status !== 'dismissed' && Date.now() - Date.parse(l.foundAt) < 14 * DAY)) return null;
+  const record = {
+    id: id(),
+    person: lead.person || '', company: lead.company || '', role: lead.role || '',
+    source: lead.source || 'other', url: lead.url || '', postedAt: lead.postedAt || '',
+    quote: (lead.quote || '').slice(0, 600), need: lead.need || '', niche: lead.niche || '',
+    intent: Math.max(1, Math.min(5, Number(lead.intent) || 3)), why: lead.why || '', opener: lead.opener || '',
+    status: 'new', foundAt: new Date().toISOString(),
+  };
+  db.leads.push(record);
+  return record;
+}
+
+const SOURCE_NAMES = { linkedin: 'LinkedIn', upwork: 'Upwork', reddit: 'Reddit', x: 'X', contra: 'Contra', other: 'online' };
+
+export function acceptLead(db, leadId) {
+  const lead = db.leads.find((l) => l.id === leadId);
+  if (!lead) throw new Error('Lead not found');
+  const brand = upsertBrand(db, {
+    name: lead.company || lead.person,
+    contactName: lead.person || undefined,
+    category: lead.niche || undefined,
+    fit: Math.max(3, lead.intent),
+    nextStep: `Reply to their ${SOURCE_NAMES[lead.source] || 'online'} post`,
+    nextDate: new Date().toISOString().slice(0, 10),
+    notes: [`Lead from ${lead.source}${lead.postedAt ? ` (posted ${lead.postedAt})` : ''}: ${lead.url}`, lead.quote && `They said: "${lead.quote}"`, lead.need && `Need: ${lead.need}`, lead.why && `Why it fits: ${lead.why}`].filter(Boolean).join('\n'),
+  });
+  lead.status = 'saved';
+  lead.brandId = brand.id;
+  return brand;
 }

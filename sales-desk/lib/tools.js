@@ -1,5 +1,6 @@
 // One set of sales tools, used by the in-app chat and by the MCP server.
-import { load, save, overview, describe, findBrand, upsertBrand, addMessage, messagesFor, STAGES, CHANNELS, ago } from './store.js';
+import { load, save, overview, describe, findBrand, upsertBrand, addMessage, messagesFor, addDraft, draftsFor, addLead, STAGES, CHANNELS, ago } from './store.js';
+import { contextText } from './context.js';
 
 const brandProps = {
   name: { type: 'string', description: 'Brand name' },
@@ -77,7 +78,8 @@ export const TOOLS = [
       const timeline = messagesFor(db, b.id).slice(-25).map((m) => ({
         when: m.at.slice(0, 10), channel: m.channel, direction: m.direction === 'out' ? 'we sent' : 'they sent', subject: m.subject || undefined, body: m.body.slice(0, 1200),
       }));
-      return { ...d, timeline };
+      const drafts = draftsFor(db, b.id).map((x) => ({ channel: x.channel, subject: x.subject || undefined, body: x.body, written: x.createdAt.slice(0, 10) }));
+      return { ...d, timeline, drafts };
     },
   },
   {
@@ -132,6 +134,80 @@ export const TOOLS = [
   },
 ];
 
+TOOLS.push(
+  {
+    name: 'save_draft',
+    description: 'Save a ready-to-send message for a brand so it appears on their card in Sales Desk. Always use this for any outreach, follow-up or reply you write, then show the text in your answer too. One draft per brand and channel; a new one replaces the old.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        brand: { type: 'string' },
+        channel: { type: 'string', enum: CHANNELS },
+        subject: { type: 'string', description: 'Email subject line; empty for DMs' },
+        body: { type: 'string', description: 'The message, ready to paste' },
+        note: { type: 'string', description: 'One line: the angle and why, for Sanjay' },
+      },
+      required: ['brand', 'channel', 'body'],
+      additionalProperties: false,
+    },
+    run: ({ brand, channel, subject, body, note }) => {
+      const db = load();
+      const b = findBrand(db, brand) || upsertBrand(db, { name: brand });
+      const draft = addDraft(db, { brandId: b.id, channel, subject, body, note });
+      save(db);
+      return { saved: true, brand: b.name, draftId: draft.id };
+    },
+  },
+  {
+    name: 'save_lead',
+    description: 'Save one high-intent prospect found in public posts (LinkedIn, Upwork, Reddit, X and so on) to the Leads inbox for Sanjay to review. Only for real posts you actually saw, with the real URL.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        person: { type: 'string', description: 'Who posted, if known' },
+        company: { type: 'string', description: 'Their brand or company' },
+        role: { type: 'string', description: 'Founder, CMO, ops lead...' },
+        source: { type: 'string', enum: ['linkedin', 'upwork', 'reddit', 'x', 'contra', 'other'] },
+        url: { type: 'string', description: 'Link to the post or job' },
+        postedAt: { type: 'string', description: 'YYYY-MM-DD the post went up, as shown on the page' },
+        quote: { type: 'string', description: 'Their own words showing the need, short' },
+        need: { type: 'string', description: 'What they want, in a few words' },
+        niche: { type: 'string', description: 'What the brand sells' },
+        intent: { type: 'integer', minimum: 1, maximum: 5, description: '5 = asking for exactly this help now; 4 = hiring for it; 3 = clear pain, not asking yet' },
+        why: { type: 'string', description: 'Why they fit Presage, one line' },
+        opener: { type: 'string', description: 'A first line Sanjay could reply with' },
+      },
+      required: ['source', 'url', 'quote', 'need', 'intent', 'why'],
+      additionalProperties: false,
+    },
+    run: (lead) => {
+      const db = load();
+      const saved = addLead(db, lead);
+      save(db);
+      return saved ? { saved: true, id: saved.id } : { saved: false, note: 'Already in the leads list.' };
+    },
+  },
+  {
+    name: 'list_leads',
+    description: 'Leads found by the lead finder, newest first. Status is new, saved (added to brands) or dismissed.',
+    input_schema: { type: 'object', properties: { status: { type: 'string', enum: ['new', 'saved', 'dismissed'] } }, additionalProperties: false },
+    run: ({ status }) => {
+      const db = load();
+      return db.leads
+        .filter((l) => !status || l.status === status)
+        .sort((a, b) => b.foundAt.localeCompare(a.foundAt))
+        .slice(0, 40)
+        .map(({ id, person, company, source, url, postedAt, need, intent, status: st }) => ({ id, person, company, source, url, postedAt, need, intent, status: st }));
+    },
+  },
+  {
+    name: 'get_context',
+    description: "Presage's sales context: who we are, ideal client, offer, proof, voice rules and lead search focus.",
+    input_schema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => contextText(load().context),
+  },
+);
+
 export async function runTool(name, input) {
   const tool = TOOLS.find((t) => t.name === name);
   if (!tool) return { error: `Unknown tool ${name}` };
@@ -153,4 +229,8 @@ export const TOOL_LABELS = {
   save_brand: 'Saved the brand',
   log_message: 'Logged the message',
   search_messages: 'Searched messages',
+  save_draft: 'Saved the draft',
+  save_lead: 'Saved a lead',
+  list_leads: 'Checked leads',
+  get_context: 'Read the context',
 };
