@@ -31,6 +31,19 @@ function ago(iso) {
 const fitDots = (n) => `<span class="fit" title="Fit ${n}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 const status = (s) => `<span class="status s-${slug(s)}">${esc(s)}</span>`;
 const channelName = { email: 'Email', linkedin: 'LinkedIn', instagram: 'Instagram', other: 'Other' };
+const channel = (c) => (c ? `<span class="ch ch-${c}">${channelName[c]}</span>` : '<span class="muted">—</span>');
+
+// Small notification in the corner.
+function toast(text, tone = 'green') {
+  let box = $('#toasts');
+  if (!box) { box = document.createElement('div'); box.id = 'toasts'; document.body.appendChild(box); }
+  const el = document.createElement('div');
+  el.className = `toast t-${tone}`;
+  el.textContent = text;
+  box.appendChild(el);
+  setTimeout(() => el.classList.add('out'), 3200);
+  setTimeout(() => el.remove(), 3600);
+}
 
 // ---------- Markdown (small, safe: escapes first) ----------
 function md(src) {
@@ -69,8 +82,13 @@ function md(src) {
 }
 
 // ---------- Data ----------
+let seenYourMove = null;
 async function refresh() {
   S = await api('state');
+  // Tell me when a brand newly replies (for example after Claude logs Gmail).
+  const yourMove = S.brands.filter((b) => b.status === 'Your move');
+  if (seenYourMove) for (const b of yourMove) if (!seenYourMove.has(b.id)) toast(`${b.name} replied. Your move.`, 'orange');
+  seenYourMove = new Set(yourMove.map((b) => b.id));
   $('#nav-asap').textContent = S.stats.asap || '';
   $('#conn').innerHTML = S.connected
     ? '<span class="dot on"></span>Claude connected · local only'
@@ -198,10 +216,12 @@ async function send(text) {
         if (ev.type === 'text') { raw += ev.text; body.innerHTML = md(raw); }
         if (ev.type === 'tool') {
           steps.insertAdjacentHTML('beforeend', `<span class="step">${esc(ev.label)}</span>`);
+          if (/^(Saved|Logged)/.test(ev.label)) toast(`${ev.label} in your pipeline`, ev.label.startsWith('Logged') ? 'blue' : 'green');
           if (raw) raw += '\n\n';
           if (!raw) body.innerHTML = '<span class="thinking"><i></i><i></i><i></i></span>';
         }
         if (ev.type === 'changed') changed = true;
+        if (ev.type === 'error') toast('Claude hit a problem', 'orange');
         if (ev.type === 'error') body.insertAdjacentHTML('beforeend', `<div class="error">${esc(ev.message)}</div>`);
         scrollDown();
       }
@@ -240,13 +260,13 @@ function renderToday() {
   const date = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#today-sub').textContent = `${date} · ${s.open || 0} open brands · ${s.sentThisWeek || 0} sent and ${s.repliesThisWeek || 0} ${s.repliesThisWeek === 1 ? 'reply' : 'replies'} this week`;
   $('#tiles').innerHTML = [
-    ['Reach out now', s.asap, 'Need a message from you', s.asap > 0],
-    ['Waiting on you', s.yourMove, 'They replied last', s.yourMove > 0],
-    ['High prospects', s.high, 'Fit 4 or 5, still open'],
-    ['Awaiting reply', s.waiting, 'We sent last'],
-  ].map(([label, value, note, hot]) => `<div class="tile${hot ? ' hot' : ''}"><div class="label">${label}</div><div class="value">${value ?? 0}</div><div class="note">${note}</div></div>`).join('');
+    ['Reach out now', s.asap, 'Need a message from you', 'yellow'],
+    ['Waiting on you', s.yourMove, 'They replied last', 'orange'],
+    ['High prospects', s.high, 'Fit 4 or 5, still open', 'pink'],
+    ['Awaiting reply', s.waiting, 'We sent last', 'blue'],
+  ].map(([label, value, note, tone]) => `<div class="tile c-${tone}${value ? ' hot' : ''}"><div class="label">${label}</div><div class="value">${value ?? 0}</div><div class="note">${note}</div></div>`).join('');
 
-  const row = (b, why) => `<li>
+  const row = (b, why) => `<li class="q s-${slug(b.status)}">
       <div class="who" data-brand="${b.id}"><strong>${esc(b.name)}</strong>${fitDots(b.fit)}<span class="why">${esc(why)}</span></div>
       <button class="btn small" data-action="draft" data-name="${esc(b.name)}">Draft</button>
     </li>`;
@@ -258,11 +278,11 @@ function renderToday() {
     <thead><tr><th>Brand</th><th>Status</th><th>Last sent</th><th>Channel</th><th>Touches</th><th>Replies</th><th>Next step</th></tr></thead>
     <tbody>${contacted.map((b) => `<tr data-brand="${b.id}">
       <td><strong>${esc(b.name)}</strong></td><td>${status(b.status)}</td><td class="sm">${ago(b.lastOutAt)}</td>
-      <td class="sm">${channelName[b.lastOutChannel] || '—'}</td><td class="sm">${b.touches}</td><td class="sm">${b.replies}</td>
+      <td>${channel(b.lastOutChannel)}</td><td class="sm">${b.touches}</td><td class="sm">${b.replies}</td>
       <td class="sm">${esc(b.nextStep || '')}${b.nextDate ? ` <span class="muted">· ${esc(b.nextDate)}</span>` : ''}</td></tr>`).join('')}</tbody>`
     : '<tbody><tr><td class="muted">No messages logged yet. Import your outreach or tell Claude what you sent.</td></tr></tbody>';
 
-  $('#stages').innerHTML = S.stages.map((st) => `<div class="stage"><div class="n">${S.byStage[st] || 0}</div><div class="l">${st}</div></div>`).join('');
+  $('#stages').innerHTML = S.stages.map((st) => `<div class="stage st-${slug(st)}"><div class="n">${S.byStage[st] || 0}</div><div class="l">${st}</div></div>`).join('');
 }
 
 // ---------- Brands ----------
@@ -281,7 +301,7 @@ function renderBrands() {
     <tbody>${rows.map((b) => `<tr data-brand="${b.id}">
       <td><strong>${esc(b.name)}</strong>${b.category ? `<div class="sm">${esc(b.category)}</div>` : ''}</td>
       <td>${fitDots(b.fit)}</td><td class="sm">${esc(b.stage)}</td><td>${status(b.status)}</td>
-      <td class="sm">${ago(b.lastTouchAt)}</td><td class="sm">${b.channels.map((c) => channelName[c]).join(', ') || '—'}</td>
+      <td class="sm">${ago(b.lastTouchAt)}</td><td>${b.channels.map(channel).join(' ') || channel()}</td>
       <td class="sm">${esc(b.nextStep || '')}${b.nextDate ? ` <span class="muted">· ${esc(b.nextDate)}</span>` : ''}</td></tr>`).join('')}</tbody>`
     : `<tbody><tr><td class="muted" style="padding:20px">${S.brands.length ? 'No brands match.' : 'No brands yet. Add one, import messages, or tell Claude about a prospect.'}</td></tr></tbody>`;
 }
@@ -302,7 +322,7 @@ async function openBrand(id) {
     </div>
     ${id ? `<div class="meta">${status(brand.status)} ${fitDots(brand.fit)} <span>${esc(brand.stage)}</span>
       ${brand.domain ? `<a href="https://${esc(brand.domain)}" target="_blank" rel="noopener">${esc(brand.domain)}</a>` : ''}</div>
-      ${brand.reason ? `<div class="reason">${esc(brand.reason)}</div>` : ''}
+      ${brand.reason ? `<div class="reason s-${slug(brand.status)}">${esc(brand.reason)}</div>` : ''}
       <div class="panel-actions">
         <button class="btn primary" data-action="draft" data-name="${esc(brand.name)}">Draft next message</button>
         <button class="btn" data-action="ask" data-prompt="Give me a quick read on ${esc(brand.name)}: where it stands, the best angle, and the next step.">Ask Claude</button>
@@ -344,7 +364,7 @@ async function openBrand(id) {
     <h3>Conversation · ${messages.length}</h3>
     <ul class="timeline">${messages.slice().reverse().map((m) => `
       <li class="${m.direction}" data-action="expand">
-        <div class="tl-head"><span>${m.direction === 'out' ? 'We sent' : 'They replied'} · ${channelName[m.channel]}</span>
+        <div class="tl-head"><span>${m.direction === 'out' ? 'We sent' : 'They replied'} ${channel(m.channel)}</span>
           <span>${new Date(m.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
           <button class="tl-del" data-action="delete-msg" data-id="${m.id}" aria-label="Delete">×</button></span></div>
         ${m.subject ? `<div class="tl-subject">${esc(m.subject)}</div>` : ''}
@@ -384,7 +404,9 @@ async function importFiles(files) {
       card.innerHTML = `<strong>${esc(file.name)}</strong> · ${esc(r.kind)}<br>
         ${r.messages} new messages${r.duplicates ? `, ${r.duplicates} already here` : ''}${r.brandsCreated ? `, ${r.brandsCreated} new brands` : ''}${r.brandsUpdated ? `, ${r.brandsUpdated} brands updated` : ''}.
         ${r.brands.length ? `<div class="muted">${r.brands.slice(0, 12).map(esc).join(', ')}${r.brands.length > 12 ? '…' : ''}</div>` : ''}`;
+      toast(`${r.kind}: ${r.messages} new messages${r.brandsCreated ? `, ${r.brandsCreated} new brands` : ''}`, 'cyan');
     } catch (err) {
+      toast(`Couldn't read ${file.name}`, 'orange');
       card.innerHTML = `<strong>${esc(file.name)}</strong><div class="error">${esc(err.message)}</div>`;
     }
   }
@@ -441,7 +463,9 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
-  if (form.id === 'composer') {
+  // getAttribute: the brand form has a field named "id" that hides form.id
+  const formId = form.getAttribute('id');
+  if (formId === 'composer') {
     const input = $('#input');
     const text = input.value;
     input.value = '';
@@ -449,14 +473,16 @@ document.addEventListener('submit', async (e) => {
     return send(text);
   }
   const data = Object.fromEntries(new FormData(form));
-  if (form.id === 'brand-form') {
+  if (formId === 'brand-form') {
     if (!data.id) delete data.id;
     const { brand } = await api('brands', { body: data });
+    toast(`Saved ${brand.name}`);
     await refresh();
     openBrand(brand.id);
   }
-  if (form.id === 'msg-form') {
+  if (formId === 'msg-form') {
     await api('messages', { body: { ...data, brandId: $('#panel').dataset.id, at: new Date().toISOString() } });
+    toast(data.direction === 'in' ? 'Reply logged' : 'Message logged', 'blue');
     await refresh();
     openBrand($('#panel').dataset.id);
   }
@@ -485,7 +511,7 @@ drop.addEventListener('drop', (e) => importFiles([...e.dataTransfer.files]));
 $('#file').addEventListener('change', (e) => { importFiles([...e.target.files]); e.target.value = ''; });
 
 // ---------- Boot ----------
-document.body.appendChild($('#composer-tpl').content.cloneNode(true));
+$('#empty-slot').appendChild($('#composer-tpl').content.cloneNode(true));
 $('#chips').innerHTML = SUGGESTIONS.map((s) => `<button class="chip" data-action="chip" data-prompt="${esc(s)}">${esc(s)}</button>`).join('');
 window.addEventListener('hashchange', route);
 await refresh();
