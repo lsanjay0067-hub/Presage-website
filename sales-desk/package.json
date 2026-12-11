@@ -1,0 +1,15 @@
+{
+  "name": "sales-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Presage local sales dashboard with a Claude chat and an MCP server",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}
