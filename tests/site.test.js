@@ -223,3 +223,26 @@ test('homepage defers the carousel and loads only the hero columns it shows', as
   assert.match(js, /ensureImages\(cols\)/);
   assert.match(js, /requestIdleCallback/);
 });
+
+test('Calendly (about 3.3MB) loads only when someone asks to book', async () => {
+  for (const page of ['index.html', 'work-with-us.html']) {
+    const html = await read(page);
+    assert.match(html, /<button class="button button-primary" type="button" data-calendar-open>Show available times<\/button>/, page);
+    assert.match(html, /<div class="calendly-inline-widget" hidden /, page);
+  }
+  const js = await read('script.js');
+  assert.ok(!/observe\(inlineCalendly\)/.test(js), 'no scroll-triggered calendar');
+  assert.ok(!/addEventListener\("touchstart", warm/.test(js), 'no touch-triggered calendar');
+  assert.match(js, /event\.pointerType === "mouse"/);
+});
+
+test('hero headline: Stack Sans Headline, thinnest weight, normal case', async () => {
+  const css = await read('styles.css');
+  assert.match(css, /@font-face \{\s*font-family: "Stack Sans Headline";[^}]*font-weight: 200 700;[^}]*src: url\("Assets\/fonts\/stack-sans-headline\.woff2"\)/);
+  const rule = css.match(/\n\.hero-title \{[^}]*\}/)[0];
+  assert.match(rule, /font-family: var\(--font-headline\);/);
+  assert.match(rule, /font-weight: 200;/);
+  assert.ok(!rule.includes('uppercase'), 'not all caps');
+  await access(new URL('Assets/fonts/stack-sans-headline.woff2', root));
+  assert.match(await read('index.html'), /<link rel="preload" href="\/Assets\/fonts\/stack-sans-headline\.woff2" as="font"/);
+});

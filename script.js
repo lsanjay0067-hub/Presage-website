@@ -312,9 +312,11 @@ const bookingModal = document.querySelector("[data-booking-modal]");
 const calendlyParent = bookingModal?.querySelector("[data-calendly-parent]");
 let calendlyMounted = false;
 
-// ---------- Calendly: loaded on demand, not on every page view ----------
-// The widget script and stylesheet are fetched the first time someone shows
-// intent (hovers or focuses a CTA) or scrolls near the booking section.
+// ---------- Calendly: loaded only when someone chooses to book ----------
+// Calendly's calendar is about 3.3MB and takes 20+ seconds on a phone, so it
+// is never fetched by scrolling or by a touch. It loads when someone taps a
+// booking button or "Show available times", or, on desktop, hovers a button
+// with a mouse (fast connections can afford a head start).
 let calendlyLoading = null;
 function loadCalendly() {
   if (window.Calendly) return Promise.resolve();
@@ -337,29 +339,27 @@ function loadCalendly() {
   return calendlyLoading;
 }
 
+const CALENDLY_PAGE = "https://calendly.com/sanjay-presageretention/30min";
+function calendarError(parent) {
+  parent.innerHTML = `<p class="calendar-error">The calendar could not load. <a href="${CALENDLY_PAGE}" target="_blank" rel="noopener">Open the booking page</a>.</p>`;
+}
+
 const inlineCalendly = document.querySelector(".calendly-inline-widget");
+const calendarGate = document.querySelector("[data-calendar-gate]");
 function mountInlineCalendly() {
+  if (!inlineCalendly) return;
+  calendarGate?.remove();
+  inlineCalendly.hidden = false;
   loadCalendly()
     .then(() => {
       // widget.js scans for inline widgets itself when it runs; only mount if it did not.
-      if (inlineCalendly && !inlineCalendly.querySelector("iframe")) {
+      if (!inlineCalendly.querySelector("iframe")) {
         window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: inlineCalendly });
       }
     })
-    .catch(() => {});
+    .catch(() => calendarError(inlineCalendly));
 }
-
-if (inlineCalendly) {
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries, observer) => {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      mountInlineCalendly();
-    }, { rootMargin: "800px 0px" }).observe(inlineCalendly);
-  } else {
-    mountInlineCalendly();
-  }
-}
+document.querySelector("[data-calendar-open]")?.addEventListener("click", mountInlineCalendly);
 
 let bookingClosing = false;
 
@@ -390,12 +390,18 @@ function startBookingTimer() {
   }, 250);
 }
 
+// Opens the booking modal at once; the calendar inside it loads in the
+// background (a "Loading calendar" note shows until it arrives).
 function openBooking() {
   if (!bookingModal || !calendlyParent) return false;
   if (!calendlyMounted) {
-    if (!window.Calendly) return false; // widget not loaded yet: fall through to #booking
-    window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: calendlyParent });
     calendlyMounted = true;
+    loadCalendly()
+      .then(() => window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: calendlyParent }))
+      .catch(() => {
+        calendlyMounted = false;
+        calendarError(calendlyParent);
+      });
   }
   bookingClosing = false;
   bookingModal.classList.remove("is-closing");
@@ -429,31 +435,13 @@ function closeBooking() {
 
 document.querySelectorAll(".js-cta").forEach((trigger) => {
   if (!bookingModal) return;
-  const warm = () => loadCalendly().catch(() => {});
-  trigger.addEventListener("pointerenter", warm, { once: true });
-  trigger.addEventListener("focus", warm, { once: true });
-  trigger.addEventListener("touchstart", warm, { once: true, passive: true });
+  // Desktop only: a mouse hovering a booking button gets the calendar a head
+  // start. Touches never trigger it, so phones only download it on a tap.
+  trigger.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") loadCalendly().catch(() => {});
+  }, { once: true });
   trigger.addEventListener("click", (event) => {
-    if (openBooking()) {
-      event.preventDefault();
-      return;
-    }
-    // Widget not ready yet: hold the click briefly for it, else go to the booking page.
-    event.preventDefault();
-    let done = false;
-    const fallback = () => {
-      if (done) return;
-      done = true;
-      window.location.assign(trigger.href);
-    };
-    setTimeout(fallback, 2500);
-    loadCalendly()
-      .then(() => {
-        if (done) return;
-        done = true;
-        if (!openBooking()) window.location.assign(trigger.href);
-      })
-      .catch(fallback);
+    if (openBooking()) event.preventDefault();
   });
 });
 
