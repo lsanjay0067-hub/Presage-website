@@ -91,6 +91,7 @@ async function route() {
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
   document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.view === view));
   $('#sidebar').classList.remove('open');
+  closePanel();
   if (view === 'chat') {
     const id = location.hash.split('/')[2] || null;
     if (id !== chatId || !id) await openChat(id);
@@ -119,7 +120,9 @@ function greet() {
   const h = new Date().getHours();
   const part = h < 12 ? 'Morning' : h < 18 ? 'Afternoon' : 'Evening';
   const n = S.stats.yourMove;
-  $('#greeting').textContent = n ? `${part}. ${n} ${n === 1 ? 'brand is' : 'brands are'} waiting on you.` : `${part}. Who are we landing today?`;
+  $('#greeting').innerHTML = n
+    ? `${part}. <em>${n} ${n === 1 ? 'brand is' : 'brands are'}</em> waiting on you.`
+    : `${part}. Who are we <em>landing</em> today?`;
 }
 
 async function openChat(id) {
