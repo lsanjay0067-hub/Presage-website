@@ -113,11 +113,12 @@ test('every image the homepage references exists', async () => {
   for (const src of srcs) await access(new URL(src, root));
 });
 
-test('hero wall: one group blur over the left, fading out before the right column', async () => {
+test('hero wall: one graded group blur, strong on the left, light through the middle, clear on the right', async () => {
   const js = await read('script.js');
   assert.match(js, /const groupBlur = \(fresh\) =>/);
   assert.match(js, /groupBlur\(fresh\);/);
-  assert.match(js, /fade\.addColorStop\(0\.88, "rgba\(0, 0, 0, 0\)"\);/);
+  assert.match(js, /maskWith\(lightCtx, sw, sh, \[\[0, 1\], \[0\.6, 1\]/);
+  assert.match(js, /maskWith\(strongCtx, sw, sh, \[\[0, 1\], \[0\.2, 1\]/);
   assert.match(js, /ctx\.fillStyle = `rgb\(\$\{BG\}\)`;/);
 });
 
