@@ -2072,6 +2072,64 @@ main .section .button-primary,
   color: var(--green);
 }
 
+/* founder page: photo and the profile links */
+.founder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.founder-photo {
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--green-dim);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.founder-links a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid rgba(189, 247, 184, 0.2);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--white);
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.founder-links a span {
+  color: var(--grey-3);
+}
+
+.founder-links a:hover,
+.founder-links a:focus-visible {
+  border-color: var(--green);
+  background: var(--surface-2);
+}
+
+.fine-print a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 540px) {
   .about-fact {
     grid-template-columns: 1fr;

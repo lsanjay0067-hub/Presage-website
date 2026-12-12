@@ -1,6 +1,6 @@
 # About Presage Retention
 
-Presage Retention is a brand-focused retention studio for ecommerce brands. It uses email as a brand channel: the flows and campaigns that carry the story customers stay for, and turn it into repeat purchases that compound.
+Presage Retention is an on-brand email marketing and retention studio for ecommerce brands. It uses email as a brand channel: the flows and campaigns that carry the story customers stay for, and turn it into repeat purchases that compound.
 
 ## Presage Retention at a glance
 
@@ -28,6 +28,6 @@ Every brand starts with the Audit, which ranks every gap in its brand, deliverab
 
 ## The founder
 
-Presage Retention is founded and run by Sanjay Tamang. Every program is built and run by the founder, never handed to a junior, and the client roster stays small so the work stays deep.
+Presage Retention is founded and run by [Sanjay Tamang](https://www.presageretention.com/sanjay), known online as Jay Jay. Every program is built and run by the founder, never handed to a junior, and the client roster stays small so the work stays deep. Find Sanjay on [Instagram (@jayjay.presage)](https://www.instagram.com/jayjay.presage/) and [LinkedIn](https://www.linkedin.com/in/sanjaytamang00/).
 
 [Book a call](https://www.presageretention.com/work-with-us) · [Back to Presage Retention](https://www.presageretention.com/)

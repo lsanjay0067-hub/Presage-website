@@ -4,7 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html', 'about.html'];
+const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html', 'about.html', 'sanjay.html'];
 
 test('every page links the dark search icons, and the files exist', async () => {
   for (const page of PAGES) {
@@ -238,21 +238,44 @@ test('memory budget: trimmed wall and carousel, shared card size, no extra hero 
   assert.match(js, /prefersReducedMotion && !heroIdle/);
 });
 
-test('social profiles are visible links only, never claimed as the same entity', async () => {
+test('founder profiles are linked as the same person, with short links and no dead icons', async () => {
+  const IG = 'https://www.instagram.com/jayjay.presage/';
+  const LI = 'https://www.linkedin.com/in/sanjaytamang00/';
   for (const page of PAGES) {
     const html = await read(page);
-    // footer icons stay for visitors, but crawlers are told not to follow them
-    assert.match(html, /<a href="https:\/\/www\.linkedin\.com\/in\/sanjaytamang00\/" aria-label="LinkedIn" data-social="linkedin" rel="nofollow noopener noreferrer" target="_blank">/, page);
-    assert.match(html, /<a href="https:\/\/www\.instagram\.com\/presage\.retention" aria-label="Instagram" data-social="instagram" rel="nofollow noopener noreferrer" target="_blank">/, page);
-    // no rel="me" and no JSON-LD sameAs, so search and AI engines do not merge
-    // profile details (such as a location) into the Presage business entity
-    assert.ok(!html.includes('rel="me"'), page);
+    assert.ok(html.includes(`<a href="${LI}" aria-label="Sanjay Tamang on LinkedIn" data-social="linkedin" rel="me noopener" target="_blank">`), page);
+    assert.ok(html.includes(`<a href="${IG}" aria-label="Jay Jay (Sanjay Tamang) on Instagram" data-social="instagram" rel="me noopener" target="_blank">`), page);
+    assert.ok(!html.includes('presage.retention'), `${page} still links the old Instagram`);
+    assert.ok(!html.includes('href="#"'), `${page} has a dead link`);
+    assert.ok(html.includes('founded by <a href="/sanjay">Sanjay Tamang</a>'), `${page} footer names the founder`);
+    // only the founder's own profiles are ever claimed, never anything else
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-      assert.ok(!block[1].includes('sameAs'), `${page} JSON-LD sameAs`);
+      for (const m of block[1].matchAll(/"sameAs": (\[[^\]]*\])/g)) assert.deepEqual(JSON.parse(m[1]), [LI, IG], page);
     }
   }
-  for (const f of ['llms.txt', 'llms-full.txt', 'index.md']) {
-    assert.ok(!/instagram\.com|linkedin\.com/.test(await read(f)), f);
+  const html = await read('sanjay.html');
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find((n) => n['@type'] === 'ProfilePage').mainEntity['@id'], 'https://www.presageretention.com/#founder');
+  const person = graph.find((n) => n['@type'] === 'Person');
+  assert.equal(person.name, 'Sanjay Tamang');
+  assert.ok(person.alternateName.includes('Jay Jay'));
+  assert.ok(person.knowsAbout.includes('On-brand email marketing'));
+  assert.match(html, /<h1>Sanjay Tamang<\/h1>/);
+  const { redirects } = JSON.parse(await read('vercel.json'));
+  const to = Object.fromEntries(redirects.map((r) => [r.source, r.destination]));
+  assert.equal(to['/ig'], IG);
+  assert.equal(to['/in'], LI);
+  assert.equal(to['/founder'], '/sanjay');
+  assert.ok(redirects.every((r) => r.permanent === false));
+});
+
+test('pages prefetch internal links on hover so navigation feels instant', async () => {
+  for (const page of PAGES) {
+    const rules = (await read(page)).match(/<script type="speculationrules">([\s\S]*?)<\/script>/);
+    assert.ok(rules, page);
+    const json = JSON.parse(rules[1]);
+    // prefetch only: prerendering would run analytics for pages nobody opened
+    assert.ok(json.prefetch && !json.prerender, page);
   }
 });
 
