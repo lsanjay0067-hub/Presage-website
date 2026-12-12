@@ -1364,11 +1364,16 @@ main .section .button-primary,
 
 /* ---------- faq ---------- */
 
-.faq-more {
+/* FAQ: the first four questions show; the rest sit behind "See more". */
+.faq-grid:not(.is-expanded) .faq-item:nth-child(n + 5) {
   display: none;
+}
+
+.faq-more {
+  display: flex;
   justify-content: center;
   width: fit-content;
-  margin: 18px auto 0;
+  margin: 28px auto 0;
   padding: 12px 22px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
@@ -2423,15 +2428,6 @@ body.has-modal {
   .stat span {
     font-size: 12px;
     line-height: 1.25;
-  }
-
-  /* FAQ: first three on phones, the rest behind a toggle. */
-  .faq-grid:not(.is-expanded) .faq-item:nth-child(n + 4) {
-    display: none;
-  }
-
-  .faq-more {
-    display: flex;
   }
 
   .days-step {

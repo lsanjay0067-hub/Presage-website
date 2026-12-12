@@ -439,7 +439,7 @@ if (faqMore && faqList) {
   faqMore.addEventListener("click", () => {
     const expanded = faqList.classList.toggle("is-expanded");
     faqMore.setAttribute("aria-expanded", String(expanded));
-    faqMore.textContent = expanded ? "Show fewer questions" : "Show all questions";
+    faqMore.textContent = expanded ? "See less" : "See more";
   });
 }
 
