@@ -114,6 +114,71 @@ if (wall && wall.getContext) {
   grainCtx.putImageData(grainData, 0, 0);
   const grain = ctx.createPattern(grainTile, "repeat");
 
+  // Group blur: the left of the wall is blurred as one layer over all the
+  // columns together, rather than column by column, so there are no hard
+  // card or column edges. The frame is shrunk twice and grown back with
+  // smoothing (a cheap, even blur), then faded out towards the right so it
+  // melts into the clear emails there. Phones blur the whole wall.
+  const blurSmall = document.createElement("canvas");
+  const blurTiny = document.createElement("canvas");
+  const smallCtx = blurSmall.getContext("2d");
+  const tinyCtx = blurTiny.getContext("2d");
+  const sizeTo = (canvas, w, h) => {
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  };
+  // The wall drifts under a pixel per frame, so the blurred copy is only
+  // rebuilt every other frame and reused in between.
+  let blurTick = 0;
+  const groupBlur = (fresh) => {
+    const W = wall.width;
+    const H = wall.height;
+    const phone = cols <= 2;
+    const bw = W;
+    const sw = Math.max(1, Math.round(bw / 8));
+    const sh = Math.max(1, Math.round(H / 8));
+    const tw = Math.max(1, Math.round(bw / 32));
+    const th = Math.max(1, Math.round(H / 32));
+    const resized = blurSmall.width !== sw || blurSmall.height !== sh;
+    sizeTo(blurSmall, sw, sh);
+    sizeTo(blurTiny, tw, th);
+    blurTick += 1;
+    if (fresh || resized || blurTick % 2 === 1) {
+      smallCtx.imageSmoothingEnabled = tinyCtx.imageSmoothingEnabled = true;
+      smallCtx.imageSmoothingQuality = tinyCtx.imageSmoothingQuality = "high";
+      smallCtx.globalCompositeOperation = "copy";
+      tinyCtx.globalCompositeOperation = "copy";
+      smallCtx.drawImage(wall, 0, 0, bw, H, 0, 0, sw, sh);
+      tinyCtx.drawImage(blurSmall, 0, 0, sw, sh, 0, 0, tw, th);
+      smallCtx.drawImage(blurTiny, 0, 0, tw, th, 0, 0, sw, sh);
+      if (!phone) {
+        // Fully blurred under the copy, then an eased fade that stays strong
+        // past the middle column's left edge (so no hard edge shows there)
+        // and clears just before the right-hand column. The fade is applied
+        // at the small size; it is smooth, so it scales up cleanly.
+        const fade = smallCtx.createLinearGradient(0, 0, sw, 0);
+        fade.addColorStop(0, "rgba(0, 0, 0, 1)");
+        fade.addColorStop(0.66, "rgba(0, 0, 0, 1)");
+        fade.addColorStop(0.74, "rgba(0, 0, 0, 0.6)");
+        fade.addColorStop(0.8, "rgba(0, 0, 0, 0.25)");
+        fade.addColorStop(0.88, "rgba(0, 0, 0, 0)");
+        smallCtx.globalCompositeOperation = "destination-in";
+        smallCtx.fillStyle = fade;
+        smallCtx.fillRect(0, 0, sw, sh);
+      }
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    // Plain bilinear is enough to enlarge an already-blurred image, and it
+    // costs well under half of the "high" setting.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "low";
+    ctx.drawImage(blurSmall, 0, 0, sw, sh, 0, 0, bw, H);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  };
+
   let cols = 5, gap = 18, colW = 0, scale = 1, loopSeconds = 46;
   let elapsed = 0, last = 0, raf = 0, released = false;
 
@@ -139,9 +204,14 @@ if (wall && wall.getContext) {
     }
   };
 
-  const paint = () => {
+  // `fresh` is false only for animation frames, which may reuse the blur.
+  const paint = (fresh = true) => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.clearRect(0, 0, wall.clientWidth, wall.clientHeight);
+    // Opaque page colour first, so the blur below has no see-through gaps
+    // between columns to leave edges in.
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = `rgb(${BG})`;
+    ctx.fillRect(0, 0, wall.clientWidth, wall.clientHeight);
     const height = wall.clientHeight;
     const progress = (elapsed / loopSeconds) % 1;
     for (let i = 0; i < cols && i < sources.length; i += 1) {
@@ -172,6 +242,7 @@ if (wall && wall.getContext) {
     }
     const width = wall.clientWidth;
     ctx.globalAlpha = 1;
+    groupBlur(fresh);
     // Shade behind the copy: darkest at the left edge, clearing to the right
     // so the emails there stay visible. Phones carry text across the full
     // width, so they get an even, lighter shade.
@@ -203,7 +274,7 @@ if (wall && wall.getContext) {
     if (!running()) { last = 0; return; }
     if (last) elapsed += Math.min(0.1, (now - last) / 1000);
     last = now;
-    paint();
+    paint(false);
     raf = requestAnimationFrame(frame);
   };
   wallKick = (repaint) => {

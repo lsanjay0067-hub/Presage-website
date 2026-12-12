@@ -113,6 +113,25 @@ test('every image the homepage references exists', async () => {
   for (const src of srcs) await access(new URL(src, root));
 });
 
+test('hero wall: one group blur over the left, fading out before the right column', async () => {
+  const js = await read('script.js');
+  assert.match(js, /const groupBlur = \(fresh\) =>/);
+  assert.match(js, /groupBlur\(fresh\);/);
+  assert.match(js, /fade\.addColorStop\(0\.88, "rgba\(0, 0, 0, 0\)"\);/);
+  assert.match(js, /ctx\.fillStyle = `rgb\(\$\{BG\}\)`;/);
+});
+
+test('clean layout: one heading font, fewer CTAs, plain stats, even testimonials, one-column FAQ', async () => {
+  const html = await read('index.html');
+  for (const gone of ['>Book now<', '>Find my architecture<', 'class="proof-cta']) assert.ok(!html.includes(gone), gone);
+  const css = await read('styles.css');
+  assert.match(css, /\nh2 \{[^}]*font-family: var\(--font-headline\);/);
+  assert.match(css, /\.faq-grid \{\s*display: grid;\s*grid-template-columns: 1fr;/);
+  assert.match(css, /\.quote-col \{\s*display: contents;/);
+  assert.ok(!css.includes('quote-float'));
+  assert.match(css, /\.stat \+ \.stat \{\s*border-left/);
+});
+
 test('carousel CTA sits right above the stats', async () => {
   const html = await read('index.html');
   const strip = html.indexOf('data-strip');
@@ -170,7 +189,7 @@ test('phone: hamburger nav, three FAQs with a toggle, square stats', async () =>
 
 test('email carousel starts right below the hero with no top padding', async () => {
   const css = await read('styles.css');
-  assert.match(css, /\.strip-section \{\s*padding: 0 0 clamp\(56px, 7vw, 88px\);/);
+  assert.match(css, /\.strip-section \{\s*padding: 0;/);
   const html = await read('index.html');
   assert.match(html, /<\/section>\n\n    <section class="strip-section"/);
 });
