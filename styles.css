@@ -257,9 +257,14 @@ p {
   padding-left: 0;
 }
 
+/* Logo.png carries 10px of empty space on its left (of 91px height), so the
+   image is pulled left by that much to put the visible logo on the same left
+   line as the hero copy. */
 .brand img {
+  --logo-h: 34px;
   width: auto;
-  height: 26px;
+  height: var(--logo-h);
+  margin-left: calc(var(--logo-h) * -10 / 91);
 }
 
 .hero-partners {
@@ -2201,11 +2206,11 @@ body.has-modal {
 
   .brand {
     min-height: 64px;
-    padding-left: 12px;
+    padding-left: 14px;
   }
 
   .brand img {
-    height: 28px;
+    --logo-h: 30px;
   }
 
   .nav-links,
