@@ -313,3 +313,14 @@ test('hero headline: Stack Sans Headline, thinnest weight, normal case', async (
   await access(new URL('Assets/fonts/stack-sans-headline.woff2', root));
   assert.match(await read('index.html'), /<link rel="preload" href="\/Assets\/fonts\/stack-sans-headline\.woff2" as="font"/);
 });
+
+test('every page loads cookieless Vercel Web Analytics, and the privacy page says so', async () => {
+  for (const page of PAGES) {
+    const html = await read(page);
+    assert.equal(html.match(/<script src="\/_vercel\/insights\/script\.js" defer><\/script>/g)?.length, 1, `${page} loads analytics once`);
+    assert.ok(html.indexOf('_vercel/insights') < html.indexOf('</head>'), `${page} loads analytics in the head`);
+  }
+  for (const file of ['privacy.html', 'privacy.md']) {
+    assert.match(await read(file), /anonymous page views with Vercel Web Analytics, which sets no cookies/);
+  }
+});
