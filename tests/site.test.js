@@ -113,15 +113,27 @@ test('every image the homepage references exists', async () => {
   for (const src of srcs) await access(new URL(src, root));
 });
 
-test('stats sit between the email carousel and its CTA', async () => {
+test('carousel CTA sits right above the stats', async () => {
   const html = await read('index.html');
   const strip = html.indexOf('data-strip');
   const stats = html.indexOf('class="stats-section"');
   const cta = html.indexOf('class="strip-cta');
-  assert.ok(strip > 0 && stats > strip && cta > stats);
+  assert.ok(strip > 0 && cta > strip && stats > cta);
 });
 
-test('animations: no hero streaks, plain carousel, growing day cards, reduced motion', async () => {
+test('body: payback calculator before the offer, product subscribed branch, bigger CTAs, glowing ticks', async () => {
+  const html = await read('index.html');
+  const calc = html.indexOf('id="calculator"');
+  const offer = html.indexOf('id="method"');
+  assert.ok(html.indexOf('id="journey"') < calc && calc < offer && offer < html.indexOf('id="how-it-works"'));
+  assert.match(html, /<small>Branch<\/small><b>Product subscribed<\/b>/);
+  assert.ok(!html.includes('<b>Subscribed</b>'));
+  const css = await read('styles.css');
+  assert.match(css, /main \.section \.button-primary,\s*\.strip-cta \.button-primary \{\s*min-height: 54px;\s*padding-inline: 48px;/);
+  assert.match(css, /\.offer-item:hover \.offer-tick,\s*\.offer-item:focus-within \.offer-tick \{[^}]*box-shadow/);
+});
+
+test('animations: no hero streaks, plain carousel, focused day card, reduced motion', async () => {
   const html = await read('index.html');
   assert.ok(!html.includes('hero-streak'));
   assert.ok(!html.includes('scroll-cue'));
@@ -130,14 +142,15 @@ test('animations: no hero streaks, plain carousel, growing day cards, reduced mo
   assert.ok(!css.includes('streak'));
   assert.ok(!css.includes('scroll-cue'));
   assert.ok(!/strip-wave|strip-enter|is-armed|is-waving/.test(css));
-  assert.match(css, /\.days-step\.is-grown \.days-card \{\s*transform: scale\(1\);/);
+  assert.match(css, /\.days-step\.is-focus \.days-card \{[^}]*transform: scale\(1\.06\);/);
   const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
   for (const selector of ['.strip-track', '.days-card']) {
     assert.ok(reduced.includes(selector), selector);
   }
   const js = await read('script.js');
   assert.match(js, /heroInner\.style\.opacity/);
-  assert.match(js, /is-grown/);
+  assert.match(js, /classList\.add\("is-focus"\)/);
+  assert.ok(!js.includes('is-grown'));
 });
 
 test('phone: hamburger nav, three FAQs with a toggle, square stats', async () => {

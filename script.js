@@ -573,23 +573,14 @@ if (hero && !prefersReducedMotion) {
 }
 
 // ---------- first 60 days: circles light as the rail fills on scroll ----------
+// The card nearest the middle of the screen is "in focus" and grows past the
+// others. The focus follows the scroll both ways, so every card gets its turn
+// going down and again coming back up.
 const days = document.querySelector("[data-days]");
 if (days) {
   const steps = [...days.querySelectorAll("[data-days-step]")];
-
-  // Each card grows from small to full size the first time it scrolls in.
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    const growObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-grown");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.25, rootMargin: "0px 0px -8%" });
-    steps.forEach((step) => growObserver.observe(step));
-  } else {
-    steps.forEach((step) => step.classList.add("is-grown"));
-  }
+  const cards = steps.map((step) => step.querySelector(".days-card"));
+  let focused = -1;
   const nums = steps.map((step) => step.querySelector(".days-num"));
   const rail = days.querySelector(".days-rail");
   const fill = days.querySelector("[data-days-fill]");
@@ -607,6 +598,27 @@ if (days) {
       const box = nums[i].getBoundingClientRect();
       step.classList.toggle("is-lit", box.top + box.height / 2 <= line);
     });
+
+    // Focus: the card whose centre is closest to the middle of the screen.
+    // offsetTop is used rather than the drawn box so the card's own scaling
+    // never feeds back into which card wins.
+    const mid = window.innerHeight * 0.5;
+    const listTop = days.getBoundingClientRect().top;
+    let best = 0;
+    let bestDistance = Infinity;
+    steps.forEach((step, i) => {
+      const centre = listTop + step.offsetTop + cards[i].offsetHeight / 2;
+      const distance = Math.abs(centre - mid);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = i;
+      }
+    });
+    if (best !== focused) {
+      if (focused >= 0) steps[focused].classList.remove("is-focus");
+      steps[best].classList.add("is-focus");
+      focused = best;
+    }
   };
 
   const request = () => {
