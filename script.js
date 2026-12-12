@@ -52,7 +52,7 @@ let wallKick = () => {};
 if (wall && wall.getContext) {
   const ctx = wall.getContext("2d", { alpha: true });
   const SRC_W = 340; // stitched column image width in px
-  const ALPHA = 0.28;
+  const BG = "9, 15, 21"; // --bg as rgb
   const MAX_PIXELS = 2e6;
   // Each source is given without an extension: AVIF first (about half the
   // bytes), falling back to WebP on browsers that cannot decode AVIF.
@@ -67,12 +67,38 @@ if (wall && wall.getContext) {
     img.src = `${base}.avif`;
     return img;
   };
-  // Only the columns on screen are downloaded: phones show two of the five,
-  // so they skip three images. More load if the window widens.
+  // The wall reads like a video behind the copy: columns under the left-hand
+  // text are soft-focus and dim, columns on the right sharp and brighter.
+  // The soft and heavy versions are pre-blurred files (wall-N-soft,
+  // wall-N-heavy), so nothing is blurred live. Phones show two columns, both
+  // under the text, so both are soft. Only the variants on screen download.
   const sources = wall.dataset.srcs.split(" ");
-  const images = [];
+  const images = {};
+  const variantFor = (i) => {
+    if (cols <= 2) return "soft";
+    const centre = (i + 0.5) / cols;
+    return centre < 0.35 ? "heavy" : centre < 0.6 ? "soft" : "sharp";
+  };
+  const alphaFor = (i) => (cols <= 2 ? 0.5 : 0.34 + 0.56 * ((i + 0.5) / cols));
+  const imageFor = (i) => {
+    const variant = variantFor(i);
+    const key = `${i}:${variant}`;
+    if (!images[key]) images[key] = loadImage(variant === "sharp" ? sources[i] : `${sources[i]}-${variant}`, i < 2);
+    return images[key];
+  };
   const ensureImages = (count) => {
-    for (let i = images.length; i < Math.min(count, sources.length); i += 1) images.push(loadImage(sources[i], i < 2));
+    for (let i = 0; i < Math.min(count, sources.length); i += 1) if (!sequenceColumn(i)) imageFor(i);
+    if (cols >= 3) ensureSequence();
+  };
+
+  // The right-hand column plays every email in turn (01 to 10) instead of
+  // repeating its own pair. These are the same files the carousel below
+  // uses, so they download once for both.
+  const sequenceBases = (wall.dataset.sequence || "").split(" ").filter(Boolean);
+  const sequence = [];
+  const sequenceColumn = (i) => cols >= 3 && sequenceBases.length > 0 && i === cols - 1;
+  const ensureSequence = () => {
+    for (let k = sequence.length; k < sequenceBases.length; k += 1) sequence.push(loadImage(sequenceBases[k], false));
   };
   const atmos = loadImage(wall.dataset.atmos, false);
 
@@ -116,12 +142,28 @@ if (wall && wall.getContext) {
   const paint = () => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, wall.clientWidth, wall.clientHeight);
-    ctx.globalAlpha = ALPHA;
     const height = wall.clientHeight;
     const progress = (elapsed / loopSeconds) % 1;
-    for (let i = 0; i < cols; i += 1) {
-      const img = images[i];
-      if (!img || !img.ready) continue;
+    for (let i = 0; i < cols && i < sources.length; i += 1) {
+      if (sequenceColumn(i)) {
+        // Same pace as the paired columns: two cards per loop period.
+        const cardH = colW * (1120 / 524);
+        const gapY = colW * (20 / 340);
+        const step = cardH + gapY;
+        const period = step * sequence.length;
+        const offset = ((elapsed * 2 * step) / loopSeconds) % period;
+        const shift = i % 2 === 0 ? period - offset : offset;
+        const x = i * (colW + gap);
+        ctx.globalAlpha = alphaFor(i);
+        for (let k = 0, y = -shift; y < height; k += 1, y += step) {
+          const card = sequence[k % sequence.length];
+          if (card.ready && y + cardH > 0) ctx.drawImage(card, x, y, colW, cardH);
+        }
+        continue;
+      }
+      const img = imageFor(i);
+      if (!img.ready) continue;
+      ctx.globalAlpha = alphaFor(i);
       const loopH = (img.naturalHeight / img.naturalWidth) * colW;
       // Even columns drift down, odd columns drift up.
       const shift = (i % 2 === 0 ? 1 - progress : progress) * loopH;
@@ -130,6 +172,21 @@ if (wall && wall.getContext) {
     }
     const width = wall.clientWidth;
     ctx.globalAlpha = 1;
+    // Shade behind the copy: darkest at the left edge, clearing to the right
+    // so the emails there stay visible. Phones carry text across the full
+    // width, so they get an even, lighter shade.
+    const shade = ctx.createLinearGradient(0, 0, width, 0);
+    if (cols <= 2) {
+      shade.addColorStop(0, `rgba(${BG}, 0.56)`);
+      shade.addColorStop(1, `rgba(${BG}, 0.34)`);
+    } else {
+      shade.addColorStop(0, `rgba(${BG}, 0.72)`);
+      shade.addColorStop(0.4, `rgba(${BG}, 0.46)`);
+      shade.addColorStop(0.68, `rgba(${BG}, 0.06)`);
+      shade.addColorStop(1, `rgba(${BG}, 0)`);
+    }
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, height);
     // Light leak, vignette and the fade into the page colour, stretched to
     // the hero exactly as the percentage-based CSS gradients were.
     if (atmos.ready) ctx.drawImage(atmos, 0, 0, width, height);
