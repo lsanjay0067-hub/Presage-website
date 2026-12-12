@@ -87,7 +87,18 @@ if (wall && wall.getContext) {
     return images[key];
   };
   const ensureImages = (count) => {
-    for (let i = 0; i < Math.min(count, sources.length); i += 1) imageFor(i);
+    for (let i = 0; i < Math.min(count, sources.length); i += 1) if (!sequenceColumn(i)) imageFor(i);
+    if (cols >= 3) ensureSequence();
+  };
+
+  // The right-hand column plays every email in turn (01 to 10) instead of
+  // repeating its own pair. These are the same files the carousel below
+  // uses, so they download once for both.
+  const sequenceBases = (wall.dataset.sequence || "").split(" ").filter(Boolean);
+  const sequence = [];
+  const sequenceColumn = (i) => cols >= 3 && sequenceBases.length > 0 && i === cols - 1;
+  const ensureSequence = () => {
+    for (let k = sequence.length; k < sequenceBases.length; k += 1) sequence.push(loadImage(sequenceBases[k], false));
   };
   const atmos = loadImage(wall.dataset.atmos, false);
 
@@ -134,6 +145,22 @@ if (wall && wall.getContext) {
     const height = wall.clientHeight;
     const progress = (elapsed / loopSeconds) % 1;
     for (let i = 0; i < cols && i < sources.length; i += 1) {
+      if (sequenceColumn(i)) {
+        // Same pace as the paired columns: two cards per loop period.
+        const cardH = colW * (1120 / 524);
+        const gapY = colW * (20 / 340);
+        const step = cardH + gapY;
+        const period = step * sequence.length;
+        const offset = ((elapsed * 2 * step) / loopSeconds) % period;
+        const shift = i % 2 === 0 ? period - offset : offset;
+        const x = i * (colW + gap);
+        ctx.globalAlpha = alphaFor(i);
+        for (let k = 0, y = -shift; y < height; k += 1, y += step) {
+          const card = sequence[k % sequence.length];
+          if (card.ready && y + cardH > 0) ctx.drawImage(card, x, y, colW, cardH);
+        }
+        continue;
+      }
       const img = imageFor(i);
       if (!img.ready) continue;
       ctx.globalAlpha = alphaFor(i);

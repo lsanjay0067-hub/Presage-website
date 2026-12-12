@@ -164,7 +164,10 @@ test('email carousel starts right below the hero with no top padding', async () 
 
 test('memory budget: trimmed wall and carousel, shared card size, no extra hero layers', async () => {
   const html = await read('index.html');
-  const wall = html.match(/<canvas class="hero-wall" aria-hidden="true" data-wall data-srcs="([^"]+)" data-atmos="Assets\/hero-atmos"><\/canvas>/);
+  const wall = html.match(/<canvas class="hero-wall" aria-hidden="true" data-wall data-srcs="([^"]+)" data-atmos="Assets\/hero-atmos" data-sequence="([^"]+)"><\/canvas>/);
+  const sequence = wall[2].split(' ');
+  assert.deepEqual(sequence, Array.from({ length: 10 }, (_, i) => `Assets/email-${String(i + 1).padStart(2, '0')}`));
+  for (const base of sequence) { await access(new URL(`${base}.avif`, root)); await access(new URL(`${base}.webp`, root)); }
   assert.ok(wall, 'hero wall is a canvas');
   const srcs = wall[1].split(' ');
   assert.equal(srcs.length, 5);
