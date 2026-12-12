@@ -7,7 +7,7 @@ Presage Retention is a brand-focused retention studio for ecommerce brands. It u
 - **What it is:** A brand-focused retention studio for ecommerce brands that uses email as a brand channel.
 - **What it builds:** Email flows and campaigns, with SMS alongside, that carry a brand's story and turn it into repeat purchases and customer lifetime value.
 - **Platforms:** Klaviyo and Shopify. Presage is a Klaviyo partner and a Shopify partner.
-- **Who it works with:** Ecommerce brands worldwide, typically doing one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model.
+- **Who it works with:** Ecommerce brands worldwide, typically doing one to ten million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model.
 - **How it works:** The Audit, the Architecture, then monthly Compounding, starting with a structured first 60 days.
 - **Who does the work:** The founder, Sanjay Tamang, builds and runs every program. The roster is capped so each brand gets depth.
 - **How it is measured:** Revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value, not sends or hours.

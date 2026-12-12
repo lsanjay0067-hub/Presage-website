@@ -24,6 +24,6 @@ One flat monthly fee, agreed before any work starts. The first ninety days let t
 
 ## Who we work with
 
-Ecommerce brands, typically doing one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model.
+Ecommerce brands, typically doing one to ten million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model.
 
 [Book a call](https://www.presageretention.com/work-with-us) · [Back to Presage Retention](https://www.presageretention.com/)

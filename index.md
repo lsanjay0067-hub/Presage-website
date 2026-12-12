@@ -42,43 +42,43 @@ Klaviyo partner and Shopify partner.
 
 ### What is Presage Retention?
 
-Presage Retention is a brand-focused retention studio for ecommerce brands that uses email as a brand channel. We build the email flows and campaigns, on platforms like Klaviyo and Shopify, that carry a brand's story to its customers and turn it into repeat purchases and lifetime value, so retention compounds instead of fading the moment a discount code expires.
+Presage is my retention studio for ecommerce brands. I treat email as a brand channel: the flows and campaigns I build on Klaviyo and Shopify carry your brand's story to your customers and turn it into repeat purchases and lifetime value, so retention keeps compounding long after a discount code expires. If that sounds like what your brand needs, I'd love to jump on a call and see if we're a fit.
 
 ### How do you work with brands over the long term?
 
-Every brand starts with the Audit, which ranks every gap in its brand, deliverability, data and core flows by impact on repeat revenue. The Architecture then rebuilds the flows that carry the revenue floor and sets the narrative, segmentation and campaign foundations. From there the program compounds: every month we improve the system and measure revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value, with the founder running the work and a capped roster so each brand gets depth.
+We always start with the Audit, where I rank every gap in your brand, deliverability, data and core flows by its impact on repeat revenue. Then comes the Architecture: I rebuild the flows that carry your revenue floor and set up the narrative, segmentation and campaign foundations. From there it compounds. Every month I improve the system and we track revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value together. I keep my roster small so every brand gets real depth. I'm happy to walk you through what this would look like for you on a call.
 
 ### What does Presage take off our plate?
 
-The whole email and SMS channel, end to end: strategy, flow architecture, campaign design and copy, segmentation, deliverability, and reporting. Your team stays focused on product and growth while retention runs as its own system.
+The whole email and SMS channel, end to end: strategy, flow architecture, campaign design and copy, segmentation, deliverability and reporting. You and your team stay focused on product and growth while I look after retention. If that would take a weight off, let's talk and see if it's a good fit.
 
 ### Will you rebuild our Klaviyo flows?
 
-Only where it pays. The Audit reads your brand, revenue mix, deliverability, data health, and twelve core flows, then ranks every gap by its impact on repeat revenue and lifetime value. We rebuild the flows that carry the revenue floor and keep what is already working.
+Only where it pays off for you. In the Audit I go through your brand, revenue mix, deliverability, data health and twelve core flows, then rank every gap by its impact on repeat revenue and lifetime value. I rebuild the flows that carry your revenue floor and happily keep whatever is already working. On a call I can give you a first read on where yours stand.
 
 ### Is my brand the right fit for Presage?
 
-The best fit is an ecommerce brand doing roughly one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. If you are close to that, the free audit call will tell us both quickly whether it makes sense.
+I do my best work with ecommerce brands doing roughly one to ten million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. If you're close to that, or just not sure, book a free call with me. We'll find out together pretty quickly whether it makes sense, with no pressure either way.
 
 ### Who actually works on our account?
 
-The founder. Every program is built and run by the founder and never handed to a junior. The client roster is capped so the work stays deep.
+I do. I build and run every program myself and never hand it off to a junior. I keep my client roster small on purpose so I can go deep with each brand. Book a call and you'll meet the person doing the work.
 
 ### How soon will our email revenue lift?
 
-Rebuilt welcome, cart, and post-purchase flows can move revenue within weeks. The deeper lifetime-value effect, from repeat purchase rate and cohort value, builds over the following quarters.
+Often sooner than people expect. Rebuilt welcome, cart and post-purchase flows can start moving revenue within weeks, and the deeper lifetime-value effect, from repeat purchase rate and cohort value, keeps building over the following quarters. On a call I can share what a realistic timeline looks like for your brand.
 
 ### How does pricing work?
 
-One flat monthly retainer, set by the size and scope of your program and agreed before any work starts. It covers strategy, flows, campaigns, design, and reporting, and the program is measured on revenue, not sends or hours.
+Simple and flat: one monthly retainer, set by the size and scope of your program and agreed before any work starts. It covers strategy, flows, campaigns, design and reporting, and I measure the program on revenue, not sends or hours. Book a call and we can talk through what it would look like for your brand.
 
 ### Are we locked into a long contract?
 
-No long lock-in. The first ninety days give the flows and the initial narrative arc time to prove out. After that the engagement runs month to month, and either side can end it with thirty days' written notice.
+Not at all. The first ninety days give your flows and the initial story arc time to prove themselves. After that we go month to month, and either of us can end it with thirty days' written notice. I'd rather you stay because it's working, not because of a contract.
 
 ### Do we keep our accounts and data?
 
-Always. Your Klaviyo and Shopify accounts stay yours, Presage works under named, least-privilege access and a signed data processing agreement, and every flow, template, segment, and piece of copy we build belongs to you.
+Always, and that's a promise. Your Klaviyo and Shopify accounts stay yours. I work under named, least-privilege access and a signed data processing agreement, and every flow, template, segment and piece of copy I build belongs to you. Any other questions, bring them to a call and I'll answer them all.
 
 ## Ready to see where your email revenue is leaking?
 
