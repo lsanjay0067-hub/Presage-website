@@ -445,6 +445,12 @@ p {
   pointer-events: none;
 }
 
+/* The emails behind are brighter now; a soft shadow keeps the copy first. */
+.hero-title,
+.hero-lede {
+  text-shadow: 0 2px 28px rgba(5, 8, 12, 0.55);
+}
+
 .hero-title {
   max-width: 1000px;
   margin: 0 0 22px;

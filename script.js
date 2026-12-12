@@ -79,7 +79,7 @@ if (wall && wall.getContext) {
     const centre = (i + 0.5) / cols;
     return centre < 0.35 ? "heavy" : centre < 0.6 ? "soft" : "sharp";
   };
-  const alphaFor = (i) => (cols <= 2 ? 0.34 : 0.16 + 0.44 * ((i + 0.5) / cols));
+  const alphaFor = (i) => (cols <= 2 ? 0.5 : 0.34 + 0.56 * ((i + 0.5) / cols));
   const imageFor = (i) => {
     const variant = variantFor(i);
     const key = `${i}:${variant}`;
@@ -150,12 +150,12 @@ if (wall && wall.getContext) {
     // width, so they get an even, lighter shade.
     const shade = ctx.createLinearGradient(0, 0, width, 0);
     if (cols <= 2) {
-      shade.addColorStop(0, `rgba(${BG}, 0.62)`);
-      shade.addColorStop(1, `rgba(${BG}, 0.42)`);
+      shade.addColorStop(0, `rgba(${BG}, 0.56)`);
+      shade.addColorStop(1, `rgba(${BG}, 0.34)`);
     } else {
-      shade.addColorStop(0, `rgba(${BG}, 0.86)`);
-      shade.addColorStop(0.38, `rgba(${BG}, 0.6)`);
-      shade.addColorStop(0.7, `rgba(${BG}, 0.12)`);
+      shade.addColorStop(0, `rgba(${BG}, 0.72)`);
+      shade.addColorStop(0.4, `rgba(${BG}, 0.46)`);
+      shade.addColorStop(0.68, `rgba(${BG}, 0.06)`);
       shade.addColorStop(1, `rgba(${BG}, 0)`);
     }
     ctx.fillStyle = shade;
