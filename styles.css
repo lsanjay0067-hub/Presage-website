@@ -1544,45 +1544,6 @@ main .section .button-primary,
   background: #ffffff;
 }
 
-.calendar-gate {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  min-height: 660px;
-  padding: 32px 24px;
-  color: #3a3a3a;
-  text-align: center;
-}
-
-.calendar-gate p {
-  max-width: 300px;
-  margin: 0;
-  color: #4a4a4a;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.calendar-gate .calendar-gate-title {
-  color: #151515;
-  font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 1.1;
-}
-
-.calendar-gate .button {
-  margin-top: 8px;
-}
-
-.calendar-gate-link {
-  color: #3a3a3a;
-  font-size: 13px;
-}
-
-.calendly-inline-widget[hidden] {
-  display: none;
-}
-
 /* Shown while Calendly's calendar downloads (it is large on phones). */
 .calendly-inline-widget:empty::before,
 .booking-modal-calendar:empty::before {

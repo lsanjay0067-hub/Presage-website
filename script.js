@@ -401,12 +401,15 @@ function calendarError(parent) {
   parent.innerHTML = `<p class="calendar-error">The calendar could not load. <a href="${CALENDLY_PAGE}" target="_blank" rel="noopener">Open the booking page</a>.</p>`;
 }
 
+// The booking section's calendar shows by itself, with no button to press.
+// To keep the page fast it only starts downloading once the visitor scrolls
+// to within about 400px of it; until then a "Loading calendar" note holds
+// its place.
 const inlineCalendly = document.querySelector(".calendly-inline-widget");
-const calendarGate = document.querySelector("[data-calendar-gate]");
+let inlineMounted = false;
 function mountInlineCalendly() {
-  if (!inlineCalendly) return;
-  calendarGate?.remove();
-  inlineCalendly.hidden = false;
+  if (!inlineCalendly || inlineMounted) return;
+  inlineMounted = true;
   loadCalendly()
     .then(() => {
       // widget.js scans for inline widgets itself when it runs; only mount if it did not.
@@ -414,9 +417,23 @@ function mountInlineCalendly() {
         window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: inlineCalendly });
       }
     })
-    .catch(() => calendarError(inlineCalendly));
+    .catch(() => {
+      inlineMounted = false;
+      calendarError(inlineCalendly);
+    });
 }
-document.querySelector("[data-calendar-open]")?.addEventListener("click", mountInlineCalendly);
+if (inlineCalendly) {
+  if ("IntersectionObserver" in window) {
+    const calendarWatch = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      calendarWatch.disconnect();
+      mountInlineCalendly();
+    }, { rootMargin: "400px 0px" });
+    calendarWatch.observe(inlineCalendly);
+  } else {
+    mountInlineCalendly();
+  }
+}
 
 let bookingClosing = false;
 

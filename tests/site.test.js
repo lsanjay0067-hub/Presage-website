@@ -253,14 +253,17 @@ test('homepage defers the carousel and loads only the hero columns it shows', as
   assert.match(js, /requestIdleCallback/);
 });
 
-test('Calendly (about 3.3MB) loads only when someone asks to book', async () => {
+test('Calendly (about 3.3MB) shows by itself, but only once the visitor nears it', async () => {
   for (const page of ['index.html', 'work-with-us.html']) {
     const html = await read(page);
-    assert.match(html, /<button class="button button-primary" type="button" data-calendar-open>Show available times<\/button>/, page);
-    assert.match(html, /<div class="calendly-inline-widget" hidden /, page);
+    assert.ok(!html.includes('data-calendar-gate'), page);
+    assert.ok(!html.includes('Show available times'), page);
+    assert.match(html, /<div class="calendly-inline-widget" data-url=/, page);
+    assert.ok(!/<script[^>]+calendly/i.test(html), 'Calendly is not part of the first load: ' + page);
   }
   const js = await read('script.js');
-  assert.ok(!/observe\(inlineCalendly\)/.test(js), 'no scroll-triggered calendar');
+  assert.match(js, /calendarWatch\.observe\(inlineCalendly\)/);
+  assert.match(js, /rootMargin: "400px 0px"/);
   assert.ok(!/addEventListener\("touchstart", warm/.test(js), 'no touch-triggered calendar');
   assert.match(js, /event\.pointerType === "mouse"/);
 });
