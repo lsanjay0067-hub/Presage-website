@@ -10,8 +10,6 @@ Agent guide: https://www.presageretention.com/llms.txt
 
 We build your customer journey that feels like a brand experience and grow lifetime value and repeat purchases with on-brand emails.
 
-You leave with a teardown.
-
 Klaviyo partner and Shopify partner.
 
 ## At a glance

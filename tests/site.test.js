@@ -73,16 +73,29 @@ test('homepage FAQs lead with what Presage is, mirrored in FAQPage structured da
   assert.ok(questions.indexOf('How does pricing work?') > 4, 'pricing is not near the top');
 });
 
-test('hero: headline, normal-case note, and partner logos under it', async () => {
+test('hero: left-aligned copy, one announcement pill, no teardown line, partners under the button', async () => {
   const html = await read('index.html');
   assert.match(html, /<h1[^>]*><span>Product into rituals<\/span>/);
-  const note = html.indexOf('class="hero-note');
+  assert.match(html, /<p class="hero-badge hero-rise"><span>Now taking 2 more brands for holiday sales<\/span><strong>One spot left<\/strong><\/p>/);
+  assert.ok(!html.includes('hero-note') && !html.includes('You leave with a teardown'));
+  const button = html.indexOf('class="button button-primary button-glow js-cta hero-rise"');
   const partners = html.indexOf('class="hero-partners');
-  assert.ok(note > 0 && partners > note);
-  assert.ok(!html.includes('class="platforms'));
+  assert.ok(button > 0 && partners > button);
   const css = await read('styles.css');
-  const noteRule = css.match(/\.hero-note \{[^}]*\}/)[0];
-  assert.ok(!noteRule.includes('uppercase'));
+  assert.match(css, /\n\.hero \{[^}]*place-items: center start;[^}]*text-align: left;/);
+  assert.match(css, /\n\.hero-inner \{[^}]*margin-left: var\(--edge\);/);
+  // badge text and "One spot left" are one size: no separate font-size on the strong
+  assert.ok(!/\n\.hero-badge strong \{[^}]*font-size/.test(css));
+  // the wall: soft-focus files exist for every column
+  for (let n = 1; n <= 5; n += 1) for (const v of ['soft', 'heavy']) for (const ext of ['avif', 'webp']) await access(new URL(`Assets/wall-${n}-${v}.${ext}`, root));
+});
+
+test('desktop nav: no bar at the top, logo left, links centred, booking right', async () => {
+  const css = await read('styles.css');
+  const shell = css.match(/\n\.nav-shell \{[^}]*\}/)[0];
+  assert.match(shell, /grid-template-columns: 1fr auto 1fr;/);
+  assert.match(shell, /background: transparent;/);
+  assert.match(css, /\.nav-shell \.button-nav \{\s*justify-self: end;/);
 });
 
 test('Calendly is not loaded up front; script.js loads it on demand', async () => {
