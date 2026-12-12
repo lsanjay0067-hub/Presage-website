@@ -174,7 +174,7 @@ test('animations: no hero streaks, plain carousel, focused day card, reduced mot
   assert.ok(!js.includes('is-grown'));
 });
 
-test('phone: hamburger nav, three FAQs with a toggle, square stats', async () => {
+test('phone: hamburger nav, four FAQs with a See more toggle, square stats', async () => {
   for (const page of PAGES) {
     const html = await read(page);
     assert.match(html, /<button class="nav-toggle"[^>]*>\s*<span class="nav-toggle-lines" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/span>/, page);
@@ -183,7 +183,9 @@ test('phone: hamburger nav, three FAQs with a toggle, square stats', async () =>
   assert.match(html, /<button class="faq-more" type="button" aria-expanded="false" aria-controls="faq-list" data-faq-more>/);
   const css = await read('styles.css');
   const phone = css.slice(css.indexOf('@media (max-width: 540px)'));
-  assert.match(phone, /\.faq-grid:not\(\.is-expanded\) \.faq-item:nth-child\(n \+ 4\) \{\s*display: none;/);
+  assert.match(css, /\.faq-grid:not\(\.is-expanded\) \.faq-item:nth-child\(n \+ 5\) \{\s*display: none;/);
+  assert.match(css, /\.faq-more \{\s*display: flex;/);
+  assert.match(html, /data-faq-more>See more<\/button>/);
   assert.match(phone, /\.stat \{\s*aspect-ratio: 1;/);
   const js = await read('script.js');
   assert.match(js, /data-faq-more/);
