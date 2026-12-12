@@ -69,7 +69,7 @@
   --btn-text: #0a0f05;
   --col: min(680px, calc(100% - 40px));
   --wide: min(1120px, calc(100% - 40px));
-  --section-space: clamp(56px, 7vw, 88px);
+  --section-space: clamp(72px, 9vw, 128px);
   --font-display: "Average Sans", "Helvetica Neue", Arial, sans-serif;
   --font-headline: "Stack Sans Headline", "Helvetica Neue", Arial, sans-serif;
   --font-heading: "Azeret Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -133,12 +133,15 @@ h2 {
   text-wrap: balance;
 }
 
+/* Section headings share the hero's typeface, light and tight, so the page
+   reads as one system. */
 h2 {
-  margin-bottom: 20px;
-  font-size: clamp(30px, 3.1vw, 44px);
-  font-weight: 400;
-  line-height: 0.89;
-  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  font-family: var(--font-headline);
+  font-size: clamp(30px, 3.1vw, 46px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 h3 {
@@ -546,7 +549,7 @@ main .section .button-primary,
 .hero-rise:nth-child(5) { animation-delay: 330ms; }
 
 .section-heading {
-  margin-bottom: clamp(32px, 5vw, 48px);
+  margin-bottom: clamp(40px, 5vw, 64px);
   text-align: center;
 }
 
@@ -578,12 +581,14 @@ main .section .button-primary,
   align-content: center;
   justify-items: center;
   gap: 12px;
-  min-height: 200px;
-  padding: 32px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  background: #0b0b0d;
+  min-height: 160px;
+  padding: 24px 20px;
+  background: transparent;
   text-align: center;
+}
+
+.stat + .stat {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stat strong {
@@ -606,7 +611,7 @@ main .section .button-primary,
 /* ---------- email strip ---------- */
 
 .strip-section {
-  padding: 0 0 clamp(56px, 7vw, 88px);
+  padding: 0;
 }
 
 .strip {
@@ -648,7 +653,7 @@ main .section .button-primary,
 /* ---------- first 60 days ---------- */
 
 .days-section {
-  padding-block: clamp(56px, 7vw, 88px);
+  padding-block: var(--section-space);
 }
 
 .days {
@@ -1144,7 +1149,7 @@ main .section .button-primary,
 /* ---------- process ---------- */
 
 .process-section {
-  background: var(--surface-1);
+  background: transparent;
 }
 
 .process-grid {
@@ -1243,26 +1248,22 @@ main .section .button-primary,
   display: none;
 }
 
+/* Four testimonials in an even two-by-two grid: cards in a row share a height. */
 .quotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
+  gap: 16px;
+  align-items: stretch;
   max-width: 920px;
   margin-inline: auto;
 }
 
 .quote-col {
-  display: grid;
-  gap: 20px;
+  display: contents;
 }
 
-/* The right column sits lower so the cards read as scattered, not a table. */
-.quote-col + .quote-col {
-  padding-top: 56px;
-}
 
-/* Cards drift on their own rhythm; `translate` stays clear of the reveal transform. */
+
 .quote-card {
   display: flex;
   flex-direction: column;
@@ -1272,31 +1273,6 @@ main .section .button-primary,
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 20px;
   background: var(--surface-1);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  animation: quote-float 7s ease-in-out infinite;
-}
-
-.quote-card:nth-child(2) {
-  animation-delay: -2.4s;
-  animation-duration: 8s;
-}
-
-.quote-col + .quote-col .quote-card {
-  animation-delay: -4.6s;
-  animation-duration: 7.5s;
-}
-
-.quote-col + .quote-col .quote-card:nth-child(2) {
-  animation-delay: -1.2s;
-  animation-duration: 8.5s;
-}
-
-.proof-section:not(.is-near) .quote-card {
-  animation: none;
-}
-
-@keyframes quote-float {
-  50% { translate: 0 -10px; }
 }
 
 .quote-stars {
@@ -1408,15 +1384,14 @@ main .section .button-primary,
   color: var(--green);
 }
 
-.faq-section {
-  border-top: 1px solid var(--line-2);
-}
+
 
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
 .faq-item {
@@ -2126,10 +2101,6 @@ body.has-modal {
     margin-inline: auto;
   }
 
-  .quote-col + .quote-col {
-    padding-top: 0;
-  }
-
   .booking-split {
     grid-template-columns: 1fr;
   }
@@ -2376,7 +2347,7 @@ body.has-modal {
   :root {
     --col: min(100% - 28px, 680px);
     --wide: min(100% - 28px, 1120px);
-    --section-space: 56px;
+    --section-space: 72px;
     --wall-gap: 12px;
     --wall-cols: 2;
     --strip-gap: 12px;
@@ -2442,7 +2413,7 @@ body.has-modal {
     overflow: hidden;
     gap: 6px;
     padding: 10px 6px;
-    border-radius: 14px;
+    border-radius: 0;
   }
 
   .stat strong {
