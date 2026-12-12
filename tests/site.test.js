@@ -122,12 +122,13 @@ test('hero wall: one graded group blur, strong on the left, light through the mi
   assert.match(js, /ctx\.fillStyle = `rgb\(\$\{BG\}\)`;/);
 });
 
-test('clean layout: one heading font, fewer CTAs, plain stats, even testimonials, one-column FAQ', async () => {
+test('clean layout: one heading font, fewer CTAs, plain stats, even testimonials, two-column pill FAQ', async () => {
   const html = await read('index.html');
   for (const gone of ['>Book now<', '>Find my architecture<', 'class="proof-cta']) assert.ok(!html.includes(gone), gone);
   const css = await read('styles.css');
   assert.match(css, /\nh2 \{[^}]*font-family: var\(--font-headline\);/);
-  assert.match(css, /\.faq-grid \{\s*display: grid;\s*grid-template-columns: 1fr;/);
+  assert.match(css, /\.faq-grid \{\s*display: grid;\s*grid-template-columns: repeat\(2, 1fr\);/);
+  assert.match(css, /\.faq-item \{[^}]*border-radius: 36px;/);
   assert.match(css, /\.quote-col \{\s*display: contents;/);
   assert.ok(!css.includes('quote-float'));
   assert.match(css, /\.stat \+ \.stat \{\s*border-left/);

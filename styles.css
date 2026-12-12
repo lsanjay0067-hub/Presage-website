@@ -1388,16 +1388,16 @@ main .section .button-primary,
 
 .faq-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  max-width: 760px;
-  margin-inline: auto;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
 }
 
 .faq-item {
   overflow: hidden;
   border: 1px solid var(--line-1);
-  border-radius: 18px;
+  /* Half the closed height: a full pill when closed, a soft round card open. */
+  border-radius: 36px;
   background: var(--surface-1);
   transition: border-color 260ms ease, background 260ms ease;
 }
@@ -1413,7 +1413,7 @@ main .section .button-primary,
   min-height: 72px;
   align-items: center;
   gap: 16px;
-  padding: 22px 24px;
+  padding: 22px 28px;
   border: 0;
   background: transparent;
   color: var(--white);
@@ -1469,7 +1469,7 @@ main .section .button-primary,
 
 .faq-answer-inner p {
   margin: 0;
-  padding: 0 24px 24px 58px;
+  padding: 0 28px 26px 62px;
   font-size: 0.88rem;
   line-height: 1.75;
 }
@@ -2466,13 +2466,17 @@ body.has-modal {
     padding: 26px 20px;
   }
 
+  .faq-item {
+    border-radius: 32px;
+  }
+
   .faq-question {
     min-height: 64px;
-    padding: 18px;
+    padding: 18px 22px;
   }
 
   .faq-answer-inner p {
-    padding: 0 18px 20px 52px;
+    padding: 0 22px 22px 56px;
   }
 
   .proof-shot {
