@@ -115,11 +115,23 @@ test('every image the homepage references exists', async () => {
 
 test('hero wall: one graded group blur, strong on the left, light through the middle, clear on the right', async () => {
   const js = await read('script.js');
-  assert.match(js, /const groupBlur = \(fresh\) =>/);
-  assert.match(js, /groupBlur\(fresh\);/);
-  assert.match(js, /maskWith\(lightCtx, sw, sh, \[\[0, 1\], \[0\.6, 1\]/);
+  assert.match(js, /const groupBlur = \(\) =>/);
+  assert.match(js, /groupBlur\(\);/);
+  assert.match(js, /maskWith\(lightCtx, sw, sh, \[\[0, 1\], \[0\.5, 1\]/);
   assert.match(js, /maskWith\(strongCtx, sw, sh, \[\[0, 1\], \[0\.2, 1\]/);
   assert.match(js, /ctx\.fillStyle = `rgb\(\$\{BG\}\)`;/);
+});
+
+test('FAQ chat: questions become chips, answers come from Sanjay, plain FAQ stays for no-JS', async () => {
+  const html = await read('index.html');
+  assert.match(html, /<div class="faq-grid reveal" id="faq-list" data-faq>/);
+  const js = await read('script.js');
+  assert.match(js, /panel\.className = "faq-chat"/);
+  assert.match(js, /placeholder="Ask anything… like “Is this right for my brand\?”"/);
+  assert.match(js, /faqSection\.classList\.add\("has-chat"\)/);
+  assert.match(js, /p\.textContent = text;/, 'typed text is never inserted as HTML');
+  const css = await read('styles.css');
+  assert.match(css, /\.faq-section\.has-chat \.faq-grid,\s*\.faq-section\.has-chat \.faq-more \{\s*display: none;/);
 });
 
 test('clean layout: one heading font, fewer CTAs, plain stats, even testimonials, two-column pill FAQ', async () => {

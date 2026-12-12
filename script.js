@@ -140,10 +140,9 @@ if (wall && wall.getContext) {
     c.fillStyle = fade;
     c.fillRect(0, 0, w, h);
   };
-  // The wall drifts under a pixel per frame, so the blurred copies are only
-  // rebuilt every other frame and reused in between.
-  let blurTick = 0;
-  const groupBlur = (fresh) => {
+  // Rebuilt every frame, so the blurred and clear parts move together
+  // without any stepping where they meet.
+  const groupBlur = () => {
     const W = wall.width;
     const H = wall.height;
     const phone = cols <= 2;
@@ -151,31 +150,28 @@ if (wall && wall.getContext) {
     const sh = Math.max(1, Math.round(H / 6));
     const tw = Math.max(1, Math.round(W / 22));
     const th = Math.max(1, Math.round(H / 22));
-    const resized = blurLight.width !== sw || blurLight.height !== sh;
     sizeTo(blurLight, sw, sh);
     sizeTo(blurStrong, sw, sh);
     sizeTo(blurTiny, tw, th);
-    blurTick += 1;
-    if (fresh || resized || blurTick % 2 === 1) {
-      for (const c of [lightCtx, tinyCtx, strongCtx]) {
-        c.imageSmoothingEnabled = true;
-        c.imageSmoothingQuality = "high";
-        c.globalCompositeOperation = "copy";
-      }
-      lightCtx.drawImage(wall, 0, 0, W, H, 0, 0, sw, sh);
-      tinyCtx.drawImage(blurLight, 0, 0, sw, sh, 0, 0, tw, th);
-      strongCtx.drawImage(blurTiny, 0, 0, tw, th, 0, 0, sw, sh);
-      if (!phone) {
-        // Light blur: covers the first four columns, easing out into the fifth.
-        maskWith(lightCtx, sw, sh, [[0, 1], [0.6, 1], [0.72, 0.55], [0.84, 0]]);
-        // Strong blur: the first column, easing out across the second and third.
-        maskWith(strongCtx, sw, sh, [[0, 1], [0.2, 1], [0.42, 0.55], [0.62, 0]]);
-      }
-      // Merge both levels at the small size, so only one full-size draw is
-      // needed per frame.
-      lightCtx.globalCompositeOperation = "source-over";
-      lightCtx.drawImage(blurStrong, 0, 0);
+    for (const c of [lightCtx, tinyCtx, strongCtx]) {
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = "high";
+      c.globalCompositeOperation = "copy";
     }
+    lightCtx.drawImage(wall, 0, 0, W, H, 0, 0, sw, sh);
+    tinyCtx.drawImage(blurLight, 0, 0, sw, sh, 0, 0, tw, th);
+    strongCtx.drawImage(blurTiny, 0, 0, tw, th, 0, 0, sw, sh);
+    if (!phone) {
+      // Light blur: covers the first three columns and only the left edge
+      // of the fourth, which stays mostly clear.
+      maskWith(lightCtx, sw, sh, [[0, 1], [0.5, 1], [0.6, 0.6], [0.68, 0.22], [0.76, 0]]);
+      // Strong blur: the first column, easing out across the second and third.
+      maskWith(strongCtx, sw, sh, [[0, 1], [0.2, 1], [0.42, 0.55], [0.62, 0]]);
+    }
+    // Merge both levels at the small size, so only one full-size draw is
+    // needed per frame.
+    lightCtx.globalCompositeOperation = "source-over";
+    lightCtx.drawImage(blurStrong, 0, 0);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     // Plain bilinear is enough to enlarge an already-blurred image, and it
@@ -211,8 +207,7 @@ if (wall && wall.getContext) {
     }
   };
 
-  // `fresh` is false only for animation frames, which may reuse the blur.
-  const paint = (fresh = true) => {
+  const paint = () => {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     // Opaque page colour first, so the blur below has no see-through gaps
     // between columns to leave edges in.
@@ -249,7 +244,7 @@ if (wall && wall.getContext) {
     }
     const width = wall.clientWidth;
     ctx.globalAlpha = 1;
-    groupBlur(fresh);
+    groupBlur();
     // Shade behind the copy: darkest at the left edge, clearing to the right
     // so the emails there stay visible. Phones carry text across the full
     // width, so they get an even, lighter shade.
@@ -281,7 +276,7 @@ if (wall && wall.getContext) {
     if (!running()) { last = 0; return; }
     if (last) elapsed += Math.min(0.1, (now - last) / 1000);
     last = now;
-    paint(false);
+    paint();
     raf = requestAnimationFrame(frame);
   };
   wallKick = (repaint) => {
@@ -441,6 +436,126 @@ if (faqMore && faqList) {
     faqMore.setAttribute("aria-expanded", String(expanded));
     faqMore.textContent = expanded ? "See less" : "See more";
   });
+}
+
+// ---------- FAQ as a chat with Sanjay ----------
+// The questions and answers stay in the page as the plain FAQ (for search
+// engines and anyone without JavaScript). With JavaScript they become a chat
+// panel: a "Ask anything" box that, once clicked, offers every question as a
+// button; picking one (or typing a question) gets Sanjay's answer as a reply.
+const faqSection = document.querySelector("#faqs");
+if (faqSection && faqList) {
+  const pairs = [...faqList.querySelectorAll(".faq-item")].map((item) => ({
+    q: item.querySelector(".faq-question span:last-child")?.textContent.trim() || "",
+    a: item.querySelector(".faq-answer-inner")?.innerHTML || "",
+  })).filter((pair) => pair.q && pair.a);
+
+  if (pairs.length) {
+    const panel = document.createElement("div");
+    panel.className = "faq-chat";
+    panel.innerHTML = `
+      <div class="chat-head">
+        <span class="chat-avatar"><img src="./Assets/avatar.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="chat-online" aria-hidden="true"></span></span>
+        <span class="chat-who"><b>Sanjay</b><small>Founder, Presage</small></span>
+      </div>
+      <div class="chat-log" role="log" aria-live="polite" aria-label="Questions and answers" data-chat-log>
+        <div class="chat-msg is-them"><p>Hi, I'm Sanjay. Ask me anything about working with Presage, or tap the box below to see the questions brands ask me most.</p></div>
+      </div>
+      <div class="chat-suggest" data-chat-suggest hidden></div>
+      <form class="chat-input" data-chat-form>
+        <input type="text" name="q" autocomplete="off" enterkeyhint="send" placeholder="Ask anything… like “Is this right for my brand?”" aria-label="Ask a question">
+        <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>`;
+    const log = panel.querySelector("[data-chat-log]");
+    const suggest = panel.querySelector("[data-chat-suggest]");
+    const form = panel.querySelector("[data-chat-form]");
+    const input = form.querySelector("input");
+    // Phones get the shorter prompt so it is not cut off.
+    if (window.matchMedia("(max-width: 540px)").matches) input.placeholder = "Is this right for my brand?";
+
+    const chips = pairs.map((pair, i) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chat-chip";
+      chip.textContent = pair.q;
+      chip.addEventListener("click", () => ask(pair.q, i));
+      suggest.append(chip);
+      return chip;
+    });
+
+    const openSuggestions = () => {
+      suggest.hidden = false;
+      panel.classList.add("is-asking");
+    };
+    input.addEventListener("focus", openSuggestions);
+    input.addEventListener("click", openSuggestions);
+
+    const toBottom = () => log.scrollTo({ top: log.scrollHeight, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    const bubble = (who, fill) => {
+      const msg = document.createElement("div");
+      msg.className = `chat-msg is-${who}`;
+      fill(msg);
+      log.append(msg);
+      toBottom();
+      return msg;
+    };
+
+    // Typed questions are matched to the closest FAQ by shared keywords;
+    // anything too far from all of them gets an invitation to a call.
+    const STOP = new Set("this that with your what does have will from about they them there would could should into over when where which ours yours their also just like make more most much need some than then very want".split(" "));
+    const words = (text) => (text.toLowerCase().match(/[a-z0-9]+/g) || []).filter((w) => w.length >= 4 && !STOP.has(w));
+    const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
+    const closest = (text) => {
+      const asked = new Set(words(text).map(stem));
+      let best = -1;
+      let bestScore = 0;
+      pairs.forEach((pair, i) => {
+        const inQ = new Set(words(pair.q).map(stem));
+        const inA = new Set(words(pair.a.replace(/<[^>]+>/g, " ")).map(stem));
+        let score = 0;
+        asked.forEach((w) => { score += inQ.has(w) ? 2 : inA.has(w) ? 1 : 0; });
+        if (score > bestScore) { bestScore = score; best = i; }
+      });
+      return bestScore >= 2 ? best : -1;
+    };
+
+    let busy = false;
+    const ask = (text, index) => {
+      if (busy || !text) return;
+      busy = true;
+      bubble("me", (msg) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        msg.append(p);
+      });
+      if (index >= 0) chips[index].classList.add("is-asked");
+      const typing = bubble("them", (msg) => {
+        msg.classList.add("is-typing");
+        msg.setAttribute("aria-label", "Sanjay is typing");
+        msg.innerHTML = "<span></span><span></span><span></span>";
+      });
+      window.setTimeout(() => {
+        typing.classList.remove("is-typing");
+        typing.removeAttribute("aria-label");
+        typing.innerHTML = index >= 0
+          ? pairs[index].a
+          : '<p>Good question, and one that is best answered for your brand specifically. <a href="/work-with-us">Book a 30-minute call with me</a> and I will walk you through it.</p>';
+        toBottom();
+        busy = false;
+      }, prefersReducedMotion ? 0 : 700);
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) { openSuggestions(); return; }
+      input.value = "";
+      ask(text, closest(text));
+    });
+
+    faqList.after(panel);
+    faqSection.classList.add("has-chat");
+  }
 }
 
 const bookingModal = document.querySelector("[data-booking-modal]");

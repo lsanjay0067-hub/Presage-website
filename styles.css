@@ -69,7 +69,7 @@
   --btn-text: #0a0f05;
   --col: min(680px, calc(100% - 40px));
   --wide: min(1120px, calc(100% - 40px));
-  --section-space: clamp(72px, 9vw, 128px);
+  --section-space: clamp(56px, 6vw, 88px);
   --font-display: "Average Sans", "Helvetica Neue", Arial, sans-serif;
   --font-headline: "Stack Sans Headline", "Helvetica Neue", Arial, sans-serif;
   --font-heading: "Azeret Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -549,7 +549,7 @@ main .section .button-primary,
 .hero-rise:nth-child(5) { animation-delay: 330ms; }
 
 .section-heading {
-  margin-bottom: clamp(40px, 5vw, 64px);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
   text-align: center;
 }
 
@@ -1479,6 +1479,282 @@ main .section .button-primary,
   line-height: 1.75;
 }
 
+/* ---------- FAQ chat ---------- */
+/* With JavaScript the FAQ becomes a chat with Sanjay; the plain list stays
+   in the page underneath for search engines and no-JS visitors. */
+.faq-section.has-chat .faq-grid,
+.faq-section.has-chat .faq-more {
+  display: none;
+}
+
+.faq-chat {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--line-1);
+  border-radius: 28px;
+  background: var(--surface-1);
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.chat-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+}
+
+.chat-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chat-online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface-1);
+  border-radius: 50%;
+  background: #3fd36b;
+}
+
+.chat-who {
+  display: grid;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.chat-who b {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.chat-who small {
+  color: #8d8d8d;
+  font-size: 13px;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Starts compact and grows with the conversation, then scrolls. */
+  min-height: 150px;
+  max-height: 400px;
+  padding: 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.chat-msg {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  animation: chat-in 320ms var(--ease-out) both;
+}
+
+.chat-msg p {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.chat-msg a {
+  color: var(--green);
+}
+
+.chat-msg.is-them {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background: #23272b;
+  color: #e6e6e6;
+}
+
+.chat-msg.is-me {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background: var(--green);
+  color: #0f1f0d;
+}
+
+.chat-msg.is-typing {
+  display: flex;
+  gap: 5px;
+  padding: 16px 18px;
+}
+
+.chat-msg.is-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a9a9a;
+  animation: chat-dot 1s ease-in-out infinite;
+}
+
+.chat-msg.is-typing span:nth-child(2) { animation-delay: 0.15s; }
+.chat-msg.is-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes chat-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: none; }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.chat-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 148px;
+  padding: 14px 22px 4px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line-1);
+  scrollbar-width: thin;
+}
+
+.chat-suggest[hidden] {
+  display: none;
+}
+
+.chat-chip {
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease, opacity 200ms ease;
+}
+
+.chat-chip:hover,
+.chat-chip:focus-visible {
+  border-color: var(--green);
+  background: rgba(189, 247, 184, 0.08);
+}
+
+.chat-chip.is-asked {
+  opacity: 0.45;
+}
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 16px 16px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: #0d1216;
+  transition: border-color 200ms ease;
+}
+
+.chat-input:focus-within {
+  border-color: rgba(189, 247, 184, 0.5);
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.chat-input input::placeholder {
+  color: #7d7d7d;
+}
+
+.chat-input button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: #0f1f0d;
+  cursor: pointer;
+}
+
+.chat-input button svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 540px) {
+  .faq-chat {
+    border-radius: 24px;
+  }
+
+  .chat-log {
+    min-height: 120px;
+    max-height: 340px;
+    padding: 16px;
+  }
+
+  .chat-msg {
+    max-width: 88%;
+    font-size: 14px;
+  }
+
+  /* Phones: the questions sit in one row you swipe through. */
+  .chat-suggest {
+    flex-wrap: nowrap;
+    max-height: none;
+    padding: 12px 16px 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .chat-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .chat-input {
+    margin: 12px;
+    padding-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-msg,
+  .chat-msg.is-typing span {
+    animation: none;
+  }
+}
+
 /* ---------- booking ---------- */
 
 .booking-section {
@@ -2352,7 +2628,7 @@ body.has-modal {
   :root {
     --col: min(100% - 28px, 680px);
     --wide: min(100% - 28px, 1120px);
-    --section-space: 72px;
+    --section-space: 52px;
     --wall-gap: 12px;
     --wall-cols: 2;
     --strip-gap: 12px;
