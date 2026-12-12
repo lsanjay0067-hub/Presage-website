@@ -459,7 +459,7 @@ if (faqSection && faqList) {
         <span class="chat-who"><b>Sanjay</b><small>Founder, Presage</small></span>
       </div>
       <div class="chat-log" role="log" aria-live="polite" aria-label="Questions and answers" data-chat-log>
-        <div class="chat-msg is-them"><p>Hi, I'm Sanjay. Ask me anything about working with Presage, or tap the box below to see the questions brands ask me most.</p></div>
+        <div class="chat-msg is-them"><p>Hi, I'm Sanjay, thanks for stopping by. Ask me anything about working with Presage, or tap the box below to see what brands usually ask me. And if you'd rather just talk, I'm always up for a call to see if we're a fit.</p></div>
       </div>
       <div class="chat-suggest" data-chat-suggest hidden></div>
       <form class="chat-input" data-chat-form>
@@ -539,7 +539,7 @@ if (faqSection && faqList) {
         typing.removeAttribute("aria-label");
         typing.innerHTML = index >= 0
           ? pairs[index].a
-          : '<p>Good question, and one that is best answered for your brand specifically. <a href="/work-with-us">Book a 30-minute call with me</a> and I will walk you through it.</p>';
+          : '<p>Great question, and honestly one I\'d love to answer for your brand specifically. <a href="/work-with-us">Grab a 30-minute call with me</a> and we\'ll see if we\'re a fit, no pressure either way.</p>';
         toBottom();
         busy = false;
       }, prefersReducedMotion ? 0 : 700);

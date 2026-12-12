@@ -59,7 +59,7 @@ Every program is built and run by the founder, never handed to a junior. The ros
 
 ## Who it is for
 
-Ecommerce brands, typically doing one to eight million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. Built on Klaviyo and Shopify; Presage is a Klaviyo partner and a Shopify partner.
+Ecommerce brands, typically doing one to ten million a year, with a list of fifteen thousand or more and a repeat-purchase or subscription model. Built on Klaviyo and Shopify; Presage is a Klaviyo partner and a Shopify partner.
 
 ## Ready to see where your email revenue is leaking?
 
