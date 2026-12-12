@@ -48,5 +48,47 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/ig",
+      "destination": "https://www.instagram.com/jayjay.presage/",
+      "permanent": false
+    },
+    {
+      "source": "/instagram",
+      "destination": "https://www.instagram.com/jayjay.presage/",
+      "permanent": false
+    },
+    {
+      "source": "/in",
+      "destination": "https://www.linkedin.com/in/sanjaytamang00/",
+      "permanent": false
+    },
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/sanjaytamang00/",
+      "permanent": false
+    },
+    {
+      "source": "/founder",
+      "destination": "/sanjay",
+      "permanent": false
+    },
+    {
+      "source": "/jayjay",
+      "destination": "/sanjay",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/work-with-us",
+      "permanent": false
+    },
+    {
+      "source": "/call",
+      "destination": "/work-with-us",
+      "permanent": false
+    }
   ]
 }

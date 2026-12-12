@@ -37,6 +37,11 @@ if (header && hero) {
     { threshold: 0.08 }
   );
   headerObserver.observe(hero);
+} else if (header) {
+  // Inner pages have no hero to watch: show the bar as soon as the page moves.
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 // ---------- hero backdrop ----------

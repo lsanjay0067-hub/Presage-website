@@ -23,6 +23,8 @@ export const MARKDOWN_PAGES = {
   '/privacy.html': '/privacy.md',
   '/terms': '/terms.md',
   '/terms.html': '/terms.md',
+  '/sanjay': '/sanjay.md',
+  '/sanjay.html': '/sanjay.md',
 };
 
 export const NOT_FOUND_MARKDOWN = `# 404: Page not found

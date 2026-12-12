@@ -36,7 +36,7 @@ test('sitemap.xml is a valid urlset listing every indexable page', async () => {
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length, 'every <url> has loc and lastmod');
   const locs = entries.map((e) => e[1]);
-  assert.deepEqual(locs.sort(), ['/', '/about', '/privacy', '/process', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
+  assert.deepEqual(locs.sort(), ['/', '/about', '/privacy', '/process', '/sanjay', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
   for (const [, loc, lastmod] of entries) {
     assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(lastmod)));
@@ -59,7 +59,7 @@ test('HTML pages declare canonical URLs and their Markdown alternates', async ()
 
 test('homepage names the brand with its product in title and structured data', async () => {
   const html = await read('index.html');
-  assert.match(html, /<title>Presage Retention \| Email &amp; SMS Retention Studio for Ecommerce<\/title>/);
+  assert.match(html, /<title>Presage Retention \| On-Brand Email &amp; SMS Marketing for Ecommerce<\/title>/);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const site = graph.find((n) => n['@type'] === 'WebSite');
   const business = graph.find((n) => n['@type'] === 'ProfessionalService');
@@ -104,7 +104,7 @@ test('vercel.json is valid and sends Vary: Accept', async () => {
 });
 
 test('SEO/AEO: titles and descriptions fit search snippets on every page', async () => {
-  for (const slug of ['index', 'about', 'process', 'services', 'work-with-us', 'security', 'privacy', 'terms']) {
+  for (const slug of ['index', 'about', 'sanjay', 'process', 'services', 'work-with-us', 'security', 'privacy', 'terms']) {
     const html = await read(`${slug}.html`);
     const title = html.match(/<title>([^<]+)<\/title>/)[1].replace(/&amp;/g, '&');
     const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
@@ -113,7 +113,7 @@ test('SEO/AEO: titles and descriptions fit search snippets on every page', async
     assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/www\.presageretention\.com\/[^"]*">/);
     assert.match(html, /<meta name="twitter:title" content="/);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-    const page = graph.find((n) => ['WebPage', 'ContactPage', 'AboutPage'].includes(n['@type']));
+    const page = graph.find((n) => ['WebPage', 'ContactPage', 'AboutPage', 'ProfilePage'].includes(n['@type']));
     assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/, slug);
   }
 });
