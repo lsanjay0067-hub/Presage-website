@@ -12,9 +12,31 @@ These notes were measured from three screenshots of a founder talking-head reel 
 | Mic medium | 115 | 59 |
 | Dark close-up | 122 | 24 |
 
-- **Face brightness:** the face sits at about 110–125 / 255 in every shot, whatever the background does. The rest of the frame sits 2–5× darker, so the face pops without looking lit like a studio.
-- **Blacks:** true black (t-shirt, mic, deep shadows at 0). The image never looks washed out.
-- **Highlights:** soft and slightly warm, about `#F2E4E6` / `#F5EEEE`. Practical lights (the dotted lamp, window strips) are allowed to glow, but skin never clips.
+The face sits at about 110–125 / 255 in every shot. The background is 2–5× darker, so the face reads clearly without looking studio-lit.
+
+## Tone curve: a soft S, not crushed
+
+These are frame luma percentiles (2 / 5 / 15 / 25 / 50 / 75 / 85 / 95 / 98), with the phone UI excluded:
+
+| Still | Luma at each percentile |
+|---|---|
+| Desk wide | 0 / 0 / 1 / 15 / 46 / 100 / 125 / 175 / 231 |
+| Mic medium | 0 / 0 / 6 / 18 / 45 / 116 / 135 / 169 / 216 |
+| Dark close-up | 0 / 0 / 4 / 17 / 24 / 42 / 80 / 139 / 170 |
+
+How to read it:
+
+- **Toe (shadows):** the darkest values only come from the black tee and mic. Everything else (hair, background shadows, shadow side of the face) sits in a soft, rolled-off toe at about 15–40, with detail kept. **Do not push blacks to zero.** Shape the toe so shadows are deep but still hold texture.
+- **Low mids held down:** the median sits at about 45 (or 24 in the dark close-up). This gives the moody, rich base.
+- **Upper mids lifted:** the 75–85% values jump to about 100–135, which is where the face lives. This is the steep middle of the S that gives skin its pop.
+- **Shoulder (highlights):** a long, gentle roll-off. The 95th percentile is only about 140–175, and almost nothing reaches pure white (≤0.7% clipped). Lamps and windows glow softly, and skin never clips.
+- **Tints:**
+  - Shadows (8–40) are a warm neutral with a hint of plum-brown: `#1B161A` / `#1F1817`.
+  - Highlights (180–245) are a soft warm pink-neutral: `#DACECA` / `#E1D0CF`.
+  - Not teal and orange. Both ends stay warm-neutral.
+
+**Curve to dial in (approximate, input → output in %):** 0 → 4, 10 → 7, 25 → 17, 50 → 44, 70 → 66, 85 → 80, 95 → 89, 100 → 94.
+That lifts the toe slightly, keeps the mids low, gives a steep face band and rolls off the shoulder.
 
 ## Skin (consistent across all three)
 
@@ -41,12 +63,12 @@ These notes were measured from three screenshots of a founder talking-head reel 
 
 ## Grade recipe (starting point)
 
-1. Set blacks to 0 and let the clothing fall to black.
-2. Gentle S curve: protect the mids at about 45–50% and roll the highlights off softly from about 85%.
-3. Expose or lift the face to about 110–125 luma, using a face mask if needed.
-4. Pull skin hue towards 15–20° and saturation to about 0.45.
-5. Bring background saturation down slightly and keep it warm (amber) or neutral (charcoal) per scene.
-6. No teal-and-orange push and no heavy vignette. The darker background does the job.
+1. Apply the soft S curve above, with a lifted toe and a rolled-off shoulder. Don't crush or clip anything.
+2. Bring the face to about 110–125 luma, with a face mask if needed, so it's the brightest area.
+3. Make skin similar to the swatches above, warm red-orange at about 0.45 saturation. Close is fine; it doesn't need an exact match.
+4. Tint shadows warm-plum neutral and highlights warm pink-neutral.
+5. Keep background saturation low, warm (amber) or neutral (charcoal) per scene.
+6. No teal-and-orange push and no heavy vignette.
 
 ## Text on screen (seen in the stills)
 
