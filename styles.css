@@ -52,10 +52,10 @@
   --pill: #bdf7b8;
   --nav-top: 26px;
   --nav-h: 48px;
-  /* Side margin shared by the nav and the hero copy. Phones and tablets keep
-     5vw; from laptops up it grows faster, so big screens get a wider margin
-     (about 100px at 1440, 150px at 1920, 220px at 2560). */
-  --edge: clamp(20px, max(5vw, 11vw - 60px), 260px);
+  /* Side margin shared by the nav and the hero copy. Phones keep 5vw; from
+     tablets up it grows faster, so big screens get a generous margin
+     (about 125px at 1280, 150px at 1440, 225px at 1920, 320px at 2560). */
+  --edge: clamp(20px, max(5vw, 16vw - 80px), 320px);
   --wall-gap: 18px;
   --wall-cols: 5;
   --wall-w: calc((100vw - (var(--wall-cols) - 1) * var(--wall-gap)) / var(--wall-cols));
