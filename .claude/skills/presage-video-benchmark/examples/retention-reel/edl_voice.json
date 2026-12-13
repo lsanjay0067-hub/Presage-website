@@ -1,0 +1,130 @@
+[
+ {
+  "label": "hook",
+  "src_in": 0,
+  "src_out": 11.125,
+  "join": "beat",
+  "out_in": 0.0,
+  "out_out": 11.125
+ },
+ {
+  "label": "example + but",
+  "src_in": 12.945,
+  "src_out": 21.285,
+  "join": "beat",
+  "out_in": 11.125,
+  "out_out": 19.465
+ },
+ {
+  "label": "quarter",
+  "src_in": 28.005,
+  "src_out": 31.08,
+  "join": "beat",
+  "out_in": 19.465,
+  "out_out": 22.54
+ },
+ {
+  "label": "counted twice",
+  "src_in": 31.59,
+  "src_out": 34.165,
+  "join": "tight",
+  "out_in": 22.54,
+  "out_out": 25.115
+ },
+ {
+  "label": "every $100",
+  "src_in": 34.235,
+  "src_out": 43.457,
+  "join": "beat",
+  "out_in": 25.115,
+  "out_out": 34.337
+ },
+ {
+  "label": "every $100",
+  "src_in": 43.533,
+  "src_out": 46.0,
+  "join": "tight",
+  "out_in": 34.337,
+  "out_out": 36.804
+ },
+ {
+  "label": "new customers",
+  "src_in": 75.77,
+  "src_out": 76.445,
+  "join": "beat",
+  "out_in": 36.804,
+  "out_out": 37.479
+ },
+ {
+  "label": "takes $54",
+  "src_in": 79.37,
+  "src_out": 83.65,
+  "join": "tight",
+  "out_in": 37.479,
+  "out_out": 41.759
+ },
+ {
+  "label": "never comes back",
+  "src_in": 92.46,
+  "src_out": 94.485,
+  "join": "beat",
+  "out_in": 41.759,
+  "out_out": 43.784
+ },
+ {
+  "label": "meta takes $30 again",
+  "src_in": 100.82,
+  "src_out": 105.37,
+  "join": "beat",
+  "out_in": 43.784,
+  "out_out": 48.334
+ },
+ {
+  "label": "not growth + meta disappears",
+  "src_in": 108.68,
+  "src_out": 116.33,
+  "join": "beat",
+  "out_in": 48.334,
+  "out_out": 55.984
+ },
+ {
+  "label": "strong product",
+  "src_in": 130.2,
+  "src_out": 136.58,
+  "join": "beat",
+  "out_in": 55.984,
+  "out_out": 62.364
+ },
+ {
+  "label": "orders 2 3 4",
+  "src_in": 162.74,
+  "src_out": 165.46,
+  "join": "beat",
+  "out_in": 62.364,
+  "out_out": 65.084
+ },
+ {
+  "label": "ritual",
+  "src_in": 179.74,
+  "src_out": 188.2,
+  "join": "beat",
+  "out_in": 65.084,
+  "out_out": 73.544
+ },
+ {
+  "label": "check this",
+  "src_in": 215.74,
+  "src_out": 221.155,
+  "join": "beat",
+  "out_in": 73.544,
+  "out_out": 78.959
+ },
+ {
+  "label": "cta",
+  "src_in": 253.695,
+  "src_out": 261.35,
+  "join": "beat",
+  "out_in": 78.959,
+  "out_out": 86.614
+ }
+]

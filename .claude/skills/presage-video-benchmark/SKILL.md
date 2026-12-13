@@ -18,6 +18,47 @@ Detailed readings and measurements live in `video-references/01-…` to `06-…`
 
 ---
 
+## Part 0. The job, step by step (Sanjay's process, 13 Dec 2026)
+
+Every headshot reel follows these six stages in this order. Each stage ends with a check, and the next stage does not start until that check passes or Sanjay approves. The worked example is in `examples/retention-reel/`.
+
+| # | Stage | What happens | Check before moving on |
+|---|---|---|---|
+| 1 | **Context** | Read the script or brief. Re-read this rulebook, the approved asset board and the references. Note the emphasis lines Sanjay names (hook, key claims, ending) | The script passes Part 2. The emphasis lines are written down |
+| 2 | **Assets** | Map every asset the script needs, build what is missing, recolour to mint (Part 3A) | Asset benchmark passes (`check_assets.py`). Board sent to Sanjay if anything new was built |
+| 3 | **Voice and video** | Sanjay uploads the voice memo and the camera file. Clean the voice, cut it to the script, sync the camera to it, cut the video the same way, mute the camera sound | Voice and sync checks below |
+| 4 | **Colour, on one frame** | Grade a single still of the most prominent face frame. Send before and after. Change only that one frame until Sanjay approves | Sanjay's approval. Then the same chain is applied to the whole clip, with the colour gates run on it |
+| 5 | **Build** | Captions, cut-away scenes, face zooms, music, sound effects, mix | Stills at every beat reviewed before the full render (animation flow, layout, labels readable) |
+| 6 | **Final benchmark** | Full render | Part 9, plus lip sync and the sound checks. Deliver with the report |
+
+### Stage 3 in detail: voice and video
+- **The recording will not match the script word for word.** Transcribe it with word timestamps and cut to what was said. Use the best take of each line, remove fillers and false starts, and cap pauses at about 0.26 s. Captions are written from the recording, not the script.
+- **Clean-up when the memo has room noise or echo** (Sanjay asked for this on 13 Dec): noise reduction, dereverb, light EQ and one gentle compressor, then level to -16 LUFS. Check the tail after word endings drops (this job: -11 dB to -16 dB) and that the cleaned file is the same length as the source, to the sample.
+- **Speed:** 1.2x is the approved pace (1.3x was judged too fast). Use Rubber Band R3 so pitch is kept.
+- **Sync:** band-passed envelope cross-correlation in windows, then a straight-line fit of offset and drift. Cut the video with frame counts taken from the output frame index so error cannot build up.
+- **Checks for this stage:**
+  - Re-transcribe the cut and read it against the script for sense.
+  - **Join check:** `python3 scripts/check_joins.py cut_voice.wav edl.json --model <asr model folder>`. It transcribes each side of every join on its own and flags doubled words ("and… but", "so… so"). A whole-file transcript hides these. On this job it found both that Sanjay heard.
+  - Lip sync: voice lag under 5 ms per piece and picture within one frame.
+- A cut made later (a stray word removed after the build) is taken out of sound and picture by the same whole number of frames, and every later time in the build shifts by that amount.
+
+### Stage 4 in detail: colour on one frame
+- Pick the frame where the face is most prominent: eyes to camera, mid-sentence, typical light.
+- Send one image: original beside the grade. Edit only this frame between rounds. No video renders until it is approved.
+- Global corrections only (curve, colour balance, saturation, noise reduction). **No masks, no darkened background, no separate curve for the subject.** Sanjay rejected a masked "podcast look" on 13 Dec.
+- When he approves, save the chain to `build/grade.txt`, apply it to the whole clip and run the colour gates. Report every gate that fails with its number.
+
+### Stage 5 in detail: the build
+- **Face or visual:** the face is on screen for the hook, the lines Sanjay marks as emphasis, and the ending. Everything he explains, and every stretch where his eyes are off the camera (reading the laptop), is covered by a full-screen visual. On a 72 s reel the face had about 17 s.
+- **Framing:** closer than the camera frame. Base 1.2x, punch-ins 1.3 to 1.4x on emphasis words, 1.5x at most on the closing line. Hard cut to each new zoom, then a slow 2 to 3% push.
+- **Emphasis is made with visuals, never with the music.** A big caption, a punch-in, or a full-frame moment (the no-entry sign landing on a dashboard). The music stays level.
+- **Each visual shows the mechanism of its line** so it reads with the sound off. Example: money leaves "YOUR MONEY", goes to "META ADS", comes back into the email tile, and the label flips to "EMAIL REVENUE".
+- **Captions** follow Part 5. On visuals they sit under the graphic; the graphic does not repeat the caption's sentence.
+- **Labels inside graphics** are at least 22 px in a 1080-wide frame, or a phone cannot read them.
+- Render overlays to their own files first and composite in one pass (`examples/retention-reel/render.js`). Preview stills at every beat before the full render.
+
+---
+
 ## Part 1. Job types and what to ask first
 
 | Job | What it is | Ask before starting (only what's missing) |
@@ -73,7 +114,7 @@ Detailed readings and measurements live in `video-references/01-…` to `06-…`
 
   For 16:9, scale by frame height.
 - **Small text:** monospace caps (reference 04 style) is allowed only as a deliberate quiet typed line (for example an end card). It is never a label system.
-- **Tracking (Sanjay's rule, Dec 2026):** big type (48 px and up) is set at −2% to −3% letter spacing (−0.02em to −0.03em). Small text stays near 0.
+- **Tracking (Sanjay's rule, Dec 2026):** big type (48 px and up) is set at −2% to −3% letter spacing (−0.02em to −0.03em). Small text stays near 0. Captions are tighter and have their own sizes in Part 5.
 - **Layout:** one subject per frame, big negative space, centred or tied to the object it labels. Keep 8–10% safe margins in reels, and keep the right side and bottom clear of the app's buttons and caption.
 
 ### Banned on screen (Sanjay's don'ts)
@@ -105,6 +146,8 @@ Measured from references 01 and 06.
   - Lifted toe, low mids, a steep band where the face sits, and a long rolled-off shoulder.
   - Starting curve (input → output %): 0→4, 10→7, 25→17, 50→44, 70→66, 85→80, 95→89, 100→94.
   - As an ffmpeg filter: `curves=all='0/0.04 0.1/0.07 0.25/0.17 0.5/0.44 0.7/0.66 0.85/0.80 0.95/0.89 1/0.94'`
+- **Approved chain for the bright white room (13 Dec 2026):** `hqdn3d=3:2.5:7:6`, then `curves=all='0/0.03 0.1/0.055 0.25/0.145 0.5/0.42 0.7/0.655 0.85/0.795 0.95/0.87 1/0.905'`, a small warm colour balance, plant greens desaturated, saturation 1.08, light unsharp. Sanjay asked for more S-curve, a slightly darker frame and more noise reduction than the starting curve gives. Full chain: `examples/retention-reel/grade_d.txt`. Skin measured luma 109, saturation 0.45.
+- **Open question:** in this room the three frame-brightness gates (25th percentile, median, 95th percentile) fail even with the approved grade, because the walls and window are white. The thresholds have not been changed. Report the failures and ask Sanjay whether the video gets an exception.
 - **Shadows** stay detailed (hair, shadow side of the face) and only black clothing goes near black. Highlights roll off: under 1% of the frame clips, and practical lights may glow softly.
 - **Skin:** similar, not exact.
   - Lit `#C18F7E` to `#D09282`, mid `#996654` to `#AE6E5B`, shade `#5A372D` to `#5E3A35`.
@@ -125,7 +168,8 @@ Measured from references 01 and 06.
 
 ### The approved look
 - **Background:** near black, with a very soft lighter patch on one side. Nothing else behind the subject.
-- **Colour:** greys and white, plus green. Kit green `#4FD98A` is the body colour, brand mint `#BDF7B8` is for highlights, and deep green `#1F9A5B` is for the dark end of a gradient. There is no second accent.
+- **Colour:** greys and white, plus the brand mint `#BDF7B9`. Mint is the accent on everything: vectors, glows, caption key words and the 3D objects (Sanjay's rule, 13 Dec 2026, replacing kit green `#4FD98A` as the body colour). The dark end of a mint gradient is `#74C686`. There is no second accent.
+- **Recolour step:** the kit's 3D renders are stored in kit green. Run `python3 scripts/recolour_mint.py assets/kit/renders build/r` and use the recoloured copies. In the 2D builders set `G1`, `G2` to `#BDF7B9` and `G3` to `#74C686`.
 - **Type:** Stack Sans Headline at weight 300 to 400, with tracking at −3% or tighter. Keep it small and clean, with no shadows. The only text gradient is grey to white along the line.
 - **Labels:** short spaced caps in a hairline pill, in Stack Sans (never mono), three words at most. This is the one place spaced caps are allowed.
 - **3D:** matte clay (white, dark grey, green) with a green light from below, or chrome for a single word. No grained metal, no glossy plastic, no glass pills.
@@ -248,10 +292,12 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
    - Reels: a visual change every 1.5–3 s (punch-in 110–120%, angle change, insert or text beat).
    - Long form: every 3–6 s.
 3. **Animation inserts in the middle:** whenever Sanjay explains a mechanism, number or comparison, cut to a close-up context animation (Part 4) for exactly that line, then back to his face. The insert must show what he's saying at that moment, nothing generic.
-4. **Captions:**
-   - One short phrase at a time, Stack Sans Regular 44 px, white with a soft shadow, centred around the chest or lower third.
-   - Key words go in the accent colour or a selection highlight.
-   - Never repeat a headline that's already on screen.
+4. **Captions** (measured from Sanjay's two reference frames, 13 Dec 2026; sizes for a 1080-wide frame):
+   - **Normal lines:** Stack Sans, weight 350, 68 px, tracking -4.5%, line height 0.96. Two to five words, one or two lines, shown as a whole phrase.
+   - **Important lines:** weight 300, 124 px, tracking -4%, line height 0.84, up to three lines. Words appear one at a time on the spoken word. The key word is mint.
+   - White, centred, block centre at about 68% of the frame height (chest level). No box and no bar behind them. On footage only, a very soft drop shadow.
+   - Big captions are for the hook, the lines Sanjay names, and the closing call to action. Three to eight per reel.
+   - Captions follow the recording and may tidy a spoken slip. They never repeat a headline that is already on screen.
 5. **Stats on footage:** a big number with a small line under it ("$360 / per customer") and an optional hand-drawn arrow. Use this sparingly.
 6. **Hook:** the first 1.5 s must carry the hook visually: a number, a contrast or the motion chain starting. No logo intro.
 
@@ -263,12 +309,15 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 - **Sanjay's own voice** is first choice. It must sound like his voice memo (Sanjay's rule, Dec 2026):
   - Keep the memo in **stereo**. A mono fold-down of a stereo phone memo sounds phasey and "weird".
   - Process as little as possible: a high-pass around 70 Hz only. No noise reduction, de-esser stack or heavy compression unless there's a real, audible problem.
-  - Speed-ups (1.3–1.4x) use a formant-safe stretcher (Rubber Band R3 engine), with short equal-power crossfades (about 25 ms) at every cut.
+  - When the memo does have room noise or echo, or Sanjay asks for a cleaner voice, use the clean-up in Part 0, stage 3.
+  - Speed is 1.2x (approved 13 Dec 2026; 1.3x was too fast). Use a formant-safe stretcher (Rubber Band R3 engine), with short equal-power crossfades (about 25 ms) at every cut.
   - Prove the sync: transcribe the camera audio and the memo with word timestamps, line them up, and check lip-sync on every camera clip after the cut. Never trust a single cross-correlation peak.
 - **AI voice** only when there's no recording. It should be clear, close and calm (references 02 and 07): an even pace with short phrases and pauses the visuals fill. Pick a mid or light voice for bright pieces, and a deep calm voice for serious explainers.
 
 ### Music (Sanjay's direction)
-- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** music is soft and very low under the voice (about 15–18 dB under the speech). Use felt or electric piano, a warm pad and legato strings, with no drums. Any climax is a gentle swell, never a loud bed. This overrides "never too low" below for headshot reels.
+- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** music is soft and low under the voice (about 15 dB under the speech). Use felt or electric piano, a warm pad and legato strings, with no drums. This overrides "never too low" below for headshot reels.
+- **No swell on the climax (13 Dec 2026).** Sanjay called it unnecessary. The level stays even; the only event is a short stop before the closing line.
+- **It must still be interesting (13 Dec 2026).** A flat pad and arpeggio was rejected as boring. Give it movement without drums: a plucked melody that changes between sections, pizzicato off-beats with a short answer every fourth bar, and a bass line that moves. See `examples/retention-reel/music3.py`.
 - **Never:** isolated, thin, random, dull or too slow. No generic loop that never changes.
 - **Always:**
   - A track with ups, downs, a deliberate pause or low point, and a clear climax in the back half.
@@ -279,7 +328,8 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 - **Source:** real produced music only: a licensed track, stems Sanjay supplies, or a royalty-free library track he approves. Synthesized placeholder pads are allowed only as a labelled draft, never as a final.
 
 ### Sound effects
-- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** keep effects minimal and natural, like the Seed and Magic Mind references. About one soft sound per visual beat (roughly 0.5–1 per second), exactly on its frame: soft air whooshes on cuts, rounded pops on chips, coin clinks on coins, wood ticks on numbers, a glass ding on notifications, a paper stamp on labels. Never stack many small events. This overrides the density rule below for headshot reels.
+- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** keep effects minimal and natural, like the Seed and Magic Mind references. About one soft sound per visual beat (roughly 1 to 1.3 per second after his 13 Dec note asking for more), exactly on its frame. Never stack many small events. This overrides the density rule below for headshot reels.
+- **Palette for these reels (13 Dec 2026): clicks, pops and whooshes only.** A soft whoosh on every cut into a visual, a click on each connector and face punch-in, a pop on each tile and label. **No coin or money sounds.**
 - Never use audio taken from a reference video in published work.
 - **One sound per object, on its exact frame** (reference 05):
   - Every element that appears, splits, settles or connects gets its own small sound.
@@ -308,7 +358,7 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 0. **Assets first:** run Part 3A (asset map, build what is missing, asset benchmark). Nothing below starts until the asset report passes.
 1. **Plan:** write the script and beat sheet (line → visual → sound) and check it against Part 2. The visual column comes from the reviewed asset map.
 2. **Animation:** code-rendered HTML scenes with a deterministic `render(t)`, captured with Playwright, then encoded with ffmpeg. Use the Stack Sans font from `assets/`. The sound-effect event list is generated from the same timeline, so sound is frame-locked.
-3. **Footage:** cut first, then grade (Part 3 curve, face lift, skin check), then add inserts and captions.
+3. **Footage:** cut first, then grade on one approved frame (Part 0, stage 4), then add inserts and captions.
 4. **Audio:**
    - Voice chain, then the music edit (cut the track to the edit's sections: build, pause, climax).
    - Then sound effects from the event list, then the master to −14 LUFS.
@@ -360,6 +410,8 @@ Full detail is in `video-references/`. One line each on what we take from it:
 
 The rules above still apply.
 
+**Reference 09 (13 Dec 2026, notes only):** a Magic Mind customer-journey reel plus two caption frames. Take: the caption sizes and spacing in Part 5, the mix of big and small captions, and soft click and pop sounds. Don't take: its audio, its money sounds, its light backgrounds.
+
 ---
 
 ## Part 9. Benchmark and approval (strict)
@@ -393,6 +445,7 @@ Any FAIL means the video is rejected. Fix it and re-run. Never loosen a threshol
 ### 9.2 Manual gates
 Claude reviews the full render frame by frame from contact sheets, and the audio from the spectrogram and onsets. Tick every item in the report:
 
+- [ ] The six stages of Part 0 were followed in order: the join check passed, and the colour was approved by Sanjay on a single frame before it was applied.
 - [ ] The asset report from Part 3A passed before editing began, and every asset in the render is from the kit.
 - [ ] Font is Stack Sans Headline throughout. No mono-caps label style, no weights of 600 or above.
 - [ ] None of the banned chrome from Part 3.
