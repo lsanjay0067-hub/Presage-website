@@ -167,7 +167,7 @@ def main():
         p25 = np.median([s['p'][2] for s in foot]); p50 = np.median([s['p'][3] for s in foot]); p95 = np.median([s['p'][5] for s in foot])
         clip = np.median([s['clip_hi'] for s in foot])
         gate('Colour', 'Face brightness', 95 <= sl <= 145, f'skin luma {sl:.0f} (95-145, ref 110-125)')
-        gate('Colour', 'Face is brightest area', fv >= 1.4, f'face / frame median = {fv:.2f} (>= 1.4, ref 2-5x)')
+        gate('Colour', 'Even light, no face spotlight', 0.9 <= fv <= 2.2, f'face / frame median = {fv:.2f} (0.9-2.2: face reads clearly but the room is not crushed around it)')
         gate('Colour', 'Skin hue warm', 6 <= hue <= 28, f'skin hue {hue:.0f} deg (6-28, ref 15-20)')
         gate('Colour', 'Skin saturation natural', 0.28 <= sat <= 0.58, f'skin sat {sat:.2f} (0.28-0.58, ref ~0.45)')
         gate('Colour', 'Soft S toe (not crushed)', 8 <= p25 <= 45, f'frame 25th pct luma {p25:.0f} (8-45)')

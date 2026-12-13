@@ -1,6 +1,6 @@
 ---
 name: presage-video-benchmark
-description: Presage's video rulebook and approval benchmark. Read it in full before any Presage video work, and every time a new reference is sent. This covers editing Sanjay's talking-head footage (colour, cuts, music, sound effects, mid-explanation animation), explainer and motion-graphics videos, static-to-animated explainers, and reels. Every video must pass the final benchmark check in Part 9 before it is delivered.
+description: Presage's video rulebook and approval benchmark. Read it in full before any Presage video work, and every time a new reference is sent. This covers editing Sanjay's talking-head footage (colour, cuts, music, sound effects, mid-explanation animation), explainer and motion-graphics videos, static-to-animated explainers, and reels. Every job starts with the asset map and asset benchmark in Part 3A, and every video must pass the final benchmark check in Part 9 before it is delivered.
 ---
 
 # Presage video rulebook and benchmark
@@ -73,6 +73,7 @@ Detailed readings and measurements live in `video-references/01-…` to `06-…`
 
   For 16:9, scale by frame height.
 - **Small text:** monospace caps (reference 04 style) is allowed only as a deliberate quiet typed line (for example an end card). It is never a label system.
+- **Tracking (Sanjay's rule, Dec 2026):** big type (48 px and up) is set at −2% to −3% letter spacing (−0.02em to −0.03em). Small text stays near 0.
 - **Layout:** one subject per frame, big negative space, centred or tied to the object it labels. Keep 8–10% safe margins in reels, and keep the right side and bottom clear of the app's buttons and caption.
 
 ### Banned on screen (Sanjay's don'ts)
@@ -82,12 +83,12 @@ Detailed readings and measurements live in `video-references/01-…` to `06-…`
   - No progress bars as decoration.
   - No helper lines like "YOUR RESULT SHOWS UP HERE".
   - No processing or "system" text.
-- No label-style kickers in spaced-out mono caps ("SHOPIFY · ORDERS · FEBRUARY"). If a context line is needed, write it as normal small text in Stack Sans, like a sub-header.
+- No label-style kickers in spaced-out mono caps ("SHOPIFY · ORDERS · FEBRUARY"). If a context line is needed, write it as normal small text in Stack Sans, like a sub-header. The one exception is the kit's pill label (Part 3A): Stack Sans, three words at most, inside a hairline pill.
 - No raw `x: / y: / h:` coordinate readouts. Measurement overlays (reference 03) may only carry real metrics, such as `AOV $45` or `Day 20–45`.
 - Never use more than one accent colour in a frame.
 
 ### Graphics colour (explainers, animation inserts)
-- **Background:** completely dark, near black `#000000` to `#050607`. A faint hairline grid or very soft dark glass panels (`#0B0D0F` to `#16191C`) are allowed. No visible glows behind text and no coloured backgrounds.
+- **Background:** completely dark, near black `#000000` to `#050607`. A faint hairline grid or very soft dark glass panels (`#0B0D0F` to `#16191C`) are allowed. No coloured backgrounds. Glow is allowed only where the kit in Part 3A has it: the chrome word, the glass tile rims and the one green stand-out symbol.
 - **Text:** off-white `#EEEEEE` to `#F7F4F8`. Secondary text is grey `#83888D` to `#C4C6C8`.
 - **One accent per piece**, used only on the thing that matters (the active word, the line being drawn, the key number):
   - Default: soft mint-green `#BDF7B8`, or the reference 07 emerald `#25CB80` to `#53DB84` for stronger moments.
@@ -98,12 +99,12 @@ Detailed readings and measurements live in `video-references/01-…` to `06-…`
 ### Footage grade (Sanjay's headshot)
 Measured from references 01 and 06.
 
-- **The face is the brightest, warmest thing in frame.** Skin luma 110–125 (out of 255), and the background 2–5× darker.
+- **Even, natural light across the whole frame (Sanjay's rule).** Never spotlight or relight only the face. No masked face lifts and no darkened backgrounds that look edited. The face should read clearly and warmly because the whole frame is exposed well. Skin luma 105–140 (out of 255).
+- **Bright windows and practical lights** are tamed with a global highlight roll-off, never with local masks.
 - **Tone curve:** a soft S. **Never push blacks to zero.**
   - Lifted toe, low mids, a steep band where the face sits, and a long rolled-off shoulder.
   - Starting curve (input → output %): 0→4, 10→7, 25→17, 50→44, 70→66, 85→80, 95→89, 100→94.
   - As an ffmpeg filter: `curves=all='0/0.04 0.1/0.07 0.25/0.17 0.5/0.44 0.7/0.66 0.85/0.80 0.95/0.89 1/0.94'`
-  - Then lift the face with a masked exposure if it falls under 110.
 - **Shadows** stay detailed (hair, shadow side of the face) and only black clothing goes near black. Highlights roll off: under 1% of the frame clips, and practical lights may glow softly.
 - **Skin:** similar, not exact.
   - Lit `#C18F7E` to `#D09282`, mid `#996654` to `#AE6E5B`, shade `#5A372D` to `#5E3A35`.
@@ -115,6 +116,76 @@ Measured from references 01 and 06.
   - Cool version: charcoal `#18161A` with one steel light streak.
   - Background saturation stays low.
 - **Lens feel:** shallow depth of field on close-ups, deeper on wide shots. Cut between wide, medium and close for rhythm.
+
+---
+
+## Part 3A. Assets: the kit, the asset map and the asset benchmark
+
+**This part runs first.** Before the sync, the cut or any animation, map every asset the script needs and pass the asset benchmark. Sanjay approved this look on 13 Dec 2026 after rejecting three earlier ones (coloured plastic, grained gunmetal, mixed glass and metal). The approved board is `assets/kit/approved_board_v6.jpg`. It is the quality bar: a new asset must look like it belongs on that board.
+
+### The approved look
+- **Background:** near black, with a very soft lighter patch on one side. Nothing else behind the subject.
+- **Colour:** greys and white, plus green. Kit green `#4FD98A` is the body colour, brand mint `#BDF7B8` is for highlights, and deep green `#1F9A5B` is for the dark end of a gradient. There is no second accent.
+- **Type:** Stack Sans Headline at weight 300 to 400, with tracking at −3% or tighter. Keep it small and clean, with no shadows. The only text gradient is grey to white along the line.
+- **Labels:** short spaced caps in a hairline pill, in Stack Sans (never mono), three words at most. This is the one place spaced caps are allowed.
+- **3D:** matte clay (white, dark grey, green) with a green light from below, or chrome for a single word. No grained metal, no glossy plastic, no glass pills.
+- **One thing stands out per frame.** Everything else is dim wireframe or dark grey.
+
+### The kit (14 approved panels)
+The 2D pieces are live vectors in `assets/kit/kit_board.html`; copy the builder functions into the video HTML and animate them there. The 3D pieces are transparent PNGs rendered by `assets/kit/studio3d.html`.
+
+| Kit name | Board panel | What it is | Use it for |
+|---|---|---|---|
+| `gradient_text` | 01 | One line fading grey to white, small square after it | The headline figure of a beat |
+| `chrome_text` | 02 | One word in chrome with a soft white glow | The one word or number a section is about |
+| `layer_stack` | 03 | Smoky isometric slabs, green glow on one layer, pill labels | A split of a total |
+| `windows_symbol` | 04, 04b | Dim wireframe dashboards with one glowing green symbol (no-entry, ×2) | Systems, tools, something removed or double counted |
+| `icon_flow` | 05 | Glass tiles joined by grey-to-green-to-white bars | A journey or a sequence |
+| `tile` | 06 | Glass tile, double glowing rim, line icon (`user mail bag loop pill chart ad dollar n1–n4`) | One noun |
+| `number_column` | 07 | Small white label and green arrow beside a column of dim numbers | A list of amounts |
+| `analytics_curve` | 08 | Grey curve, green dots, glass panels, label box | A trend |
+| `emboss_vector` | 09 | Dark embossed outline of an object | A quiet product background |
+| `perspective_text` | 10 | Two numbers lying on a grid, key one green, the other blurred | A comparison of two numbers |
+| `clean_text` | 11 | One short white line | A statement or question said verbatim |
+| `object3d` | 12, 14 | Clay objects: `coin coin_pct coin_dark stack6 bottle capsule pills envelope card slot` | Physical things and money |
+| `dot_matrix` | 13 | Any render turned into a dot grid | A transition or the end card |
+| `pill_label` | 03, 05 | Spaced-caps label in a pill | Naming a layer or a step |
+
+Known gap: there is no hand model, so the coin drops on its own.
+
+### Step 1. Map the assets
+```bash
+python3 .claude/skills/presage-video-benchmark/scripts/asset_plan.py script.txt --out build/
+```
+This splits the script into beats and drafts `build/asset_map.json` and `asset_map.md`. The draft comes from keyword rules and always over-picks. Claude then reads every beat and rewrites the picks:
+- Each beat gets one to three assets (four at most) that show the exact thing the line says.
+- Numbers in `content` are copied from the script, never rounded or invented.
+- A noun the kit has no icon or object for is marked `"status": "to_build"`.
+- When the read-through is done, set `"reviewed": true`.
+
+### Step 2. Build what is missing
+Add the icon to `ICON` in the kit, or the object to `BUILD` in `studio3d.html` plus a line in `jobs3d.json`, then render:
+```bash
+cd .claude/skills/presage-video-benchmark/assets/kit && npm i three@0.170.0   # once
+node render_kit.js 3d            # transparent PNGs into renders/
+node render_kit.js board         # every 2D panel into board_out/
+```
+New pieces use the existing materials, line weight and colours. Then set their status to `ready`.
+
+### Step 3. Asset benchmark
+```bash
+python3 .claude/skills/presage-video-benchmark/scripts/check_assets.py --map build/asset_map.json --all-renders --sources build/video.html --out build/asset_report.md
+```
+
+| Gate | Checks | Pass |
+|---|---|---|
+| A Map | Reviewed, coverage, load, completeness | Map marked reviewed. Every beat has an asset. No review flags. Four assets at most per beat. Only kit types. Nothing left `to_build`. Every 3D file exists |
+| B Renders | Each 3D PNG | Transparent RGBA. Long side 1000 px or more. Corners clear, object not cropped. Covers 4–80% of the frame. At least 97% of coloured pixels in brand green (hue 95–172°). Highlight-to-shadow spread 45 or more |
+| C Sources | Kit and video HTML/JS | Stack Sans only. No weight of 600 or above. Every hex colour is neutral or brand green. No text shadows |
+
+The report ends with eight manual gates (matches the board, matches the line, one stand-out per frame, type, tiles, 3D materials, green use, contact sheet viewed). Tick each with one line on how it was checked.
+
+Any FAIL stops the job. Editing does not start until the asset report passes. The contrast floor of 45 was set from the approved set (its flattest piece, the white envelope, measures 49); do not lower it.
 
 ---
 
@@ -153,6 +224,8 @@ Measured from references 01 and 06.
 - **Match cut on a fixed circle** (reference 03): to compare scale or metrics, keep one circle in place and cut real objects through it, adding thin-line metric tiles.
 - **Macro inserts** (reference 04): extreme close-ups (scales, ice crystals, product texture), shallow focus, slow push-ins of 1–1.5 s.
 
+- **3D objects (Sanjay's rule, Dec 2026, reference 02 style):** explainer inserts use photoreal 3D renders, not flat line icons: embossed metal coins (silver, mint, copper, with stamped "$", star, envelope or "%"), coin stacks as bars, amber dropper bottle, paper shopping bags, receipts, a charcoal "AD SPEND" card, envelopes, clay figures for customers, a metal bucket. Render them in a soft-box studio (contrasty reflections, filmic tone mapping, transparent PNG) and give them a spring entrance, a slow float and a soft floor glow. One object (or one row of them) per beat, with its number under it.
+
 ### Retention visual library (reuse and extend)
 - **Second-order flow:** Klaviyo-style node flow (Trigger → Delay → Split → Email) with the line drawing and a dot riding it.
 - **Repeat orders:** a coin chain or an orders stack, with "Returning customer" lighting up.
@@ -187,12 +260,16 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 ## Part 6. Sound rules
 
 ### Voice
-- **Sanjay's own voice** is first choice. Clean it, then mix it to sit on top of the music:
-  - High-pass 80 Hz, gentle de-ess, light compression and a presence lift.
+- **Sanjay's own voice** is first choice. It must sound like his voice memo (Sanjay's rule, Dec 2026):
+  - Keep the memo in **stereo**. A mono fold-down of a stereo phone memo sounds phasey and "weird".
+  - Process as little as possible: a high-pass around 70 Hz only. No noise reduction, de-esser stack or heavy compression unless there's a real, audible problem.
+  - Speed-ups (1.3–1.4x) use a formant-safe stretcher (Rubber Band R3 engine), with short equal-power crossfades (about 25 ms) at every cut.
+  - Prove the sync: transcribe the camera audio and the memo with word timestamps, line them up, and check lip-sync on every camera clip after the cut. Never trust a single cross-correlation peak.
 - **AI voice** only when there's no recording. It should be clear, close and calm (references 02 and 07): an even pace with short phrases and pauses the visuals fill. Pick a mid or light voice for bright pieces, and a deep calm voice for serious explainers.
 
 ### Music (Sanjay's direction)
-- **Never:** isolated, thin, random, dull, too slow or too low. No generic loop that never changes.
+- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** music is soft and very low under the voice (about 15–18 dB under the speech). Use felt or electric piano, a warm pad and legato strings, with no drums. Any climax is a gentle swell, never a loud bed. This overrides "never too low" below for headshot reels.
+- **Never:** isolated, thin, random, dull or too slow. No generic loop that never changes.
 - **Always:**
   - A track with ups, downs, a deliberate pause or low point, and a clear climax in the back half.
   - Build with risers into each close-up section, then one stop (silence or near silence) just before the final line, and a final hit on the logo or CTA (references 02 and 07).
@@ -202,6 +279,8 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 - **Source:** real produced music only: a licensed track, stems Sanjay supplies, or a royalty-free library track he approves. Synthesized placeholder pads are allowed only as a labelled draft, never as a final.
 
 ### Sound effects
+- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** keep effects minimal and natural, like the Seed and Magic Mind references. About one soft sound per visual beat (roughly 0.5–1 per second), exactly on its frame: soft air whooshes on cuts, rounded pops on chips, coin clinks on coins, wood ticks on numbers, a glass ding on notifications, a paper stamp on labels. Never stack many small events. This overrides the density rule below for headshot reels.
+- Never use audio taken from a reference video in published work.
 - **One sound per object, on its exact frame** (reference 05):
   - Every element that appears, splits, settles or connects gets its own small sound.
   - Staggered elements get staggered sounds.
@@ -226,7 +305,8 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 
 ## Part 7. Production pipeline (how we build)
 
-1. **Plan:** write the script and beat sheet (line → visual → sound) and check it against Part 2.
+0. **Assets first:** run Part 3A (asset map, build what is missing, asset benchmark). Nothing below starts until the asset report passes.
+1. **Plan:** write the script and beat sheet (line → visual → sound) and check it against Part 2. The visual column comes from the reviewed asset map.
 2. **Animation:** code-rendered HTML scenes with a deterministic `render(t)`, captured with Playwright, then encoded with ffmpeg. Use the Stack Sans font from `assets/`. The sound-effect event list is generated from the same timeline, so sound is frame-locked.
 3. **Footage:** cut first, then grade (Part 3 curve, face lift, skin check), then add inserts and captions.
 4. **Audio:**
@@ -250,6 +330,7 @@ Full detail is in `video-references/`. One line each on what we take from it:
 | 05 | Vector icon morph | Vector morph chain (circle → dot → icons → ring → zoom-through). One sound per shape on its frame, silence between, soft low plops, one big sub hit | Its pastel background |
 | 06 | Talking-head stills | Face brightest and warmest, the soft S curve, skin swatches, low background saturation, single-word captions, the big-number stat style | The rounded black title box (use only if Sanjay asks) |
 | 07 | Mortgage AI launch film (notes only) | The main explainer template, below | |
+| 08 | Seed + Magic Mind TOF breakdowns (notes only) | **The template for TOF headshot reels:** 5 s product hook with a rolling number, then the face, then proof inserts every 3–8 s showing the real emails, inbox stack and journey arc, then a "Send me a DM" pill. 1–3 word captions low on a black gradient. Cuts every about 2 s. Music bed about 92–103 BPM under the voice. About 5 sound effects per second, about 6 in the hook. See `video-references/08-…` | Peaks over 0 dBFS. Light Presage graphics (light only for a brand's own world) |
 
 **Reference 07 in detail.** A launch film for a mortgage product, 74 s, 16:9.
 
@@ -283,7 +364,7 @@ The rules above still apply.
 
 ## Part 9. Benchmark and approval (strict)
 
-No video is delivered until it passes both halves.
+No video is delivered until it passes both halves. The asset benchmark in Part 3A is a separate, earlier gate: its report is delivered alongside this one.
 
 ### 9.1 Automatic gates
 Run:
@@ -297,7 +378,7 @@ python3 .claude/skills/presage-video-benchmark/scripts/check_video.py OUTPUT.mp4
 | Area | Gate | Pass |
 |---|---|---|
 | Format | Resolution, fps, duration, audio | Reel 1080×1920. Long form 1920×1080. 30 fps or more (60 for motion). Duration within the mode's band |
-| Colour (footage) | Face brightness / face is the brightest area | Skin luma 95–145. Face at least 1.4× the frame median |
+| Colour (footage) | Face brightness | Skin luma 95–145. No spotlight look (the face must not glow against the room) |
 | Colour (footage) | Skin hue / saturation | 6–28° / 0.28–0.58 |
 | Colour (footage) | Soft S | 25th percentile 8–45, median 25–80, 95th percentile ≤ 215, clipping ≤ 1% |
 | Colour (graphics) | Dark background / one accent | Graphic frame median luma ≤ 14. At most 2 saturated hue families per frame |
@@ -312,13 +393,14 @@ Any FAIL means the video is rejected. Fix it and re-run. Never loosen a threshol
 ### 9.2 Manual gates
 Claude reviews the full render frame by frame from contact sheets, and the audio from the spectrogram and onsets. Tick every item in the report:
 
+- [ ] The asset report from Part 3A passed before editing began, and every asset in the render is from the kit.
 - [ ] Font is Stack Sans Headline throughout. No mono-caps label style, no weights of 600 or above.
 - [ ] None of the banned chrome from Part 3.
 - [ ] Copy follows Part 2 (founder tone, 1–4 words per beat, real or "Say…" numbers, sources shown).
 - [ ] Every mid-explanation animation matches the exact line being said and is framed close.
 - [ ] Objects flow into each other and the camera follows. No unrelated cuts.
 - [ ] Graphics on a fully dark background, one accent, clean and minimal.
-- [ ] Footage grade: soft S (not crushed), face brightest, skin warm and similar to the swatches.
+- [ ] Footage grade: soft S (not crushed), even natural light across the frame (no face spotlight), skin warm and similar to the swatches.
 - [ ] Music has build, a low point or pause, a climax and a final hit, and is real produced music. Strings layer where the brief calls for intensity.
 - [ ] One sound per object on its frame, silence between, big hits only on big moments.
 - [ ] Voice clear and on top. Pace natural. No mispronunciations.

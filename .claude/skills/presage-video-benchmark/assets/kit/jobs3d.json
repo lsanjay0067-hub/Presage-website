@@ -1,0 +1,15 @@
+[
+{"file":"chrome_email","name":"chrome","text":"Email","env":"chrome","w":2000,"h":800,"rx":0.03,"ry":-0.04,"pad":1.3},
+{"file":"chrome_100","name":"chrome","text":"$100","env":"chrome","w":2000,"h":800,"rx":0.03,"ry":0.04,"pad":1.3},
+{"file":"coin","name":"coin","rx":-0.12,"ry":0.5,"rz":0.05},
+{"file":"coin_front","name":"coin","rx":-0.05,"ry":0.12},
+{"file":"coin_dark","name":"coin_dark","rx":-0.12,"ry":0.5,"rz":0.05},
+{"file":"coin_pct","name":"coin_pct","rx":-0.12,"ry":-0.45},
+{"file":"bottle","name":"bottle","rx":0.22,"ry":0.4,"rz":-0.12},
+{"file":"capsule","name":"capsule","rx":0.2,"ry":0.3},
+{"file":"pills","name":"pills","rx":0.2,"ry":0.3},
+{"file":"envelope","name":"envelope","rx":-0.3,"ry":0.5,"rz":0.08},
+{"file":"card","name":"card","rx":-0.45,"ry":0.5,"rz":0.12},
+{"file":"slot","name":"slot","rx":0.3,"ry":0.35,"rz":-0.08},
+{"file":"stack6","name":"stack6","rx":0.38,"ry":0.4}
+]
