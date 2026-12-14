@@ -563,6 +563,18 @@ if (faqSection && faqList) {
   }
 }
 
+// ---------- case studies ----------
+// Touch screens have no hover, so the card that sits fully in view gets its
+// colour back instead.
+const caseCards = document.querySelectorAll("[data-case]");
+if (caseCards.length && window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+  const caseWatch = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-lit", entry.intersectionRatio >= 0.9)),
+    { threshold: [0, 0.9, 1] }
+  );
+  caseCards.forEach((card) => caseWatch.observe(card));
+}
+
 const bookingModal = document.querySelector("[data-booking-modal]");
 const calendlyParent = bookingModal?.querySelector("[data-calendly-parent]");
 let calendlyMounted = false;
