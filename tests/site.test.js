@@ -356,3 +356,33 @@ test('phone menu: Book a call spans the open panel instead of spilling off the l
   assert.match(rule, /margin-right: -66px;/);
   assert.ok(!rule.includes('calc(100% + 66px)'));
 });
+
+test('case studies: three tall brand cards right below the stats, black and white with a dark green tint until hover', async () => {
+  const html = await read('index.html');
+  const stats = html.indexOf('class="stats-section"');
+  const cases = html.indexOf('id="case-studies"');
+  const days = html.indexOf('id="first-60-days"');
+  assert.ok(stats > 0 && cases > stats && days > cases, 'case studies sit between the stats and the first 60 days');
+  const section = html.slice(cases, days);
+  const cards = [...section.matchAll(/<article class="case-card reveal" style="--case-logo-h: \d+px" data-case>/g)];
+  assert.equal(cards.length, 3);
+  for (const brand of ['Galartsy', 'Superfoods Company', 'Calypsa']) assert.ok(section.includes(`<h3>${brand}</h3>`), brand);
+  for (const logo of ['galartsy', 'superfoods', 'calypsa']) {
+    assert.ok(section.includes(`src="Assets/logos/${logo}.webp"`), logo);
+    await access(new URL(`Assets/logos/${logo}.webp`, root));
+  }
+  // each brand shows its own photo
+  for (const [brand, slug] of [['Galartsy', 'galartsy'], ['Superfoods Company', 'superfoods'], ['Calypsa', 'calypsa']]) {
+    const card = section.split('<article').find((a) => a.includes(`<h3>${brand}</h3>`));
+    assert.ok(card.includes(`src="Assets/cases/${slug}.webp"`) && card.includes(`srcset="Assets/cases/${slug}.avif"`), brand);
+    await access(new URL(`Assets/cases/${slug}.webp`, root));
+  }
+  // photos stay off the first load
+  for (const img of section.matchAll(/<img [^>]*>/g)) assert.match(img[0], /loading="lazy"/);
+  const css = await read('styles.css');
+  assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.34\)/);
+  assert.match(css, /\.case-card:hover \.case-media img,\n\.case-card\.is-lit \.case-media img \{\n  filter: none;\n  transform: scale\(1\.06\);/);
+  assert.match(css, /\.case-card::before \{[^}]*background: #2f4430;[^}]*mix-blend-mode: color;/, 'dark brand-green tint');
+  assert.match(css, /\.case-card:hover::before,\n\.case-card\.is-lit::before \{\n  opacity: 0;/, 'tint clears on hover');
+  assert.match(await read('script.js'), /matchMedia\("\(hover: none\)"\)/);
+});

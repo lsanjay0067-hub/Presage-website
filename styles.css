@@ -608,6 +608,165 @@ main .section .button-primary,
   letter-spacing: 0;
 }
 
+/* ---------- case studies ---------- */
+
+/* Three tall cards. At rest each photo is dimmed black and white with a
+   dark green tint from the brand colour; on hover
+   (or, on touch screens, when the card is fully in view) the colour comes
+   back and the photo eases in a little. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: min(1120px, calc(100% - 2 * var(--edge)));
+  margin-inline: auto;
+}
+
+.case-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background: #111111;
+  isolation: isolate;
+}
+
+.case-media,
+.case-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-media img {
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.34) contrast(1.12);
+  transform: scale(1.001);
+  transition: filter 700ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+/* a dark green wash from the brand green (#bdf7b8) over the black and white */
+.case-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #2f4430;
+  mix-blend-mode: color;
+  opacity: 0.45;
+  transition: opacity 700ms var(--ease-out);
+  pointer-events: none;
+}
+
+.case-card:hover::before,
+.case-card.is-lit::before {
+  opacity: 0;
+}
+
+/* a dark fade behind the text so it always reads */
+.case-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(6, 10, 16, 0) 40%, rgba(6, 10, 16, 0.82) 100%);
+  pointer-events: none;
+}
+
+.case-card:hover .case-media img,
+.case-card.is-lit .case-media img {
+  filter: none;
+  transform: scale(1.06);
+}
+
+.case-chip {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(6, 10, 16, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.case-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: 26px 24px 26px;
+}
+
+.case-logo {
+  width: auto;
+  height: var(--case-logo-h, 26px);
+  margin-bottom: 4px;
+}
+
+.case-body h3 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.case-body p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  /* a swipeable row, one card and a peek of the next */
+  .cases {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 340px);
+    width: 100%;
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+
+  .cases::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-card {
+    scroll-snap-align: start;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-media img,
+  .case-card::before {
+    transition: none;
+  }
+
+  .case-card:hover .case-media img,
+  .case-card.is-lit .case-media img {
+    transform: none;
+  }
+}
+
 /* ---------- email strip ---------- */
 
 .strip-section {
