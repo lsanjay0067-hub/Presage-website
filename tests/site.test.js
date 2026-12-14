@@ -357,14 +357,14 @@ test('phone menu: Book a call spans the open panel instead of spilling off the l
   assert.ok(!rule.includes('calc(100% + 66px)'));
 });
 
-test('case studies: three tall brand cards right below the stats, tinted until hover', async () => {
+test('case studies: three tall brand cards right below the stats, black and white until hover', async () => {
   const html = await read('index.html');
   const stats = html.indexOf('class="stats-section"');
   const cases = html.indexOf('id="case-studies"');
   const days = html.indexOf('id="first-60-days"');
   assert.ok(stats > 0 && cases > stats && days > cases, 'case studies sit between the stats and the first 60 days');
   const section = html.slice(cases, days);
-  const cards = [...section.matchAll(/<article class="case-card reveal" style="--brand: (#[0-9a-f]{6})[^"]*" data-case>/g)];
+  const cards = [...section.matchAll(/<article class="case-card reveal" style="--case-logo-h: \d+px" data-case>/g)];
   assert.equal(cards.length, 3);
   for (const brand of ['Galartsy', 'Superfoods Company', 'Calypsa']) assert.ok(section.includes(`<h3>${brand}</h3>`), brand);
   for (const logo of ['galartsy', 'superfoods', 'calypsa']) {
@@ -374,7 +374,8 @@ test('case studies: three tall brand cards right below the stats, tinted until h
   // photos stay off the first load
   for (const img of section.matchAll(/<img [^>]*>/g)) assert.match(img[0], /loading="lazy"/);
   const css = await read('styles.css');
-  assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.4\)/);
+  assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.5\)/);
   assert.match(css, /\.case-card:hover \.case-media img,\n\.case-card\.is-lit \.case-media img \{\n  filter: none;\n  transform: scale\(1\.06\);/);
+  assert.ok(!css.includes('.case-card::before'), 'no colour wash over the photos');
   assert.match(await read('script.js'), /matchMedia\("\(hover: none\)"\)/);
 });

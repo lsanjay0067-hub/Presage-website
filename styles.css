@@ -610,9 +610,9 @@ main .section .button-primary,
 
 /* ---------- case studies ---------- */
 
-/* Three tall cards. At rest each photo is dimmed, desaturated and washed in
-   the brand's own colour; on hover (or, on touch screens, when the card is
-   centred in view) the colour comes back and the photo eases in a little. */
+/* Three tall cards. At rest each photo is dimmed black and white; on hover
+   (or, on touch screens, when the card is fully in view) the colour comes
+   back and the photo eases in a little. */
 .cases {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -627,7 +627,7 @@ main .section .button-primary,
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 28px;
-  background: var(--brand, #1d1d1d);
+  background: #111111;
   isolation: isolate;
 }
 
@@ -641,22 +641,9 @@ main .section .button-primary,
 
 .case-media img {
   object-fit: cover;
-  filter: grayscale(1) brightness(0.4) contrast(1.08);
+  filter: grayscale(1) brightness(0.5) contrast(1.1);
   transform: scale(1.001);
   transition: filter 700ms var(--ease-out), transform 900ms var(--ease-out);
-}
-
-/* the brand wash */
-.case-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--brand, #1d1d1d);
-  mix-blend-mode: color;
-  opacity: 0.35;
-  transition: opacity 700ms var(--ease-out);
-  pointer-events: none;
 }
 
 /* a dark fade behind the text so it always reads */
@@ -673,11 +660,6 @@ main .section .button-primary,
 .case-card.is-lit .case-media img {
   filter: none;
   transform: scale(1.06);
-}
-
-.case-card:hover::before,
-.case-card.is-lit::before {
-  opacity: 0;
 }
 
 .case-chip {
@@ -755,8 +737,7 @@ main .section .button-primary,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-media img,
-  .case-card::before {
+  .case-media img {
     transition: none;
   }
 
