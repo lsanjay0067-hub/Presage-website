@@ -642,7 +642,7 @@ main .section .button-primary,
 
 .case-media img {
   object-fit: cover;
-  filter: grayscale(1) brightness(0.5) contrast(1.1);
+  filter: grayscale(1) brightness(0.34) contrast(1.12);
   transform: scale(1.001);
   transition: filter 700ms var(--ease-out), transform 900ms var(--ease-out);
 }
@@ -653,9 +653,9 @@ main .section .button-primary,
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #2b4d28;
+  background: #2f4430;
   mix-blend-mode: color;
-  opacity: 0.7;
+  opacity: 0.45;
   transition: opacity 700ms var(--ease-out);
   pointer-events: none;
 }

@@ -374,9 +374,9 @@ test('case studies: three tall brand cards right below the stats, black and whit
   // photos stay off the first load
   for (const img of section.matchAll(/<img [^>]*>/g)) assert.match(img[0], /loading="lazy"/);
   const css = await read('styles.css');
-  assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.5\)/);
+  assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.34\)/);
   assert.match(css, /\.case-card:hover \.case-media img,\n\.case-card\.is-lit \.case-media img \{\n  filter: none;\n  transform: scale\(1\.06\);/);
-  assert.match(css, /\.case-card::before \{[^}]*background: #2b4d28;[^}]*mix-blend-mode: color;/, 'dark brand-green tint');
+  assert.match(css, /\.case-card::before \{[^}]*background: #2f4430;[^}]*mix-blend-mode: color;/, 'dark brand-green tint');
   assert.match(css, /\.case-card:hover::before,\n\.case-card\.is-lit::before \{\n  opacity: 0;/, 'tint clears on hover');
   assert.match(await read('script.js'), /matchMedia\("\(hover: none\)"\)/);
 });
