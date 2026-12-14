@@ -682,10 +682,8 @@ main .section .button-primary,
 }
 
 .case-chip {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 2;
+  justify-self: start;
+  margin-bottom: 2px;
   padding: 6px 12px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
@@ -708,10 +706,22 @@ main .section .button-primary,
   padding: 26px 24px 26px;
 }
 
+/* the brand's logo sits top centre over the dark photo and fades out once
+   the colour comes back */
 .case-logo {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  z-index: 2;
   width: auto;
   height: var(--case-logo-h, 26px);
-  margin-bottom: 4px;
+  transform: translateX(-50%);
+  transition: opacity 500ms var(--ease-out);
+}
+
+.case-card:hover .case-logo,
+.case-card.is-lit .case-logo {
+  opacity: 0;
 }
 
 .case-body h3 {
@@ -757,7 +767,8 @@ main .section .button-primary,
 
 @media (prefers-reduced-motion: reduce) {
   .case-media img,
-  .case-card::before {
+  .case-card::before,
+  .case-logo {
     transition: none;
   }
 
