@@ -347,3 +347,12 @@ test('every page loads cookieless Vercel Web Analytics, and the privacy page say
     assert.match(await read(file), /anonymous page views with Vercel Web Analytics, which sets no cookies/);
   }
 });
+
+test('phone menu: Book a call spans the open panel instead of spilling off the left', async () => {
+  const css = await read('styles.css');
+  const rule = css.match(/\.site-header\.is-open \.button-nav \{([^}]*)\}/)[1];
+  assert.match(rule, /justify-self: stretch;/);
+  assert.match(rule, /width: auto;/);
+  assert.match(rule, /margin-right: -66px;/);
+  assert.ok(!rule.includes('calc(100% + 66px)'));
+});

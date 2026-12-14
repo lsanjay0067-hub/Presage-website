@@ -2610,10 +2610,14 @@ body.has-modal {
     background: rgba(255, 255, 255, 0.05);
   }
 
+  /* Full width of the open panel, lined up with the links above it (the
+     shell keeps 76px on the right for the menu button, so reach into it). */
   .site-header.is-open .button-nav {
     display: inline-flex;
     justify-content: center;
-    width: calc(100% + 66px);
+    justify-self: stretch;
+    width: auto;
+    margin-right: -66px;
     min-height: 46px;
     margin-top: 8px;
     font-size: 14px;
