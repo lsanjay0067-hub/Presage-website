@@ -371,6 +371,12 @@ test('case studies: three tall brand cards right below the stats, black and whit
     assert.ok(section.includes(`src="Assets/logos/${logo}.webp"`), logo);
     await access(new URL(`Assets/logos/${logo}.webp`, root));
   }
+  // each brand shows its own photo
+  for (const [brand, slug] of [['Galartsy', 'galartsy'], ['Superfoods Company', 'superfoods'], ['Calypsa', 'calypsa']]) {
+    const card = section.split('<article').find((a) => a.includes(`<h3>${brand}</h3>`));
+    assert.ok(card.includes(`src="Assets/cases/${slug}.webp"`) && card.includes(`srcset="Assets/cases/${slug}.avif"`), brand);
+    await access(new URL(`Assets/cases/${slug}.webp`, root));
+  }
   // photos stay off the first load
   for (const img of section.matchAll(/<img [^>]*>/g)) assert.match(img[0], /loading="lazy"/);
   const css = await read('styles.css');
