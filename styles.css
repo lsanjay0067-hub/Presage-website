@@ -203,6 +203,7 @@ p {
 .process-section,
 .calc-section,
 .proof-section,
+.blog-section,
 .faq-section,
 .booking-section,
 .site-footer {
@@ -388,7 +389,10 @@ main .section .button-primary,
 .hero {
   position: relative;
   display: grid;
-  min-height: 100dvh;
+  /* svh, not dvh: iOS Safari changes dvh every time its toolbar slides in or
+     out, which resized the hero (and rebuilt its canvas) on every scroll. */
+  min-height: 100vh;
+  min-height: 100svh;
   place-items: center start;
   overflow: hidden;
   /* Room for the client logo strip along the bottom edge. */
@@ -1983,6 +1987,47 @@ main .section .button-primary,
   content: "Loading calendar…";
 }
 
+/* Phones: the homepage calendar waits for a tap, so scrolling to the bottom
+   never downloads Calendly's ~9MB. Built by script.js on touch screens only. */
+.calendar-gate {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  min-height: 340px;
+  padding: 36px 24px;
+  color: #3a3a3a;
+  text-align: center;
+}
+
+.calendar-gate p {
+  max-width: 300px;
+  margin: 0;
+  color: #4a4a4a;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.calendar-gate .calendar-gate-title {
+  color: #151515;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.calendar-gate .button {
+  margin-top: 8px;
+}
+
+.calendar-gate-link {
+  color: #3a3a3a;
+  font-size: 13px;
+}
+
+.booking-calendar.is-gated {
+  min-height: 0;
+}
+
 .calendar-error {
   padding: 40px 24px;
   color: #3a3a3a;
@@ -2241,6 +2286,246 @@ main .section .button-primary,
 
 .about-copy a {
   color: var(--green);
+}
+
+/* ---------- blog ---------- */
+
+.post-intro {
+  text-align: left;
+}
+
+.post-intro h1 {
+  max-width: none;
+  margin-inline: 0;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.02;
+}
+
+.post-intro .section-lede {
+  max-width: none;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.post-crumbs {
+  margin-bottom: 16px;
+  color: var(--grey-3);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.post-crumbs a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.post-crumbs a:hover,
+.post-crumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.post-meta {
+  margin: 22px 0 0;
+  color: var(--grey-3);
+  font-size: 14px;
+}
+
+.post-meta a {
+  color: var(--white);
+}
+
+.post-body {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.post-body p,
+.post-body li {
+  color: #d6d6d6;
+}
+
+.post-body p {
+  margin-bottom: 20px;
+}
+
+.post-body h2 {
+  margin: 48px 0 14px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  scroll-margin-top: calc(var(--nav-top) + var(--nav-h) + 24px);
+}
+
+.post-body h3 {
+  margin: 30px 0 8px;
+  color: var(--white);
+  font-size: 19px;
+}
+
+.post-body ul,
+.post-body ol {
+  margin: 0 0 22px;
+  padding-left: 22px;
+}
+
+.post-body li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.post-body li::marker {
+  color: var(--green);
+}
+
+.post-body strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.post-body a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+.post-body code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-heading);
+  font-size: 0.85em;
+}
+
+.post-note {
+  padding: 16px 20px;
+  border-left: 2px solid var(--green);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface-1);
+}
+
+.post-takeaways {
+  margin-bottom: 36px;
+  padding: 24px 26px 12px;
+  border: 1px solid rgba(189, 247, 184, 0.2);
+  border-radius: 18px;
+  background: var(--surface-1);
+}
+
+.post-body .post-takeaways h2 {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: var(--surface-1);
+  text-align: left;
+  transition: border-color 220ms ease, transform 220ms var(--ease-out);
+}
+
+.post-card:hover,
+.post-card:focus-within {
+  border-color: rgba(189, 247, 184, 0.4);
+  transform: translateY(-2px);
+}
+
+.post-card-tag {
+  margin-bottom: 12px;
+  color: var(--green);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.post-card h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.post-card h3 a {
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.post-card h3 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.post-card p {
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.post-card .post-card-meta {
+  margin: auto 0 0;
+  color: var(--grey-3);
+  font-size: 13px;
+}
+
+.post-all {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.post-all a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+.blog-jump {
+  margin-top: 26px;
+}
+
+.blog-jump a {
+  text-decoration: none;
+}
+
+.blog-group {
+  scroll-margin-top: calc(var(--nav-top) + var(--nav-h));
+}
+
+@media (max-width: 900px) {
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-body {
+    font-size: 16.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card {
+    transition: none;
+  }
+
+  .post-card:hover,
+  .post-card:focus-within {
+    transform: none;
+  }
 }
 
 /* founder page: photo and the profile links */

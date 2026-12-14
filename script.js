@@ -204,6 +204,9 @@ if (wall && wall.getContext) {
     // costs the same as a laptop.
     scale = Math.min(window.devicePixelRatio || 1, Math.max(1, SRC_W / colW), 1.5);
     scale = Math.min(scale, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)));
+    // Phones show the wall as one even, heavy blur, so half resolution looks
+    // the same and paints about nine times fewer pixels per frame.
+    if (cols <= 2) scale = Math.min(scale, 0.5);
     const w = Math.round(width * scale);
     const h = Math.round(height * scale);
     if (wall.width !== w || wall.height !== h) {
@@ -279,6 +282,12 @@ if (wall && wall.getContext) {
   const frame = (now) => {
     raf = 0;
     if (!running()) { last = 0; return; }
+    // Phones repaint at most 30 times a second: the wall drifts slowly, and
+    // this halves the work (a quarter on 120Hz screens).
+    if (cols <= 2 && last && now - last < 30) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     if (last) elapsed += Math.min(0.1, (now - last) / 1000);
     last = now;
     paint();
@@ -306,7 +315,12 @@ if (wall && wall.getContext) {
   }
 
   let resizeQueued = false;
+  let lastWidth = window.innerWidth;
   window.addEventListener("resize", () => {
+    // Phone browsers fire resize each time the toolbar slides in or out. The
+    // width is unchanged then, and the canvas must not be rebuilt for it.
+    if (window.innerWidth === lastWidth && wall.width > 1 && window.matchMedia("(hover: none)").matches) return;
+    lastWidth = window.innerWidth;
     if (resizeQueued) return;
     resizeQueued = true;
     requestAnimationFrame(() => {
@@ -611,10 +625,12 @@ function calendarError(parent) {
   parent.innerHTML = `<p class="calendar-error">The calendar could not load. <a href="${CALENDLY_PAGE}" target="_blank" rel="noopener">Open the booking page</a>.</p>`;
 }
 
-// The booking section's calendar shows by itself, with no button to press.
-// To keep the page fast it only starts downloading once the visitor scrolls
-// to within about 400px of it; until then a "Loading calendar" note holds
-// its place.
+// The booking section's calendar shows by itself on desktop, once the visitor
+// scrolls to within about 400px of it. Calendly is about 9MB unpacked and
+// takes many seconds on a phone, so on touch screens it never loads from
+// scrolling: the homepage shows a "Show available times" button instead, and
+// the booking page (marked data-calendar-auto, where booking is the whole
+// point) loads it once the page itself has finished loading.
 const inlineCalendly = document.querySelector(".calendly-inline-widget");
 let inlineMounted = false;
 function mountInlineCalendly() {
@@ -632,7 +648,26 @@ function mountInlineCalendly() {
       calendarError(inlineCalendly);
     });
 }
-if (inlineCalendly) {
+const touchScreen = window.matchMedia("(hover: none), (max-width: 900px)").matches;
+if (inlineCalendly && touchScreen && !inlineCalendly.hasAttribute("data-calendar-auto")) {
+  const gate = document.createElement("div");
+  gate.className = "calendar-gate";
+  gate.innerHTML = `<p class="calendar-gate-title">Pick a time that suits you</p><p>A 30 minute call with Sanjay. Tap to see the calendar.</p><button class="button button-primary" type="button">Show available times</button><a class="calendar-gate-link" href="${CALENDLY_PAGE}" target="_blank" rel="noopener">or open the booking page</a>`;
+  // The widget leaves the page until it is asked for: Calendly's script
+  // fills every .calendly-inline-widget it finds, which would otherwise
+  // load this one too when a booking button opens the pop-up.
+  const holder = inlineCalendly.parentElement;
+  holder.classList.add("is-gated");
+  inlineCalendly.replaceWith(gate);
+  gate.querySelector("button").addEventListener("click", () => {
+    holder.classList.remove("is-gated");
+    gate.replaceWith(inlineCalendly);
+    mountInlineCalendly();
+  });
+} else if (inlineCalendly && touchScreen) {
+  if (document.readyState === "complete") setTimeout(mountInlineCalendly, 600);
+  else window.addEventListener("load", () => setTimeout(mountInlineCalendly, 600), { once: true });
+} else if (inlineCalendly) {
   if ("IntersectionObserver" in window) {
     const calendarWatch = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;

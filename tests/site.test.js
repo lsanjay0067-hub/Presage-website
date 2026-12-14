@@ -1,10 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html', 'about.html', 'sanjay.html'];
+const ROOT_PAGES = ['index.html', 'privacy.html', 'terms.html', '404.html', 'process.html', 'services.html', 'work-with-us.html', 'security.html', 'about.html', 'sanjay.html'];
+// the blog index and every post share the same head, header and footer
+const BLOG_PAGES = (await readdir(new URL('blog/', root))).filter((f) => f.endsWith('.html')).sort().map((f) => `blog/${f}`);
+const PAGES = [...ROOT_PAGES, ...BLOG_PAGES];
 
 test('every page links the dark search icons, and the files exist', async () => {
   for (const page of PAGES) {
@@ -20,9 +23,9 @@ test('every page shares the header and footer that link the real pages', async (
   for (const page of PAGES) {
     const html = await read(page);
     const nav = html.match(/<div class="nav-links">([\s\S]*?)<\/div>/)[1];
-    for (const href of ['/process', '/services', '/#results', '/#faqs']) assert.ok(nav.includes(`href="${href}"`), `${page} nav ${href}`);
+    for (const href of ['/process', '/services', '/#results', '/blog', '/#faqs']) assert.ok(nav.includes(`href="${href}"`), `${page} nav ${href}`);
     const footer = html.slice(html.indexOf('<footer'));
-    for (const href of ['/about', '/process', '/services', '/work-with-us', '/privacy', '/terms', '/security']) assert.ok(footer.includes(`href="${href}"`), `${page} footer ${href}`);
+    for (const href of ['/about', '/process', '/services', '/blog', '/work-with-us', '/privacy', '/terms', '/security']) assert.ok(footer.includes(`href="${href}"`), `${page} footer ${href}`);
     // booking buttons point at the booking page, never at a same-page anchor
     for (const m of html.matchAll(/class="[^"]*js-cta[^"]*" href="([^"]+)"/g)) assert.equal(m[1], '/work-with-us', page);
   }
@@ -280,10 +283,27 @@ test('pages prefetch internal links on hover so navigation feels instant', async
 });
 
 test('no business location is revealed anywhere on the site', async () => {
-  const { readdir } = await import('node:fs/promises');
-  const files = (await readdir(root)).filter((f) => /\.(html|md|txt|xml|json|js|css)$/.test(f));
-  const banned = /kathmandu|nepal|asia\/kathmandu|\+977|addressLocality|addressCountry|"geo"|latitude|longitude/i;
-  for (const f of files) assert.ok(!banned.test(await read(f)), `${f} mentions a location`);
+  // every text file in the repo, whatever folder it is in: pages, blog, tools and these tests
+  const files = (await readdir(root, { recursive: true }))
+    .filter((f) => /\.(html|md|txt|xml|json|js|mjs|css|py)$/.test(f) && !/(^|\/)(node_modules|\.git)\//.test(f));
+  assert.ok(files.includes('blog/index.html') && files.includes('tests/site.test.js'));
+  // place names and dialling codes are kept out of this file too, so they are matched by hash
+  const { createHash } = await import('node:crypto');
+  const placeHashes = new Set(['cb95e0b07c07', 'a23e9cdda7a3', 'a30e5a3cd2e2']);
+  const structured = /addressLocality|addressCountry|streetAddress|postalCode|"geo"|latitude|longitude/i;
+  for (const f of files) {
+    const text = await read(f);
+    if (f !== 'tests/site.test.js') assert.ok(!structured.test(text), `${f} carries address or geo data`);
+    const lower = text.toLowerCase();
+    const pieces = new Set(lower.match(/\+\d{3}/g) || []);
+    // every 5 and 9 letter stretch, so a name inside a longer word is caught as well
+    for (const run of lower.match(/[a-z]{5,}/g) || []) {
+      for (const size of [5, 9]) for (let i = 0; i + size <= run.length; i += 1) pieces.add(run.slice(i, i + size));
+    }
+    for (const piece of pieces) {
+      assert.ok(!placeHashes.has(createHash('sha256').update(piece).digest('hex').slice(0, 12)), `${f} mentions a location`);
+    }
+  }
   // images carry no location metadata either
   const og = await readFile(new URL('Assets/og-image.jpg', root));
   assert.ok(!og.includes('GPS') && !og.includes('Exif'), 'og-image has no EXIF');
@@ -311,19 +331,34 @@ test('homepage defers the carousel and loads only the hero columns it shows', as
   assert.match(js, /requestIdleCallback/);
 });
 
-test('Calendly (about 3.3MB) shows by itself, but only once the visitor nears it', async () => {
+test('Calendly shows by itself on desktop; phones never load it from scrolling', async () => {
   for (const page of ['index.html', 'work-with-us.html']) {
     const html = await read(page);
     assert.ok(!html.includes('data-calendar-gate'), page);
     assert.ok(!html.includes('Show available times'), page);
-    assert.match(html, /<div class="calendly-inline-widget" data-url=/, page);
+    assert.match(html, /<div class="calendly-inline-widget"(?: data-calendar-auto)? data-url=/, page);
     assert.ok(!/<script[^>]+calendly/i.test(html), 'Calendly is not part of the first load: ' + page);
   }
+  // Only the booking page loads the calendar by itself on a phone.
+  assert.ok(!(await read('index.html')).includes('data-calendar-auto'));
+  assert.ok((await read('work-with-us.html')).includes('data-calendar-auto'));
   const js = await read('script.js');
   assert.match(js, /calendarWatch\.observe\(inlineCalendly\)/);
   assert.match(js, /rootMargin: "400px 0px"/);
+  assert.match(js, /const touchScreen = window\.matchMedia\("\(hover: none\), \(max-width: 900px\)"\)\.matches;/);
+  assert.match(js, /inlineCalendly\.replaceWith\(gate\)/);
   assert.ok(!/addEventListener\("touchstart", warm/.test(js), 'no touch-triggered calendar');
-  assert.match(js, /event\.pointerType === "mouse"/);
+});
+
+test('phones: the hero keeps one height and a light canvas', async () => {
+  const css = await read('styles.css');
+  const hero = css.match(/\n\.hero \{[^}]*\}/)[0];
+  assert.match(hero, /min-height: 100vh;\s*min-height: 100svh;/);
+  assert.ok(!/:\s*100dvh/.test(hero), 'dvh resizes the hero whenever the iOS toolbar moves');
+  const js = await read('script.js');
+  assert.match(js, /if \(cols <= 2\) scale = Math\.min\(scale, 0\.5\);/);
+  assert.match(js, /if \(cols <= 2 && last && now - last < 30\)/);
+  assert.match(js, /window\.innerWidth === lastWidth/);
 });
 
 test('hero headline: Stack Sans Headline, thinnest weight, normal case', async () => {
