@@ -371,6 +371,12 @@ test('case studies: three tall brand cards right below the stats, black and whit
     assert.ok(section.includes(`src="Assets/logos/${logo}.webp"`), logo);
     await access(new URL(`Assets/logos/${logo}.webp`, root));
   }
+  // logo top centre on the dark photo (gone on hover); the chip sits right above the name
+  for (const card of section.split('<article').slice(1)) {
+    const body = card.slice(card.indexOf('<div class="case-body">'));
+    assert.ok(card.indexOf('class="case-logo"') < card.indexOf('<div class="case-body">'), 'logo sits outside the text block');
+    assert.match(body, /<span class="case-chip">Case study<\/span>\n\s*<h3>/);
+  }
   // each brand shows its own photo
   for (const [brand, slug] of [['Galartsy', 'galartsy'], ['Superfoods Company', 'superfoods'], ['Calypsa', 'calypsa']]) {
     const card = section.split('<article').find((a) => a.includes(`<h3>${brand}</h3>`));
@@ -385,4 +391,13 @@ test('case studies: three tall brand cards right below the stats, black and whit
   assert.match(css, /\.case-card::before \{[^}]*background: #2f4430;[^}]*mix-blend-mode: color;/, 'dark brand-green tint');
   assert.match(css, /\.case-card:hover::before,\n\.case-card\.is-lit::before \{\n  opacity: 0;/, 'tint clears on hover');
   assert.match(await read('script.js'), /matchMedia\("\(hover: none\)"\)/);
+});
+
+test('case cards: logo top centre on the dark photo, hidden once the colour returns', async () => {
+  const css = await read('styles.css');
+  const logo = css.match(/\n\.case-logo \{([^}]*)\}/)[1];
+  assert.match(logo, /position: absolute;/);
+  assert.match(logo, /left: 50%;/);
+  assert.match(logo, /transform: translateX\(-50%\);/);
+  assert.match(css, /\.case-card:hover \.case-logo,\n\.case-card\.is-lit \.case-logo \{\n  opacity: 0;/);
 });
