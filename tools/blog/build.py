@@ -1,6 +1,6 @@
 """Builds the Presage blog and keeps the files that list it in step.
 
-Run from anywhere:  python3 tools/blog/build.py   (or: npm run build)
+Run from anywhere:  python3 tools/blog/build.py   (or: npm run blog)
 
 It writes blog/ (index, one page per post, Markdown mirrors, RSS feed), the blog
 entries in sitemap.xml, and the Blog section of llms.txt and llms-full.txt. Run

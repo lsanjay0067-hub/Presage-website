@@ -170,6 +170,9 @@ test('blog is reachable: home section, nav, llms files and the 404 page', async 
 test('the public site leaves out tests, tools and editor settings', async () => {
   const ignored = (await read('.vercelignore')).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   for (const dir of ['tests', 'tools', '.claude']) assert.ok(ignored.includes(dir), dir);
+  // the site is plain static files: a "build" script would make Vercel run it, and the deploy would fail
+  const { scripts } = JSON.parse(await read('package.json'));
+  for (const name of ['build', 'vercel-build', 'now-build']) assert.ok(!(name in scripts), `package.json must not define "${name}"`);
   // nothing the site needs is ignored
   for (const entry of ignored) assert.ok(!/^(blog|Assets|middleware|vercel|package|index|styles|script)/.test(entry), entry);
 });

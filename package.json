@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "build": "python3 tools/blog/build.py"
+    "blog": "python3 tools/blog/build.py"
   }
 }
