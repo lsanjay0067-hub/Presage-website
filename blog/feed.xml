@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Presage Retention blog</title>
+  <link>https://www.presageretention.com/blog</link>
+  <atom:link href="https://www.presageretention.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Notes on retention, Klaviyo and subscriptions for ecommerce brands, by Sanjay Tamang.</description>
+  <language>en</language>
+  <item>
+    <title>Stop treating your emails like a one-night stand</title>
+    <link>https://www.presageretention.com/blog/emails-are-not-a-one-night-stand</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/emails-are-not-a-one-night-stand</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Retention</category>
+    <description>Most ecommerce email shows up with a discount, takes the order and disappears. Here is why that got expensive, and what a relationship channel looks like.</description>
+  </item>
+  <item>
+    <title>Your BFCM result comes in February</title>
+    <link>https://www.presageretention.com/blog/bfcm-result-comes-in-february</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/bfcm-result-comes-in-february</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Retention</category>
+    <description>Black Friday revenue is only half the result. The other half is how many first-time buyers order again. Seven things to set up before January.</description>
+  </item>
+  <item>
+    <title>The retention number most brands skip: time between orders</title>
+    <link>https://www.presageretention.com/blog/time-between-orders</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/time-between-orders</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Retention</category>
+    <description>Shortening the gap between orders from 60 days to 45 means about a third more orders a year with zero new customers. How to find your gap and close it.</description>
+  </item>
+  <item>
+    <title>Why a bigger discount is the worst way to win a customer back</title>
+    <link>https://www.presageretention.com/blog/winback-without-bigger-discounts</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/winback-without-bigger-discounts</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Retention</category>
+    <description>20% off a product with a 40% margin halves your profit on that order. How to time a win-back flow and what to offer in place of a bigger discount.</description>
+  </item>
+  <item>
+    <title>The 4 emails I&#x27;d fix first on any Klaviyo account</title>
+    <link>https://www.presageretention.com/blog/klaviyo-emails-to-fix-first</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/klaviyo-emails-to-fix-first</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Klaviyo</category>
+    <description>Before anything clever: the welcome email, the order confirmation, the days before delivery and the second-order email. What most brands waste in each.</description>
+  </item>
+  <item>
+    <title>The Klaviyo flows every ecommerce brand needs, in the order I&#x27;d build them</title>
+    <link>https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Klaviyo</category>
+    <description>Seven Klaviyo flows in build order: welcome, abandoned checkout, post-purchase, browse and cart, replenishment, win-back and sunset, with triggers and filters.</description>
+  </item>
+  <item>
+    <title>The Klaviyo segments I build first for repeat purchases</title>
+    <link>https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Klaviyo</category>
+    <description>Seven Klaviyo segments that drive repeat purchases: engaged, first-time buyers, repeat buyers, due to reorder, lapsing, best customers and subscribers.</description>
+  </item>
+  <item>
+    <title>Klaviyo bills on active profiles: how a sunset flow pays for itself</title>
+    <link>https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Klaviyo</category>
+    <description>Klaviyo pricing is based on active profiles, so subscribers who never open cost you every month. How to build a sunset flow and suppress them safely.</description>
+  </item>
+  <item>
+    <title>A plain Klaviyo deliverability checklist for ecommerce brands</title>
+    <link>https://www.presageretention.com/blog/klaviyo-deliverability-checklist</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/klaviyo-deliverability-checklist</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Klaviyo</category>
+    <description>A plain checklist for landing in the inbox with Klaviyo: branded sending domain, SPF, DKIM and DMARC, engaged segments, warm-up and complaint rates.</description>
+  </item>
+  <item>
+    <title>Loop Subscriptions and Klaviyo: the subscription emails worth building</title>
+    <link>https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Subscriptions</category>
+    <description>The seven subscription emails to build in Klaviyo with Loop Subscriptions, from the welcome and upcoming order to failed payments and cancellation.</description>
+  </item>
+  <item>
+    <title>How to reduce subscription churn on Shopify with Loop and email</title>
+    <link>https://www.presageretention.com/blog/reduce-subscription-churn-loop</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/reduce-subscription-churn-loop</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Subscriptions</category>
+    <description>Subscription churn has two causes: people who choose to cancel and payments that fail. How to reduce both on Shopify with Loop Subscriptions and email.</description>
+  </item>
+  <item>
+    <title>Turning one-time buyers into subscribers without a bigger discount</title>
+    <link>https://www.presageretention.com/blog/one-time-buyers-to-subscribers</link>
+    <guid isPermaLink="true">https://www.presageretention.com/blog/one-time-buyers-to-subscribers</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Subscriptions</category>
+    <description>Who to ask, when to ask and what to say when moving one-time buyers onto a subscription, without leaning on a bigger discount. Built for Shopify and Klaviyo.</description>
+  </item>
+</channel>
+</rss>

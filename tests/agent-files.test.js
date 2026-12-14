@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -9,6 +9,7 @@ const SITE = 'https://www.presageretention.com';
 const fileFor = (url) => {
   const { pathname } = new URL(url);
   if (pathname === '/') return 'index.html';
+  if (pathname === '/blog') return 'blog/index.html';
   // vercel.json cleanUrls: /privacy is served from privacy.html
   return /\.[a-z0-9]+$/.test(pathname) ? pathname.slice(1) : `${pathname.slice(1)}.html`;
 };
@@ -36,7 +37,10 @@ test('sitemap.xml is a valid urlset listing every indexable page', async () => {
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.equal(entries.length, (xml.match(/<url>/g) || []).length, 'every <url> has loc and lastmod');
   const locs = entries.map((e) => e[1]);
-  assert.deepEqual(locs.sort(), ['/', '/about', '/privacy', '/process', '/sanjay', '/security', '/services', '/terms', '/work-with-us'].map((p) => `${SITE}${p}`).sort());
+  // every blog post on disk is listed, and nothing is listed that is not there
+  const posts = (await readdir(new URL('blog/', root))).filter((f) => f.endsWith('.html') && f !== 'index.html').map((f) => `/blog/${f.slice(0, -5)}`);
+  assert.ok(posts.length >= 12);
+  assert.deepEqual(locs.sort(), ['/', '/about', '/privacy', '/process', '/sanjay', '/security', '/services', '/terms', '/work-with-us', '/blog', ...posts].map((p) => `${SITE}${p}`).sort());
   for (const [, loc, lastmod] of entries) {
     assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(lastmod)));

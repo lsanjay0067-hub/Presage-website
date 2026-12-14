@@ -80,6 +80,15 @@ Not at all. The first ninety days give your flows and the initial story arc time
 
 Always, and that's a promise. Your Klaviyo and Shopify accounts stay yours. I work under named, least-privilege access and a signed data processing agreement, and every flow, template, segment and piece of copy I build belongs to you. Any other questions, bring them to a call and I'll answer them all.
 
+## From the blog
+
+What I'd tell you on a call, written down: retention, Klaviyo and subscriptions.
+
+- [Stop treating your emails like a one-night stand](https://www.presageretention.com/blog/emails-are-not-a-one-night-stand): why discount-only email got expensive, and what a relationship channel looks like.
+- [The 4 emails I'd fix first on any Klaviyo account](https://www.presageretention.com/blog/klaviyo-emails-to-fix-first): the welcome email, the order confirmation, the days before delivery and the second-order email.
+- [Loop Subscriptions and Klaviyo: the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails): the seven subscription emails to build first.
+- [All articles](https://www.presageretention.com/blog)
+
 ## Ready to see where your email revenue is leaking?
 
 Leave with a clear picture of your current program and what a compounding version looks like.
@@ -92,6 +101,7 @@ Leave with a clear picture of your current program and what a compounding versio
 - [Sanjay Tamang, founder](https://www.presageretention.com/sanjay)
 - [Our Process](https://www.presageretention.com/process)
 - [Services](https://www.presageretention.com/services)
+- [Blog](https://www.presageretention.com/blog)
 - [Work with us](https://www.presageretention.com/work-with-us)
 - [Security](https://www.presageretention.com/security)
 - [Privacy Policy](https://www.presageretention.com/privacy)

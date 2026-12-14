@@ -25,7 +25,20 @@ export const MARKDOWN_PAGES = {
   '/terms.html': '/terms.md',
   '/sanjay': '/sanjay.md',
   '/sanjay.html': '/sanjay.md',
+  '/blog': '/blog/index.md',
+  '/blog/index': '/blog/index.md',
+  '/blog/index.html': '/blog/index.md',
 };
+
+// Blog posts follow one pattern, so a new post needs no entry here.
+const BLOG_POST = /^\/blog\/([a-z0-9-]+?)(?:\.html)?$/;
+
+// The Markdown mirror for a page path, or undefined when there is none.
+export function markdownSource(path) {
+  if (MARKDOWN_PAGES[path]) return MARKDOWN_PAGES[path];
+  const post = path.match(BLOG_POST);
+  return post ? `/blog/${post[1]}.md` : undefined;
+}
 
 export const NOT_FOUND_MARKDOWN = `# 404: Page not found
 
@@ -34,6 +47,7 @@ There is no page at this address on the Presage Retention website. It may have m
 Presage is an email and SMS retention studio for ecommerce brands. Try one of these instead:
 
 - [Home](${SITE}/index.md): services, process, results, and FAQ
+- [Blog](${SITE}/blog/index.md): articles on retention, Klaviyo and subscriptions
 - [llms.txt](${SITE}/llms.txt): guide for AI agents, including when to use Presage
 - [Sitemap](${SITE}/sitemap.xml): every page on this site
 `;
@@ -93,12 +107,14 @@ export default async function middleware(request) {
 
   const { pathname } = new URL(request.url);
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  const source = MARKDOWN_PAGES[path];
+  const source = markdownSource(path);
   if (!source) return markdownResponse(NOT_FOUND_MARKDOWN, 404, request.method);
 
   const file = await fetch(new URL(source, request.url), {
     headers: { Accept: 'text/plain' },
   });
+  // A blog address with no post behind it is a 404, in Markdown like any other.
+  if (file.status === 404 && !MARKDOWN_PAGES[path]) return markdownResponse(NOT_FOUND_MARKDOWN, 404, request.method);
   if (!file.ok) return; // Fall back to HTML rather than serve a broken Markdown page.
   return markdownResponse(await file.text(), 200, request.method);
 }

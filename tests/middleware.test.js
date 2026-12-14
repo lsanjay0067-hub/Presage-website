@@ -1,7 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import middleware, { config, prefersMarkdown, MARKDOWN_PAGES } from '../middleware.js';
+import { readFile, readdir } from 'node:fs/promises';
+import middleware, { config, prefersMarkdown, markdownSource, MARKDOWN_PAGES } from '../middleware.js';
 
 const root = new URL('../', import.meta.url);
 const realFetch = globalThis.fetch;
@@ -82,6 +82,30 @@ test('unknown paths return a Markdown 404 that links to llms.txt and the sitemap
     assert.match(body, /https:\/\/www\.presageretention\.com\/sitemap\.xml/);
   }
   assert.deepEqual(fetched, []);
+});
+
+test('blog: the index and every post negotiate Markdown, and a missing post is a Markdown 404', async () => {
+  const posts = (await readdir(new URL('blog/', root))).filter((f) => f.endsWith('.md') && f !== 'index.md').map((f) => f.slice(0, -3));
+  assert.ok(posts.length >= 12);
+  for (const slug of posts) {
+    for (const path of [`/blog/${slug}`, `/blog/${slug}.html`, `/blog/${slug}/`]) {
+      const res = await middleware(request(path, 'text/markdown'));
+      assert.equal(res.status, 200, path);
+      assert.equal(fetched.at(-1), `/blog/${slug}.md`);
+      assert.match(await res.text(), /^# \S/);
+    }
+    assert.equal(await middleware(request(`/blog/${slug}`, 'text/html')), undefined);
+  }
+  assert.equal(markdownSource('/blog'), '/blog/index.md');
+  const index = await middleware(request('/blog', 'text/markdown'));
+  assert.match(await index.text(), /^# Presage Retention blog/);
+  const missing = await middleware(request('/blog/no-such-post', 'text/markdown'));
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /^# 404/);
+  // nested or odd blog paths never reach the file system
+  for (const path of ['/blog/a/b', '/blog/..%2Fllms', '/blog/UPPER']) {
+    assert.equal(markdownSource(path), undefined, path);
+  }
 });
 
 test('unknown paths for browsers fall through to the static 404 page', async () => {

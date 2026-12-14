@@ -68,6 +68,24 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 - [Privacy Policy](https://www.presageretention.com/privacy.md): what data Presage collects and how client platform data is handled.
 - [Terms & Conditions](https://www.presageretention.com/terms.md): scope, fees and payment, data ownership, confidentiality, and liability.
 
+## Blog
+
+Articles by Sanjay Tamang on retention, Klaviyo and subscriptions for ecommerce brands. Each is also available as Markdown.
+
+- [Blog index](https://www.presageretention.com/blog/index.md): every article, grouped by topic.
+- [Stop treating your emails like a one-night stand](https://www.presageretention.com/blog/emails-are-not-a-one-night-stand.md): Most ecommerce email shows up with a discount, takes the order and disappears. Here is why that got expensive, and what a relationship channel looks like.
+- [Your BFCM result comes in February](https://www.presageretention.com/blog/bfcm-result-comes-in-february.md): Black Friday revenue is only half the result. The other half is how many first-time buyers order again. Seven things to set up before January.
+- [The retention number most brands skip: time between orders](https://www.presageretention.com/blog/time-between-orders.md): Shortening the gap between orders from 60 days to 45 means about a third more orders a year with zero new customers. How to find your gap and close it.
+- [Why a bigger discount is the worst way to win a customer back](https://www.presageretention.com/blog/winback-without-bigger-discounts.md): 20% off a product with a 40% margin halves your profit on that order. How to time a win-back flow and what to offer in place of a bigger discount.
+- [The 4 emails I'd fix first on any Klaviyo account](https://www.presageretention.com/blog/klaviyo-emails-to-fix-first.md): Before anything clever: the welcome email, the order confirmation, the days before delivery and the second-order email. What most brands waste in each.
+- [The Klaviyo flows every ecommerce brand needs, in the order I'd build them](https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce.md): Seven Klaviyo flows in build order: welcome, abandoned checkout, post-purchase, browse and cart, replenishment, win-back and sunset, with triggers and filters.
+- [The Klaviyo segments I build first for repeat purchases](https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases.md): Seven Klaviyo segments that drive repeat purchases: engaged, first-time buyers, repeat buyers, due to reorder, lapsing, best customers and subscribers.
+- [Klaviyo bills on active profiles: how a sunset flow pays for itself](https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow.md): Klaviyo pricing is based on active profiles, so subscribers who never open cost you every month. How to build a sunset flow and suppress them safely.
+- [A plain Klaviyo deliverability checklist for ecommerce brands](https://www.presageretention.com/blog/klaviyo-deliverability-checklist.md): A plain checklist for landing in the inbox with Klaviyo: branded sending domain, SPF, DKIM and DMARC, engaged segments, warm-up and complaint rates.
+- [Loop Subscriptions and Klaviyo: the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails.md): The seven subscription emails to build in Klaviyo with Loop Subscriptions, from the welcome and upcoming order to failed payments and cancellation.
+- [How to reduce subscription churn on Shopify with Loop and email](https://www.presageretention.com/blog/reduce-subscription-churn-loop.md): Subscription churn has two causes: people who choose to cancel and payments that fail. How to reduce both on Shopify with Loop Subscriptions and email.
+- [Turning one-time buyers into subscribers without a bigger discount](https://www.presageretention.com/blog/one-time-buyers-to-subscribers.md): Who to ask, when to ask and what to say when moving one-time buyers onto a subscription, without leaning on a bigger discount. Built for Shopify and Klaviyo.
+
 ## Optional
 
 - [Full text of every page](https://www.presageretention.com/llms-full.txt): all pages above in one file
@@ -162,6 +180,15 @@ Not at all. The first ninety days give your flows and the initial story arc time
 
 Always, and that's a promise. Your Klaviyo and Shopify accounts stay yours. I work under named, least-privilege access and a signed data processing agreement, and every flow, template, segment and piece of copy I build belongs to you. Any other questions, bring them to a call and I'll answer them all.
 
+## From the blog
+
+What I'd tell you on a call, written down: retention, Klaviyo and subscriptions.
+
+- [Stop treating your emails like a one-night stand](https://www.presageretention.com/blog/emails-are-not-a-one-night-stand): why discount-only email got expensive, and what a relationship channel looks like.
+- [The 4 emails I'd fix first on any Klaviyo account](https://www.presageretention.com/blog/klaviyo-emails-to-fix-first): the welcome email, the order confirmation, the days before delivery and the second-order email.
+- [Loop Subscriptions and Klaviyo: the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails): the seven subscription emails to build first.
+- [All articles](https://www.presageretention.com/blog)
+
 ## Ready to see where your email revenue is leaking?
 
 Leave with a clear picture of your current program and what a compounding version looks like.
@@ -173,6 +200,7 @@ Leave with a clear picture of your current program and what a compounding versio
 - [Sanjay Tamang, founder](https://www.presageretention.com/sanjay)
 - [Our Process](https://www.presageretention.com/process)
 - [Services](https://www.presageretention.com/services)
+- [Blog](https://www.presageretention.com/blog)
 - [Work with us](https://www.presageretention.com/work-with-us)
 - [Security](https://www.presageretention.com/security)
 - [Privacy Policy](https://www.presageretention.com/privacy)
@@ -502,6 +530,1263 @@ We commit to the quality of our work, not to a specific revenue outcome; email a
 ## Changes
 
 We may update these terms from time to time. Material changes will be communicated to active clients directly; the version on this page is the one that applies to new engagements.
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Blog" url="https://www.presageretention.com/blog">
+
+# Presage Retention blog
+
+Notes on retention, Klaviyo and subscriptions for ecommerce brands, written by Sanjay Tamang, founder of Presage Retention.
+
+## Retention
+
+How repeat purchases actually grow: the numbers, the timing and the brand behind them.
+
+- [Stop treating your emails like a one-night stand](https://www.presageretention.com/blog/emails-are-not-a-one-night-stand.md): Most ecommerce email shows up with a discount, takes the order and disappears. Here is why that got expensive, and what a relationship channel looks like.
+- [Your BFCM result comes in February](https://www.presageretention.com/blog/bfcm-result-comes-in-february.md): Black Friday revenue is only half the result. The other half is how many first-time buyers order again. Seven things to set up before January.
+- [The retention number most brands skip: time between orders](https://www.presageretention.com/blog/time-between-orders.md): Shortening the gap between orders from 60 days to 45 means about a third more orders a year with zero new customers. How to find your gap and close it.
+- [Why a bigger discount is the worst way to win a customer back](https://www.presageretention.com/blog/winback-without-bigger-discounts.md): 20% off a product with a 40% margin halves your profit on that order. How to time a win-back flow and what to offer in place of a bigger discount.
+
+## Klaviyo
+
+Practical Klaviyo guides: flows, segments, deliverability and keeping your bill honest.
+
+- [The 4 emails I'd fix first on any Klaviyo account](https://www.presageretention.com/blog/klaviyo-emails-to-fix-first.md): Before anything clever: the welcome email, the order confirmation, the days before delivery and the second-order email. What most brands waste in each.
+- [The Klaviyo flows every ecommerce brand needs, in the order I'd build them](https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce.md): Seven Klaviyo flows in build order: welcome, abandoned checkout, post-purchase, browse and cart, replenishment, win-back and sunset, with triggers and filters.
+- [The Klaviyo segments I build first for repeat purchases](https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases.md): Seven Klaviyo segments that drive repeat purchases: engaged, first-time buyers, repeat buyers, due to reorder, lapsing, best customers and subscribers.
+- [Klaviyo bills on active profiles: how a sunset flow pays for itself](https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow.md): Klaviyo pricing is based on active profiles, so subscribers who never open cost you every month. How to build a sunset flow and suppress them safely.
+- [A plain Klaviyo deliverability checklist for ecommerce brands](https://www.presageretention.com/blog/klaviyo-deliverability-checklist.md): A plain checklist for landing in the inbox with Klaviyo: branded sending domain, SPF, DKIM and DMARC, engaged segments, warm-up and complaint rates.
+
+## Subscriptions
+
+Subscription retention on Shopify with Loop Subscriptions and Klaviyo.
+
+- [Loop Subscriptions and Klaviyo: the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails.md): The seven subscription emails to build in Klaviyo with Loop Subscriptions, from the welcome and upcoming order to failed payments and cancellation.
+- [How to reduce subscription churn on Shopify with Loop and email](https://www.presageretention.com/blog/reduce-subscription-churn-loop.md): Subscription churn has two causes: people who choose to cancel and payments that fail. How to reduce both on Shopify with Loop Subscriptions and email.
+- [Turning one-time buyers into subscribers without a bigger discount](https://www.presageretention.com/blog/one-time-buyers-to-subscribers.md): Who to ask, when to ask and what to say when moving one-time buyers onto a subscription, without leaning on a bigger discount. Built for Shopify and Klaviyo.
+
+## Work with Presage
+
+[Book a free audit call](https://www.presageretention.com/work-with-us).
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Stop treating your emails like a one-night stand" url="https://www.presageretention.com/blog/emails-are-not-a-one-night-stand">
+
+# Stop treating your emails like a one-night stand
+
+Most ecommerce email shows up with a discount, takes the order and disappears until the next sale. That used to be affordable. It isn't any more.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Retention. 4 minute read.
+
+## The short version
+
+- If your first order doesn't cover what you paid to get the customer, your profit lives in orders two, three and four.
+- A discount-only email program gets the order and teaches the customer to wait for the next code.
+- Email works best as the place your brand keeps the relationship going: the welcome, the days after the first order, and campaigns worth opening without a code.
+
+I say this to founders a lot, usually about five minutes into a call: you are treating your emails like a one-night stand.
+
+The brand shows up in the inbox with a discount. The customer buys. Then the brand goes quiet until it wants something again. No follow-up, no interest in how the product landed, nothing to remember it by. Then everyone wonders why that customer never came back.
+
+## Why this got expensive
+
+For a long time you could run email this way and still be fine, because getting a new customer was cheap. That has changed. Ad costs keep climbing, and many brands now pay more to win a customer than that customer's first order brings in.
+
+Here is a simple example. Say your average order is $65, your gross margin is 55% and it costs you $85 in ads to get a new customer.
+
+- Order one leaves you $35.75 after the cost of goods.
+- You are still about $49 down on that customer.
+- You only get back to zero on order three.
+
+I call this the first-order break-even trap. You pay to acquire people who buy once and leave, so every new customer starts as a loss you are hoping to recover. You can try your own numbers in the [payback calculator](https://www.presageretention.com/#calculator) on my home page.
+
+When the maths looks like that, the second and third orders stop being a nice extra. They are the business.
+
+## What a one-night-stand program looks like
+
+You probably have one if most of these are true:
+
+- Your welcome email is a discount code and not much else.
+- After someone buys, the only thing they hear from you is a shipping notice in Shopify's default template.
+- Most of your campaign revenue comes from sends with an offer in the subject line.
+- Your list grows every month, and your repeat purchase rate hasn't moved.
+- Customers who do come back mostly come back during a sale.
+
+None of this means the emails are badly designed. It means every email asks for an order and none of them give the customer a reason to care who is asking.
+
+## Email as a relationship channel
+
+People don't stay with a brand because of a code. They stay because they believe something about it: that it understands their problem, that it is made the way they would make it, that it says something about who they are.
+
+That belief is the thing retention is built on, and email is the best place to build it, because it is the one channel where you can talk to a customer again and again without paying for every impression.
+
+So the question I ask about any email is simple. Does this give the customer one more reason to believe in the brand, or is it only asking for money?
+
+## What I change first
+
+When I take over a program, three things usually change in the first weeks.
+
+1. **The welcome tells the story.** A new subscriber is the most interested they will ever be. I use those first emails to say what the brand stands for and why the product exists. If there is an offer, it comes with that story, not in place of it.
+2. **The days after the first order get attention.** This is where a second order is won or lost. I write the emails that help the customer use the product, get the result they bought it for, and feel good about the choice.
+3. **Campaigns earn the open.** A launch, a founder note, a how-to, a customer's story. When a discount does go out, it is a moment, not the weekly rhythm.
+
+This is what I mean by on-brand email. You can see how I build it step by step on the [process page](https://www.presageretention.com/process), and the full list of what I take on under [services](https://www.presageretention.com/services).
+
+## How to tell which one you are running
+
+Three numbers will tell you more than open rates ever will:
+
+- **Repeat purchase rate at 90 days.** Of the people who bought for the first time three months ago, how many have bought again?
+- **Time between the first and second order.** If it is long or getting longer, your post-purchase emails aren't doing their job. I wrote more about this in [the number most brands skip](https://www.presageretention.com/blog/time-between-orders).
+- **Share of email revenue that needed a discount.** If almost all of it did, you have a promotion channel, not a relationship channel.
+
+If those numbers make you uncomfortable, good. That is where the money is.
+
+## Questions founders ask me
+
+### Does this mean I should never send a discount?
+
+No. Discounts are fine as an occasional moment, like a launch or a yearly sale. The problem starts when a discount is the only reason you ever email, because customers learn to wait for it and your margin pays for the habit.
+
+### How soon can I see a change in repeat purchases?
+
+It depends on how often your product is reordered. The first honest read comes about one reorder cycle after you change the welcome and post-purchase emails, because that is when the first customers who went through them come due for a second order.
+
+### Is this only worth doing for bigger brands?
+
+It matters most once you are paying real money for traffic. In my experience the brands that gain the most do roughly one to ten million a year and sell something people can buy again, but the principle holds at any size.
+
+## Want to know where your repeat revenue is leaking?
+
+On a free 30-minute call I'll look at your welcome, post-purchase and campaign emails and tell you what I'd change first. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Your BFCM result comes in February" url="https://www.presageretention.com/blog/bfcm-result-comes-in-february">
+
+# Your BFCM result comes in February
+
+The revenue you booked over Black Friday is only half the result. The other half is how many of those first-time buyers place a second order.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Retention. 4 minute read.
+
+## The short version
+
+- Many BFCM buyers came from an ad, on a discount, knowing very little about you. The offer won the first order. The brand has to win the second.
+- By February each BFCM buyer is one of three things: a customer, a lead you already paid for, or a discount you gave away.
+- Split BFCM buyers into first-timers, repeat buyers and people who started a subscription now, and give each group its own January.
+
+Every December I see the same post from founders: a screenshot of Black Friday revenue with a rocket next to it. I understand the feeling. But that number is only half of your result.
+
+The other half arrives in February. It is how many of your first-time BFCM buyers place a second order.
+
+## Why the second order is the real score
+
+Think about who bought from you over that weekend. Many of them came from an ad. Most bought on the biggest discount you run all year. A lot of them knew very little about your brand when they checked out.
+
+The offer got you the first order. Only the brand can get you the second one.
+
+And if you paid more to acquire those customers than the discounted order earned you, which is common in the most expensive ad week of the year, the first order was a loss you agreed to take. The second order is where you find out whether it was an investment or just a cost.
+
+## Where your BFCM buyers stand by February
+
+By February every one of those buyers is in one of three places:
+
+- **They ordered again.** That is a customer.
+- **They open your emails but haven't ordered.** That is a lead you have already paid for. It still needs work.
+- **They never opened anything.** That is a discount you gave away.
+
+Only the first group counts as a result. Your job in December and January is to move as many people as you can from the second group into the first.
+
+## Seven things I'd set up before January
+
+Do these while your BFCM buyers still remember your name.
+
+1. **Three segments.** BFCM first-time buyers, BFCM repeat buyers and people who started a subscription over BFCM. They bought for different reasons, so each one gets a different January. The base segments are in [the Klaviyo segments I build first](https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases). Add a first order date inside the BFCM window to each.
+2. **A second-order window.** Work out how long your normal customers take between the first and second order, then aim your post-purchase emails at that window for the BFCM group.
+3. **Brand your shipping emails.** Shipped and out for delivery emails are some of the most opened emails a customer ever gets from you. If they are still Shopify defaults, they are the least on-brand thing your customer sees. Give the person refreshing that tracking page something worth reading.
+4. **A renewal-date email for new subscribers.** Anyone who started a subscription on a BFCM offer should know exactly when the next charge is and how to skip or change it. Surprise charges are how you lose them in month two.
+5. **A cohort table.** One simple sheet: BFCM first-time buyers, and what share have ordered again at 30, 60 and 90 days. Compare it with a normal month.
+6. **A win-back trigger.** Set it at about twice your normal gap between orders, not a round number someone picked years ago. More on that in [win-backs without a bigger discount](https://www.presageretention.com/blog/winback-without-bigger-discounts).
+7. **A sunset rule.** BFCM buyers who never open or click anything by spring should go through your sunset flow and be suppressed. Until then they drag down deliverability and count towards your Klaviyo bill.
+
+## What to say to first-time buyers
+
+Don't send them the next sale. They have just seen your best price, so anything smaller will feel like a step down.
+
+Tell them what they missed while they were rushing through checkout. Why the product is made the way it is. How to get the most from it. What other customers do with it. Then show them the next thing that fits what they bought.
+
+You are introducing the brand to someone who met the discount first.
+
+## What to say to repeat buyers and subscribers
+
+Your repeat buyers already believe in you. Thank them, give them something first, and don't make them feel like a new lead.
+
+Your new subscribers need the opposite of a sales push. They need the first two or three deliveries to go smoothly: clear dates, easy changes, and help building the habit. I go through those emails in [the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails).
+
+If you get this right, the rocket screenshot you post next December will be a retention number.
+
+## Questions founders ask me
+
+### How do I measure BFCM retention in a simple way?
+
+Take everyone whose first order fell in the BFCM window and track what share has placed a second order at 30, 60 and 90 days. Compare that with first-time buyers from an ordinary month. That one comparison tells you whether the weekend brought you customers or one-time deal seekers.
+
+### Should BFCM first-time buyers go through my normal post-purchase flow?
+
+They can share the structure, but I change the content. Someone who bought at your deepest discount needs more of the brand story and product education, and less promotion, than someone who paid full price after following you for months.
+
+### When is it too late to act on BFCM buyers?
+
+The best window is the first one or two reorder cycles after the purchase. After that most of them have forgotten the brand. If you are reading this in January, start with the segments and the second-order emails today.
+
+## Want a second-order plan for your BFCM buyers?
+
+Book a free 30-minute call and I'll walk through your BFCM cohort with you and show you what I'd send them next. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="The retention number most brands skip: time between orders" url="https://www.presageretention.com/blog/time-between-orders">
+
+# The retention number most brands skip: time between orders
+
+Everyone tracks how many customers come back. Fewer track how quickly. Shortening that gap is one of the cheapest ways to grow lifetime value.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Retention. 4 minute read.
+
+## The short version
+
+- A 60-day gap between orders is about 6 orders a year. A 45-day gap is about 8. That is a third more orders from the same customers.
+- Frequency only matters next to margin. Six small low-margin orders can earn less than one large high-margin one.
+- You shorten the gap with timing and usefulness: reminders based on how fast the product runs out, and emails that help people use it.
+
+When founders talk about retention they usually mean one question: do customers come back? It is a good question. There is a second one that gets asked far less: how fast?
+
+## Why the gap matters
+
+Here is the arithmetic. If your average customer reorders every 60 days, that is about 6 orders a year. If you bring that down to 45 days, it is about 8.
+
+That is roughly a third more orders a year, from the same customers, with no extra ad spend.
+
+Most retention advice is about getting more people to come back at all. That matters. But for brands that already have a base of repeat buyers, moving the gap is often easier, because you are talking to people who already like the product.
+
+## The part people forget: margin
+
+Order frequency on its own can fool you. Compare two brands:
+
+- Brand A sells a $40 product at a 30% margin and gets 6 orders a year from a customer. That is $72 in gross profit.
+- Brand B sells a $300 product at a 70% margin and gets one order. That is $210.
+
+Brand A looks like the retention winner and earns about a third as much per customer. So when you look at the gap between orders, always put margin next to it. A shorter gap is only worth chasing if each of those orders leaves you real money.
+
+The same goes for the famous line that it costs five times more to win a customer than to keep one. That ratio is different for every brand. If your ad cost per new customer is $60 and it costs you about $4 in email and SMS to bring an existing one back, your ratio is 15 to 1. Work out your own before you quote anyone else's.
+
+## How to find your gap
+
+You need two numbers:
+
+- **Days from first order to second order.** Use the median, because a few very slow customers will distort the average.
+- **Days between orders for your repeat buyers** in general.
+
+You can get there a few ways. Shopify's customer cohort report shows how many customers come back each month, which gives you a rough picture. Klaviyo shows an average time between orders on each customer's profile once your account has enough order history, along with an expected date of next order, though it won't give you one median for the whole account. Or you can export your orders and work it out in a spreadsheet, which takes about an hour and is worth doing once.
+
+Split it by product if you sell things that run out at different speeds. A 30-day supply and a 90-day supply should not share one number.
+
+## Four ways to shorten it
+
+1. **Time your reminder to the product, not the calendar.** If a bottle lasts about 40 days, the reminder belongs around day 32, when the customer can see it running low. Most brands either never send it or send it at day 60 because that is what the template said.
+2. **Help people use the product.** A customer who uses it every day finishes it sooner and sees the result sooner. In my experience, usage tips in the first two weeks often do more for the second order than an offer.
+3. **Give them the next thing.** A second product that fits the first one brings people back before the first one runs out. Cross-sell emails work when the pairing makes sense for what they bought.
+4. **Offer a subscription to the right people.** A subscription fixes the gap in place. It works for customers who have already reordered on their own, and I wrote about how to ask in [turning one-time buyers into subscribers](https://www.presageretention.com/blog/one-time-buyers-to-subscribers).
+
+## What I would not do
+
+I wouldn't try to shorten the gap by emailing more discounts. You will pull some orders forward and train customers to wait for the code, and your margin pays for both.
+
+I also wouldn't push people to reorder before they could have finished the product. It feels pushy, and they notice.
+
+## One thing to do this week
+
+Find the median days between your first and second order. Then open your post-purchase flow in Klaviyo and look at what a customer receives in that window. In a lot of accounts the honest answer is nothing at all. That gap in the flow is usually the first thing I fix, and I walk through the build order in [the Klaviyo flows every ecommerce brand needs](https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce).
+
+## Questions founders ask me
+
+### What is a good time between orders?
+
+There isn't one number, because it depends on how long your product lasts. A useful target is the natural usage cycle. If a product should last 30 days and customers reorder every 55, the gap between those two numbers is what your emails can work on.
+
+### Should I use the average or the median?
+
+The median. A handful of customers who come back after a year will stretch the average and make the gap look worse than it is for a typical buyer.
+
+### Does this apply to products people only buy once?
+
+Less so. If the product doesn't run out, the lever is a second product, an accessory or a referral, not a shorter reorder gap. The margin comparison in this article is the part that still applies.
+
+## Want me to find your reorder gap with you?
+
+On a free 30-minute call I'll look at your order data and your post-purchase flow and show you where the time is being lost. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Why a bigger discount is the worst way to win a customer back" url="https://www.presageretention.com/blog/winback-without-bigger-discounts">
+
+# Why a bigger discount is the worst way to win a customer back
+
+The standard win-back email says we miss you and here is 20% off. On a 40% margin that gives away half your profit, and it tells you nothing about why the customer left.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Retention. 4 minute read.
+
+## The short version
+
+- 20% off a product with a 40% margin cuts your profit on that order in half.
+- Trigger a win-back at about twice your normal gap between orders, not at a round number like 90 days.
+- Lead with a reason to come back: a different size, a different product or a different rhythm. Keep the price where it is for as long as you can.
+
+Almost every win-back email I see follows the same script. We miss you. Here is 20% off. If that doesn't work, here is 25%.
+
+It is the easiest email to write, and one of the most expensive to send.
+
+## What that discount costs you
+
+Take a $50 product with a 40% gross margin. You make $20 on a full-price order.
+
+Now take 20% off. The customer pays $40. Your cost hasn't changed, so your profit on that order is $10. You gave up half your profit to get one order from someone who had already stopped buying.
+
+It gets worse over time. Customers notice that going quiet earns a discount. Some of your best customers may start waiting for it.
+
+## When to send a win-back
+
+Many accounts trigger the win-back flow at 60 or 90 days since the last order, because that is the number in the template.
+
+A better trigger is your own data. Find the normal gap between orders for your repeat customers, then set the win-back at about twice that. If people usually reorder every 45 days, someone at 90 days has clearly drifted. If your product lasts four months, 90 days is far too early and you are discounting to people who were going to reorder anyway.
+
+I explain how to find that number in [time between orders](https://www.presageretention.com/blog/time-between-orders).
+
+## Ask why before you offer anything
+
+People stop buying for a few common reasons:
+
+- They still have product left.
+- It didn't do what they hoped.
+- It was the wrong size, flavour or format for them.
+- They found something cheaper.
+- They simply forgot.
+
+Only one of those is really about price. So an email that leads with a discount is answering a question most of them didn't ask.
+
+A short first email that asks is worth sending. One question, a few options to tap. You learn something, and the customer feels like a person, not a segment.
+
+## What to offer in place of a discount
+
+A lapsed customer needs a new reason to come back. These keep your price where it is:
+
+- **A different size.** A smaller pack for people who had too much. A larger one for people who ran out and didn't bother reordering.
+- **A different rhythm.** If they were on a subscription, offer a longer interval. Every 60 days in place of every 30 solves the problem of too much product without a cancellation.
+- **A different product.** Something new, or something that suits how they used the first one.
+- **A better way to use it.** If the product didn't work for them, show how customers who get results use it.
+- **Something that has changed.** A new formula, a restock, a result you can now show.
+
+## A win-back flow I'd build
+
+1. **Email one: check in.** Short and plain. Ask what happened and give them a few answers to pick from.
+2. **Email two: remind them why.** The reason they bought in the first place, told through a customer story or a result.
+3. **Email three: the new angle.** A different size, product or rhythm, matched to what they bought before.
+4. **Email four: an offer, if you make one.** Keep it modest, give it an end date, and send it only to people who clicked in the earlier emails.
+5. **Then stop.** Anyone who goes through all of that without a click moves towards your sunset flow. I cover why that saves money in [Klaviyo active profiles and sunset flows](https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow).
+
+## The honest part
+
+Some customers aren't coming back, and that is fine. A win-back flow exists to find the ones who would return for a good reason, and to stop you paying to email the rest.
+
+If your win-back only works when the discount gets bigger, look earlier. The answer is usually in what you sent, or didn't send, after the first order.
+
+## Questions founders ask me
+
+### What is a good win-back rate?
+
+It varies a lot by product and price, so I'd compare the flow with itself over time, not with a benchmark. Track how many lapsed customers place an order within 30 days of entering the flow, and what margin those orders carried.
+
+### Should the win-back flow include SMS?
+
+It can, for customers who opted in to SMS. I keep it to one short message late in the flow, because a text to someone who has gone quiet feels more intrusive than an email.
+
+### Is a discount ever the right win-back offer?
+
+Yes, as a last step for people who showed interest in the earlier emails. The mistake is leading with it. Once price is the first thing you say, it is the only thing they hear.
+
+## Want a win-back flow that keeps your margin?
+
+Book a free 30-minute call and I'll look at your lapsed customers and your current win-back emails with you. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="The 4 emails I'd fix first on any Klaviyo account" url="https://www.presageretention.com/blog/klaviyo-emails-to-fix-first">
+
+# The 4 emails I'd fix first on any Klaviyo account
+
+Before segmentation tricks or a new template, four emails decide most of what a customer thinks of you. Most brands spend them on a coupon and a default.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Klaviyo. 4 minute read.
+
+## The short version
+
+- The welcome email reaches your most interested subscriber. Most brands spend it on a coupon.
+- Most buyers open the order confirmation, and many brands still send the default template.
+- The days between ordering and using the product, and the email around the reorder date, decide whether a second order happens.
+
+When I open a Klaviyo account for the first time, I don't start with the clever things. I start with four emails. They reach more of your customers than anything else you send, and in most accounts they are the least cared for.
+
+## 1. The welcome email
+
+Someone has just given you their email address. They will never be more interested in you than they are right now, and this email is opened far more than your campaigns.
+
+Most brands use it to deliver a code. Ten percent off, a button, done.
+
+The code is fine. The waste is everything around it. This is your one chance to tell a new person what the brand is about while they are paying attention: why you make the product, who it is for, what makes it different from the cheaper version down the page.
+
+**What I change:** the first email keeps the code and adds the story in the brand's own voice. Then two to four more emails follow over the next week: the founder's reason for starting, proof from real customers, and how to choose the right product. A welcome is a series, not a receipt for a signup.
+
+## 2. The order confirmation
+
+Most customers open this one. They want to check the order went through. Very few campaigns get that level of attention.
+
+And in many stores it is the plain default: a logo, a table, a total.
+
+**What I change:** it still does its job first. Order details, delivery estimate, how to get help. Then it sounds like the brand. A line from the founder. What happens next and when. One useful thing to do while they wait.
+
+A practical note: on Shopify, the order confirmation is a notification template you edit in the Shopify admin. You can also build an order confirmation in Klaviyo as a transactional flow email, but Klaviyo has to approve it as transactional, it must not carry marketing content, and Shopify keeps sending its own confirmation, which on most plans you can't switch off. The customer would get two. For most brands, restyling the Shopify notification properly is the right move.
+
+## 3. The days before the product arrives
+
+Between the order and the first use there is a quiet stretch, often three to ten days. The customer is curious and a little impatient. Most brands send a tracking link and nothing else.
+
+This is where buyer's remorse grows or disappears.
+
+**What I change:** one or two emails in that window. How to use the product on day one. What to expect in the first week, honestly. What other customers wish they had known. If the product needs a habit, such as a supplement or skincare, this is where you start building it.
+
+In Klaviyo this sits in a post-purchase flow triggered by the Placed Order or Fulfilled Order metric, with time delays set to match your delivery times.
+
+## 4. The second-order email
+
+The first order proves your ad worked. The second proves your product did. And yet a lot of accounts have nothing aimed at it. The customer just rejoins the campaign list and gets whatever goes out next.
+
+**What I change:** an email timed to when the product is about to run out, or when the customer is ready for the next thing. Not day 30 because the template said so. If a pack lasts 40 days, the email goes around day 32.
+
+It reminds them what they got from the product, makes reordering one tap, and, where it fits, offers a subscription so they never have to think about it again. I wrote about the timing in [time between orders](https://www.presageretention.com/blog/time-between-orders).
+
+## Why these four
+
+Count how many people see each email. A campaign reaches part of your list on a good day. These four reach almost every new subscriber and every buyer, at the moments they care most.
+
+Fixing them is not exciting work, and no one will post a screenshot of a restyled order confirmation. But it lifts everything that comes after, because every other flow builds on what these told the customer.
+
+Once these four are right, the rest of the system is worth building. I lay out that order in [the Klaviyo flows every ecommerce brand needs](https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce), and if you would like me to look at yours, that is what the [audit call](https://www.presageretention.com/work-with-us) is for.
+
+## Questions founders ask me
+
+### Should my welcome email include a discount?
+
+It can. A welcome offer is a fair exchange for an email address. Just don't let the code be the whole email. Lead with who you are and why the product exists, and let the offer support that.
+
+### Can I send order confirmations from Klaviyo?
+
+You can, as a transactional flow email, once Klaviyo approves it and it contains no marketing content. But Shopify still sends its own confirmation, and on most plans you can't turn that off. So I restyle Shopify's notification template to match the brand and use Klaviyo for the emails that follow.
+
+### How many emails should a welcome series have?
+
+I usually build three to five over the first week or so, then check where people stop opening and trim from there. The first email matters most by a wide margin.
+
+## Want me to look at these four emails in your account?
+
+On a free 30-minute call I'll open your welcome, confirmation and post-purchase emails with you and tell you what I'd change. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="The Klaviyo flows every ecommerce brand needs, in the order I'd build them" url="https://www.presageretention.com/blog/klaviyo-flows-for-ecommerce">
+
+# The Klaviyo flows every ecommerce brand needs, in the order I'd build them
+
+You don't need thirty flows. You need about seven, built in the right order, each with a clear trigger, a clear exit and something worth saying.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Klaviyo. 5 minute read.
+
+## The short version
+
+- Seven flows cover most of the customer journey: welcome, abandoned checkout, post-purchase, browse and cart, replenishment, win-back and sunset.
+- Build them in order of how many people they reach and how close those people are to buying.
+- Every flow needs a filter that removes people who have already done the thing you are asking for.
+
+A flow in Klaviyo is an automated series that starts when something happens: someone joins a list, starts a checkout, places an order, or goes quiet. Flows keep working while you sleep, which is why I think of them as the revenue floor of an email program.
+
+You don't need dozens to start. In an audit I look at twelve core flows, and these seven are the ones I build first, in the order I build them.
+
+## 1. Welcome series
+
+- **Trigger:** someone is added to your newsletter list, usually through your signup form or pop-up.
+- **Job:** introduce the brand to a person who is paying attention, and earn the first order.
+
+Three to five emails over about a week: the offer and the brand story, the founder's reason, proof from customers, help choosing a product. Add a filter so anyone who places an order leaves the selling emails and moves to post-purchase.
+
+## 2. Abandoned checkout
+
+- **Trigger:** the Started Checkout metric, with a filter for people who haven't placed an order since.
+- **Job:** bring back someone who was one step from buying.
+
+Two or three emails. The first goes out within an hour or so and simply helps: here is your cart, here is how to finish. The second answers the usual doubts, such as shipping, returns and whether it works. I hold any discount for the last email, if I use one at all.
+
+## 3. Post-purchase
+
+- **Trigger:** the Placed Order metric, or Fulfilled Order when delivery timing matters.
+- **Job:** make the first order a good experience and set up the second.
+
+This is the flow I spend the most time on. It splits early: a first-time buyer needs an introduction and help using the product, and a returning customer needs thanks and something new. Use a conditional split on the number of orders placed.
+
+## 4. Browse and cart abandonment
+
+- **Trigger:** Viewed Product for browse abandonment, and Added to Cart for cart abandonment if your account tracks that event.
+- **Job:** a light reminder for people who looked and left.
+
+These are two small flows that I build together and count as one.
+
+Keep these short, one or two emails, and keep them useful. Show the product, answer one question, stop. Filter out anyone who started a checkout or ordered, so they don't get three flows at once.
+
+## 5. Replenishment or second order
+
+- **Trigger:** Placed Order, with a delay set to how long the product lasts.
+- **Job:** arrive just before the customer runs out.
+
+Time it per product if your products last different lengths. This is also the natural place to offer a subscription to people who have reordered before.
+
+## 6. Win-back
+
+- **Trigger:** the Placed Order metric, then a time delay of about twice your normal gap between orders, with a filter that removes anyone who has ordered again since.
+- **Job:** find the lapsed customers who would return for a good reason.
+
+Start with a question, then a reminder of why they bought, then a new angle. I explain why the discount goes last in [win-backs without a bigger discount](https://www.presageretention.com/blog/winback-without-bigger-discounts).
+
+## 7. Sunset
+
+- **Trigger:** a segment of people who haven't opened or clicked in a long time and haven't bought.
+- **Job:** one last check, then stop emailing them.
+
+It protects your deliverability and can lower your Klaviyo bill, since pricing is based on active profiles. The full reasoning is in [Klaviyo active profiles and sunset flows](https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow).
+
+## Settings that matter in every flow
+
+- **Flow filters.** Each flow should remove people once they have done what you wanted. A checkout flow without a placed order filter will email people who already bought.
+- **Smart Sending.** Klaviyo can skip a message if the person received one from you recently. Leave it on for most flow emails so flows and campaigns don't pile up. Turn it off for emails that must arrive, such as the first abandoned checkout email.
+- **SMS quiet hours.** If you send texts in flows, set quiet hours so no one gets a message at night.
+- **Exits.** Decide what happens when someone finishes a flow. They should land in the right segment for campaigns, not in a gap.
+
+## The order matters
+
+I build from the top down because of reach and intent. Welcome and checkout touch the most people closest to buying. Post-purchase touches every buyer. The later flows work on smaller groups and depend on the earlier ones having done their job.
+
+One more thing. A flow is a structure. What makes it work is what the emails say. Seven flows written in the brand's own voice will usually beat thirty written from a template, and that part is what I spend most of my time on with clients. You can see how it fits together on the [services page](https://www.presageretention.com/services).
+
+## Questions founders ask me
+
+### How many flows does a Klaviyo account need?
+
+About seven cover most of the journey: welcome, abandoned checkout, post-purchase, browse and cart, replenishment, win-back and sunset. Subscription brands add a few more for renewals and failed payments. More flows only help if each one has a clear job.
+
+### Which Klaviyo flow should I build first?
+
+The welcome series, then abandoned checkout, then post-purchase. They reach the most people at the moments they are closest to buying, so they pay back fastest.
+
+### What is the difference between abandoned cart and abandoned checkout?
+
+Abandoned checkout triggers when someone starts the checkout, so you usually have their email already. Abandoned cart triggers when someone adds a product to the cart, which is an earlier and weaker signal. I build checkout first.
+
+## Want to know which of your flows is leaking?
+
+On a free 30-minute call I'll go through your Klaviyo flows with you and rank the gaps by how much repeat revenue they cost. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="The Klaviyo segments I build first for repeat purchases" url="https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases">
+
+# The Klaviyo segments I build first for repeat purchases
+
+Sending everything to everyone is the fastest way to tire out a list. These are the segments I set up before the first campaign goes out.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Klaviyo. 4 minute read.
+
+## The short version
+
+- Seven segments do most of the work: engaged, first-time buyers, repeat buyers, due to reorder, lapsing, best customers and subscribers.
+- A first-time buyer and a fifth-time buyer should not receive the same email.
+- Build engagement segments on clicks and site activity as well as opens, because Apple Mail privacy makes open data unreliable.
+
+A segment in Klaviyo is a group of profiles that updates itself based on rules you set. People move in and out as their behaviour changes. That is what makes segments more useful than static lists for retention.
+
+These are the ones I build first, because each one changes what I send.
+
+## 1. Engaged subscribers
+
+The base for most campaigns. People who have opened or clicked recently, usually in the last 30, 60 or 90 days, plus anyone who subscribed recently.
+
+One caution. Apple Mail's privacy feature loads emails in the background, which registers as an open even if no person looked. So I define engagement with clicks and site activity as well as opens, and Klaviyo lets you leave Apple privacy opens out of a segment's conditions.
+
+I keep three versions, 30, 60 and 90 days, and choose by how important the send is.
+
+## 2. First-time buyers
+
+People who have placed exactly one order. This is the group with the most upside in the account, because the second order is where a buyer becomes a customer.
+
+They get education, reassurance and the next product that fits. They don't need to be told about the brand's bestseller if they just bought it.
+
+## 3. Repeat buyers
+
+Two or more orders. These people already believe in you. They get early access, new products first, and a tone that treats them as insiders.
+
+The simplest useful thing you can do in a campaign is write one version for first-time buyers and one for repeat buyers.
+
+## 4. Due to reorder
+
+Customers whose last order was about one usage cycle ago. If a product lasts 45 days, this is people who ordered 35 to 50 days ago and haven't reordered.
+
+Once your account has enough order history, Klaviyo's predictive analytics adds an expected date of next order to the profile of anyone who has ordered, and you can build this segment from that.
+
+## 5. Lapsing customers
+
+Past the normal reorder window and not yet gone. I usually set this from about one and a half times to twice the normal gap between orders.
+
+This is the group worth a personal check-in before they reach the win-back flow. Catching someone at this stage is much easier than winning them back later.
+
+## 6. Best customers
+
+Your top buyers by number of orders or total spend. Keep it small enough to mean something.
+
+I use it three ways: to give them things first, to ask them for reviews and stories, and to study what they bought first, since that tells you what to put in front of new customers.
+
+## 7. Active subscribers
+
+If you sell subscriptions, split active subscribers from everyone else. An active subscriber should never receive a campaign selling them the product they already get every month.
+
+Subscription apps such as Loop pass subscription status to Klaviyo, so you can build this from profile properties or subscription events. I go deeper in [Loop Subscriptions and Klaviyo](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails).
+
+## Segments I leave for later
+
+You can slice a list forever: by city, by device, by the colour of the last product viewed. Most of that adds work without changing what you would send.
+
+My test for a segment is one question. Would I write a different email for this group? If the answer is no, I don't build it.
+
+## How they work together
+
+For a normal campaign I start with engaged subscribers, then write for the buyer stage: never purchased, first-time buyer or repeat buyer. Active subscribers get their own version or are left out. Lapsing customers are held back for their own message.
+
+That is four or five decisions for each send, and it keeps most people from receiving an email that plainly wasn't written for them.
+
+If you want to see where segmentation sits in the larger build, it is part of the Architecture phase on my [process page](https://www.presageretention.com/process).
+
+## Questions founders ask me
+
+### What is the difference between a list and a segment in Klaviyo?
+
+A list is static: people are on it because they signed up or were added. A segment is dynamic: Klaviyo adds and removes people automatically as they meet or stop meeting the conditions you set.
+
+### How do I define an engaged segment in Klaviyo?
+
+A common definition is anyone who has opened or clicked an email in the last 30 to 90 days, or subscribed recently. I add clicks and site activity and leave out Apple privacy opens, so the segment reflects real attention.
+
+### How many segments should a small brand have?
+
+Start with engaged, first-time buyers, repeat buyers and lapsing. Add the others when you have enough people in each group to write for. A segment is only useful if it changes what you send.
+
+## Want me to check how your list is segmented?
+
+On a free 30-minute call I'll look at who your campaigns are going to and show you the splits I'd make first. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Klaviyo bills on active profiles: how a sunset flow pays for itself" url="https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow">
+
+# Klaviyo bills on active profiles: how a sunset flow pays for itself
+
+A bigger list is not more revenue. In Klaviyo, every profile you can email counts towards your plan, including the ones who stopped reading a year ago.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Klaviyo. 4 minute read.
+
+## The short version
+
+- Klaviyo's pricing is based on active profiles, so people who never open or click still cost you money every month.
+- A sunset flow gives quiet subscribers one last clear choice, then you suppress the ones who don't respond.
+- Suppressing unengaged profiles lowers your active profile count, which can move you to a cheaper plan, and improves deliverability for the people who do read.
+
+Founders love a growing list. I understand why. It is a number that only goes up, and it feels like an asset.
+
+But a bigger list is not the same as more repeat revenue. In Klaviyo it can simply mean a bigger bill.
+
+## How Klaviyo counts
+
+Klaviyo's email pricing is based on the number of active profiles in your account. An active profile is one you are able to email. Profiles you have suppressed, and people who have unsubscribed, don't count.
+
+So a profile that signed up two years ago for a discount, never bought and never opened again is costing you money every month. It counts exactly the same as your best customer.
+
+## The second cost: deliverability
+
+Inbox providers such as Gmail watch how people react to your emails. When a large share of your list never opens, that tells them your mail is not wanted, and they start placing more of it in spam, including the emails meant for your real customers.
+
+So unengaged profiles cost you twice. Once on the invoice, and once in where your emails land. I cover the second part in my [deliverability checklist](https://www.presageretention.com/blog/klaviyo-deliverability-checklist).
+
+## Who counts as unengaged
+
+Be careful here. You don't want to cut off people who are quietly reading or who buy without clicking.
+
+A definition I often start from:
+
+- Received a meaningful number of emails over the period, so they have had a fair chance.
+- Has not opened or clicked in the last 120 to 180 days.
+- Has not placed an order in that time.
+- Has not been active on your site in that time.
+- Subscribed more than 180 days ago.
+
+Adjust the window to your product. If you sell something people buy twice a year, six months of silence is normal and your window should be longer.
+
+Remember that open data is imperfect. Apple Mail's privacy feature can record opens that never happened, which makes some people look engaged when they aren't. That means this segment tends to be smaller than the truth, not larger, so the people in it really have gone quiet.
+
+## The sunset flow
+
+Before you suppress anyone, give them a fair last chance.
+
+1. **Email one: a plain check-in.** Say that you have noticed they haven't opened in a while and ask if they still want to hear from you. One button to stay.
+2. **Email two: the best you have.** Your most useful piece of content or your strongest product story. No pressure.
+3. **Email three: the goodbye.** Tell them this is the last email unless they click to stay. Short and friendly.
+
+Anyone who clicks at any point leaves the flow and goes back to your engaged segments. Everyone else reaches the end.
+
+## Suppress, don't delete
+
+A flow can't suppress people by itself, so the last step of the flow marks those profiles with a property, such as Unengaged set to true. Then build a segment on that property and suppress its members. A suppressed profile stays in your account with its history, can't be emailed, and no longer counts as active.
+
+I prefer suppressing to deleting. If you delete a profile and that person is still marked as a subscriber in Shopify or another connected tool, they can sync straight back in as a new active profile without their old email history. Suppression keeps the record and keeps them out.
+
+If a suppressed person comes back and signs up again through a Klaviyo form, they can be emailed again. That is the right outcome, since they chose it.
+
+## Make it routine
+
+List cleaning is not a once-a-year project. Leave the sunset flow running so people enter it as they go quiet, and suppress the marked segment once a month.
+
+One thing to know about the bill: Klaviyo does not always move you to a smaller plan by itself. Once your active profile count has dropped, check your billing settings and choose the lower plan.
+
+Then look at two things over the following weeks: your Klaviyo plan tier and your open and click rates on campaigns. In most accounts both move the right way.
+
+## What this is really about
+
+Cleaning a list feels like shrinking the business. It is the opposite. You stop paying for people who aren't listening and you get a better hearing from the people who are.
+
+Presage is a Klaviyo partner, and this is one of the first things I check in an audit. If you would like me to look at your account, you can [book a call](https://www.presageretention.com/work-with-us).
+
+## Questions founders ask me
+
+### What is an active profile in Klaviyo?
+
+A profile you are able to send email to. Profiles that are suppressed or unsubscribed are not active and don't count towards your email plan.
+
+### Will suppressing profiles hurt my revenue?
+
+If you define unengaged carefully, very little. These are people who haven't opened, clicked, visited or bought for months. In return you usually get better inbox placement for the people who do buy, and a lower active profile count to pay for.
+
+### How often should I clean my Klaviyo list?
+
+Continuously, with a sunset flow that people enter as they go quiet, plus a monthly look at the numbers. A large one-off clean is only needed the first time.
+
+## Want to know what your quiet profiles are costing you?
+
+On a free 30-minute call I'll look at your active profile count, your engagement and your plan tier, and show you what a clean-up would change. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="A plain Klaviyo deliverability checklist for ecommerce brands" url="https://www.presageretention.com/blog/klaviyo-deliverability-checklist">
+
+# A plain Klaviyo deliverability checklist for ecommerce brands
+
+The best email in the world earns nothing in the spam folder. Deliverability comes down to a short list of things done properly and kept up.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Klaviyo. 4 minute read.
+
+## The short version
+
+- Set up a branded sending domain with SPF, DKIM and a DMARC record. Gmail and Yahoo require authentication from bulk senders.
+- Send most campaigns to engaged subscribers. Who you send to matters more than what you write.
+- Keep your spam complaint rate well under 0.1%, and never let it reach 0.3%.
+
+Deliverability is whether your emails reach the inbox. It is easy to ignore, because nothing visibly breaks. Revenue just gets a little softer every month and nobody can say why.
+
+Here is the checklist I work through on every account.
+
+## 1. Send from your own domain
+
+By default a new Klaviyo account sends through a shared domain. Set up a branded sending domain, sometimes called a dedicated sending domain, so your emails are signed as coming from you.
+
+That means adding a few DNS records at your domain provider. Klaviyo walks you through it and checks the records once they are in.
+
+## 2. Authenticate: SPF, DKIM and DMARC
+
+These three records prove to inbox providers that an email claiming to be from your brand really is.
+
+- **SPF** lists who is allowed to send for your domain.
+- **DKIM** signs each email so providers can tell it was not altered on the way.
+- **DMARC** tells providers what to do when the first two fail, and sends you reports.
+
+Since early 2024, Gmail and Yahoo require bulk senders to authenticate their mail, publish a DMARC record and offer one-click unsubscribe. Microsoft added similar rules for Outlook addresses in 2025. Gmail counts anyone sending around 5,000 or more emails a day to its users as a bulk sender, so for most growing brands this is not optional.
+
+Start DMARC with a monitoring policy so nothing is blocked while you check that all your legitimate senders pass. Tighten it once the reports look clean.
+
+## 3. Warm up before you send to everyone
+
+A new sending domain has no reputation. If your first send goes to your entire list, providers see a stranger sending a lot of mail and act accordingly.
+
+For the first few weeks, send only to your most engaged people, then widen step by step: 30-day engaged, then 60, then 90. Flows help here, because they send steadily to people who have just done something.
+
+## 4. Send to people who want it
+
+This is the big one. Inbox providers judge you by how recipients react: opens, clicks and replies help you, and deletes without reading and spam reports hurt.
+
+So most campaigns should go to engaged subscribers, not the whole list. I describe those segments in [the Klaviyo segments I build first](https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases).
+
+## 5. Clean the list
+
+People who haven't opened in six months drag your reputation down every time you email them. Run a sunset flow and suppress the ones who stay silent. It can also lower your Klaviyo bill, as I explain in [active profiles and sunset flows](https://www.presageretention.com/blog/klaviyo-active-profiles-sunset-flow).
+
+## 6. Watch complaints, not just opens
+
+The spam complaint rate is one of the numbers providers watch most closely. Gmail's guidance is to stay below 0.1% and never reach 0.3%.
+
+Klaviyo shows spam complaints for each campaign and flow, and Google Postmaster Tools shows how Gmail sees your domain. Check both after large sends.
+
+If complaints rise, the usual causes are sending to old profiles, sending much more often than people expected, or a signup process that didn't make clear what they were agreeing to.
+
+## 7. Make unsubscribing easy
+
+A hidden unsubscribe link doesn't keep subscribers. It turns them into spam reports, which hurt far more. Keep the link visible and make it one click.
+
+## 8. Keep your sending steady
+
+Sudden jumps look suspicious. If you email twice a week all year and then send twice a day during a sale, widen your audience gradually in the weeks before, so the jump in volume isn't a shock.
+
+## 9. Write emails like a real sender
+
+A few habits that help:
+
+- Use real text, not one large image with everything in it.
+- Use a from name people recognise and an address they can reply to.
+- Keep subject lines honest. Tricks earn one open and a pile of complaints.
+- Collect email addresses properly. Never buy a list.
+
+## How to tell something is wrong
+
+Signs worth acting on:
+
+- Open rates drop at one provider, such as Gmail, while others stay normal.
+- Flow revenue falls while traffic is steady.
+- Klaviyo's deliverability reporting shows rising bounces or complaints.
+
+If you see those, go back to step four first. Narrow your sends to the most engaged people for two or three weeks and let your reputation recover before widening again.
+
+## The short version of all this
+
+Be a sender people are glad to hear from, and prove technically that you are who you say you are. Everything on this list is a way of doing one of those two things. Deliverability is part of the foundations I set up with every brand, listed with the rest on my [services page](https://www.presageretention.com/services).
+
+## Questions founders ask me
+
+### Do I need a dedicated sending domain in Klaviyo?
+
+If you send regularly to more than a small list, yes. A branded sending domain means your emails are authenticated as your brand, which Gmail and Yahoo expect from bulk senders, and your reputation is your own.
+
+### What spam complaint rate is acceptable?
+
+Aim to stay below 0.1%. Gmail's guidance treats 0.3% as the level you should never reach. If you are close to it, narrow your sends to engaged subscribers straight away.
+
+### Why did my open rate suddenly drop?
+
+The common causes are a large send to unengaged profiles, a sudden increase in volume, or an authentication problem after a DNS change. Check whether the drop is at one inbox provider, then check your recent sends and your domain records.
+
+## Not sure your emails are reaching the inbox?
+
+On a free 30-minute call I'll check your sending domain, authentication and engagement with you and tell you what needs fixing. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Loop Subscriptions and Klaviyo: the subscription emails worth building" url="https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails">
+
+# Loop Subscriptions and Klaviyo: the subscription emails worth building
+
+A subscription app handles the billing. It doesn't make anyone want to stay. That part happens in the emails around each order, and most brands leave them on default.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Subscriptions. 4 minute read.
+
+## The short version
+
+- Loop Subscriptions runs the subscription on Shopify. Connected to Klaviyo, its subscription events can trigger flows written in your brand's voice.
+- The upcoming order email is the most important one. A charge nobody expected is a common reason people cancel.
+- Keep active subscribers out of promotions that sell them the product they already receive.
+
+If you sell something people use up, such as supplements, coffee, skincare or pet food, a subscription is one of the strongest retention tools you have. It turns the question of whether a customer reorders into a default.
+
+But a subscription only fixes the billing. Whether people stay past the third month depends on how the subscription feels, and most of that feeling comes from email.
+
+## How Loop and Klaviyo fit together
+
+Loop Subscriptions is a subscription app for Shopify. It runs the recurring orders and gives customers a portal where they can skip a delivery, swap a product, change the date or frequency, pause or cancel.
+
+Loop has a Klaviyo integration. Once it is connected, Loop sends subscription events into Klaviyo, such as a subscription starting, an order coming up, a payment failing or a cancellation. Each one shows up in Klaviyo as a metric, and any metric can trigger a flow.
+
+That means your subscription emails can live in Klaviyo next to everything else, in your design and your voice, not in a plain system template.
+
+A practical note: after you connect the two, open Metrics in Klaviyo and look at which Loop events are arriving and what data each one carries. Build your flows from what you see there, because integrations change over time.
+
+## 1. The subscription welcome
+
+- **When:** right after someone starts a subscription.
+- **Job:** remove the fear of being trapped.
+
+Tell them plainly when the next order ships, how much it will be, and how to skip, change or cancel. It sounds backwards, but showing the exit on day one makes people more comfortable staying.
+
+## 2. The upcoming order email
+
+- **When:** a few days before each charge.
+- **Job:** no surprises.
+
+This is the most important subscription email. Customers who are charged without warning feel tricked, and that feeling leads to cancellations and payment disputes.
+
+Give the date, the items and the total, with clear links to skip this delivery, swap a product or change the date. Some people will skip. A skipped month is far better than a lost subscriber.
+
+It is also the natural place to offer a one-time add-on to the box.
+
+## 3. The failed payment emails
+
+- **When:** a charge doesn't go through.
+- **Job:** get the card updated without making it awkward.
+
+A real share of subscription churn is not a decision at all. A card expired or a bank declined the charge. Loop retries payments on a schedule, and your emails do the rest: a friendly note saying the payment didn't go through and a direct link to update the card. Send two or three over the retry period. Check whether Loop sends the failed payment event on every attempt or only once, because that decides whether you space the emails with time delays.
+
+## 4. After a skip or a pause
+
+- **When:** someone skips or pauses.
+- **Job:** find out why, quietly.
+
+A skip often means they have too much product. If it happens twice, suggest a longer interval. One short email with a way to change the frequency can save the subscription.
+
+## 5. The first few orders
+
+- **When:** between the first and third deliveries.
+- **Job:** build the habit.
+
+The early months are where a subscription is most at risk. Use them to teach: how to use the product, what results to expect and when, and how other customers fit it into their day. People who build the habit tend to stay.
+
+## 6. Milestones
+
+- **When:** the third order, the sixth, a year.
+- **Job:** notice them.
+
+Thank long-standing subscribers and give them something that isn't a discount: early access, a small gift, a note from the founder. It costs little, and it is exactly the kind of attention a relationship is made of.
+
+## 7. After a cancellation
+
+- **When:** someone cancels.
+- **Job:** leave the door open.
+
+Confirm it without guilt. A few weeks later, send one email with a way back, ideally shaped by the reason they gave: a different product, a smaller size or a longer interval.
+
+## Keep subscribers out of the wrong emails
+
+Once subscription status is in Klaviyo, use it everywhere. An active subscriber shouldn't get a campaign offering 20% off the first order of the product they already receive every month.
+
+Build a segment of active subscribers and decide on every campaign whether they get a different version or none. I cover that with the other core segments in [the Klaviyo segments I build first](https://www.presageretention.com/blog/klaviyo-segments-for-repeat-purchases).
+
+## Where to start
+
+If you only build two, build the upcoming order email and the failed payment emails. They protect the subscribers you already have. Then add the welcome and the first-orders series.
+
+For the other half of the picture, the cancellation flow and the offers that keep people, see [how to reduce subscription churn with Loop and email](https://www.presageretention.com/blog/reduce-subscription-churn-loop).
+
+## Questions founders ask me
+
+### Does Loop Subscriptions integrate with Klaviyo?
+
+Yes. Loop has a Klaviyo integration that sends subscription events into Klaviyo, where they appear as metrics you can use to trigger flows and build segments. Check Metrics in Klaviyo after connecting to see exactly which events are available.
+
+### Which subscription email matters most?
+
+The upcoming order email, sent a few days before each charge. It prevents surprise charges, gives people an easy way to skip or swap, and reduces cancellations that come from feeling caught out.
+
+### Should subscription emails come from Loop or from Klaviyo?
+
+Either can work. I prefer Klaviyo for the customer-facing ones, because they match the rest of your emails in design and voice and you can see their results alongside your other flows.
+
+## Want your subscription emails to sound like your brand?
+
+On a free 30-minute call I'll look at what your subscribers receive today, from signup to renewal, and show you what I'd build first. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="How to reduce subscription churn on Shopify with Loop and email" url="https://www.presageretention.com/blog/reduce-subscription-churn-loop">
+
+# How to reduce subscription churn on Shopify with Loop and email
+
+Subscribers leave for two very different reasons. Some decide to cancel. Others never decide anything, and their card simply fails. Each needs its own fix.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Subscriptions. 5 minute read.
+
+## The short version
+
+- Churn comes in two kinds: people who choose to cancel, and payments that fail. They need different fixes.
+- Most reasons for cancelling have a better answer than a discount: skip, pause, a longer interval or a different product.
+- The first three orders are where most subscribers decide whether to stay. That is where your emails should work hardest.
+
+When a founder tells me their subscription churn is too high, my first question is which kind. There are two, and treating them as one problem is why most fixes don't work.
+
+## The two kinds of churn
+
+**Voluntary churn** is a person deciding to cancel. They had too much product, it cost too much, it didn't work for them, or they didn't like being charged without warning.
+
+**Involuntary churn** is a payment that fails. The card expired, the bank declined it, there wasn't enough money that day. The customer didn't choose to leave. They may not even know.
+
+Look at your cancellations and separate these two before you change anything.
+
+## Fixing involuntary churn
+
+This is the easier one, and it is often larger than founders expect.
+
+- **Retry on a schedule.** Loop Subscriptions has dunning management, which retries failed payments over a period you set, not once.
+- **Tell the customer.** Send a plain, friendly email when a payment fails, with a direct link to update the card. Follow up once or twice during the retry period.
+- **Warn before a card expires**, if you have that information, so the failure never happens.
+
+Keep the tone light. Nobody did anything wrong. The email should read like a favour, not a bill.
+
+## Fixing voluntary churn: start with the reason
+
+People cancel for a handful of reasons, and each one has a better answer than goodbye.
+
+- **I have too much.** Offer a skip, a pause or a longer interval. This is one of the most common reasons for products people use up, and the easiest to solve.
+- **It's too expensive.** Offer a smaller size or a longer interval first. A discount is the last option, not the first.
+- **It isn't working for me.** Offer help. How to use it, how long results take, or a swap to a product that suits them better.
+- **I didn't expect the charge.** This one is your fault, and it is fixed earlier with the upcoming order email.
+- **I only wanted to try it.** Fair enough. Let them go kindly and stay in touch.
+
+## The cancellation flow
+
+Loop lets you build a cancellation flow in the customer portal. When someone clicks cancel, it asks why, then shows an alternative that matches the answer.
+
+That matching is the whole point. If someone says they have too much product and you offer 15% off, you have missed what they told you. If you offer to push the next delivery out by a month, you have solved their problem and kept the subscriber.
+
+A few rules I follow:
+
+1. **Ask one question.** Why are you cancelling, with five or six clear options.
+2. **Offer one alternative per reason.** Not a wall of choices.
+3. **Make cancelling easy if they still want to.** Trapping people creates payment disputes and bad reviews, and they leave anyway.
+4. **Read the reasons every month.** They are the most honest feedback your product gets.
+
+## Make flexibility visible before they need it
+
+Many cancellations happen because the customer didn't know they could skip or pause. They saw two choices: keep paying or cancel.
+
+So say it early and often. In the subscription welcome, in every upcoming order email, on the product page. I list those emails in [the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails).
+
+## The first three orders
+
+Subscribers are most at risk in the early months, before the product has become a habit. If someone gets through the third delivery, they tend to stay much longer.
+
+So I put most of the email effort there:
+
+- Before the first box: what is coming and when.
+- After the first box: how to use it and what to expect, honestly.
+- Before the second charge: a reminder, the date and the option to change it.
+- Around the third order: results, stories from other customers, a thank you.
+
+This is where the brand does the work. People don't stay subscribed to a product. They stay subscribed to something they have come to believe in and built into their day.
+
+## What to measure
+
+- **Churn by subscription month.** What share of people who start are still active at month one, two, three and six. The shape tells you where the problem is.
+- **Voluntary and involuntary churn, separately.**
+- **Cancellation reasons**, by share.
+- **Saves.** How many people who started to cancel took an alternative.
+- **Skips and pauses.** A rising skip rate is an early warning, and also a sign your flexibility is working.
+
+Don't judge a change after one week. Subscription numbers move slowly, so give each change at least one or two billing cycles.
+
+## Where email fits
+
+Loop handles the mechanics: billing, retries, the portal and the cancellation flow. Email handles the reasons to stay. You need both, and they should tell the same story.
+
+That second half is the work I do with brands, and you can see how I approach it on the [process page](https://www.presageretention.com/process).
+
+## Questions founders ask me
+
+### What is a good subscription churn rate?
+
+It depends heavily on the product and price, so I'd track your own trend. The most useful view is survival by month: of the people who start, what share is still active at months one, three and six. Improve that curve and the single churn number follows.
+
+### What is the difference between voluntary and involuntary churn?
+
+Voluntary churn is a customer choosing to cancel. Involuntary churn is a subscription ending because a payment failed, often without the customer intending to leave. The first is solved with flexibility and better emails, the second with payment retries and card update reminders.
+
+### Does offering a discount at cancellation work?
+
+Sometimes, for people who say price is the reason. For everyone else it misses the point. Match the offer to the reason: a pause when they have too much product, help when it isn't working for them, and a discount only as the last option when the reason is price.
+
+## Want to see where your subscribers are dropping off?
+
+On a free 30-minute call I'll go through your subscription emails and cancellation reasons with you and show you what I'd fix first. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
+
+[Back to Presage Retention](https://www.presageretention.com/)
+
+</page>
+
+<page title="Turning one-time buyers into subscribers without a bigger discount" url="https://www.presageretention.com/blog/one-time-buyers-to-subscribers">
+
+# Turning one-time buyers into subscribers without a bigger discount
+
+The best future subscribers are already on your list. They have bought the same product more than once on their own. You only have to ask at the right moment.
+
+By Sanjay Tamang, founder of Presage Retention. Published December 14, 2026. Category: Subscriptions. 4 minute read.
+
+## The short version
+
+- Your best subscription prospects have already bought the same product twice or more on their own.
+- Ask around the reorder date, when they are about to buy again anyway.
+- Sell control and convenience first. A small saving helps, and it shouldn't be the whole pitch.
+
+Most brands push subscriptions in one place: a subscribe and save button on the product page, shown to every visitor, including people who have never tried the product.
+
+Some of those people subscribe. A lot of them cancel after the first box, because they committed before they knew whether they liked it.
+
+There is a better audience, and you already have it.
+
+## Who to ask
+
+Look for customers who have bought the same consumable product two or more times as one-time purchases. They have already shown you three things:
+
+- They like it.
+- They finish it.
+- They come back without being pushed.
+
+That is a subscriber who hasn't been asked yet.
+
+In Klaviyo you can build this as a segment: placed an order containing the product at least twice, and not an active subscriber. Your subscription app passes subscription status into Klaviyo, which is what makes the second condition possible.
+
+Leave out products that don't run out. A subscription for something a customer buys once a year is a cancellation waiting to happen.
+
+## When to ask
+
+The best moment is just before they would reorder anyway.
+
+If your normal gap between orders is 45 days, send the invitation around day 35 to 40. They are about to spend the money in any case. You are only offering an easier way to do it. I explain how to find that number in [time between orders](https://www.presageretention.com/blog/time-between-orders).
+
+Two other good moments:
+
+- **In the post-purchase flow after a second order.** They have just confirmed they are a repeat buyer.
+- **In the replenishment reminder itself.** Put two buttons side by side: reorder once, or get it automatically.
+
+## What to say
+
+Most subscription pitches lead with the saving, 15% off every order. That works on people who care about price, and those tend to be the first to cancel when a cheaper option appears.
+
+I lead with what a repeat buyer actually wants:
+
+1. **Never run out.** They have already had the morning where the jar was empty.
+2. **Stay in control.** Skip, pause, swap or change the date whenever they like. Say this clearly, because fear of being trapped is one of the main reasons people don't subscribe.
+3. **A little off, or a little extra.** A modest saving or a gift, mentioned third.
+
+The message is simple. You already buy this every six weeks. Let us take care of it, and you can change it at any time.
+
+## Mind the margin
+
+Before you set the subscription discount, do the arithmetic. On a product with a 50% gross margin, 15% off takes 30% of your profit on every order, for as long as the subscription runs.
+
+That can still be a good trade, because a subscriber usually orders more often and for longer than a one-time buyer. But it is a real cost. A smaller saving plus a benefit that costs you less, such as free shipping, early access or a gift on the third order, often keeps people just as well.
+
+## Make it easy to say yes
+
+The invitation should take the customer straight to the product, with the subscription option already selected where your theme allows it, in the size and frequency that match what they have been buying.
+
+Suggest a frequency from their own history. If they have reordered every seven weeks, don't default them to every four. A subscription that sends too much product tends to be cancelled by the third box.
+
+Subscription apps such as Loop Subscriptions also let existing subscribers add products and change their plan in the customer portal, which makes it easy to grow a subscription once it has started.
+
+## After they say yes
+
+The first subscription order is where doubt creeps in. Send a clear welcome: when the next charge is, how to change anything, and who to contact. Then send a reminder before each renewal.
+
+I list those emails in [the subscription emails worth building](https://www.presageretention.com/blog/loop-subscriptions-klaviyo-emails), and what to do when someone starts to cancel in [how to reduce subscription churn](https://www.presageretention.com/blog/reduce-subscription-churn-loop).
+
+## What to expect
+
+Don't expect everyone to convert. Plenty of loyal customers like buying when they choose, and that is fine. They are still good customers.
+
+The aim is narrower: give people who already behave like subscribers an easier way to keep doing what they do. Those subscribers stay, because they chose the product long before they chose the subscription.
+
+## Questions founders ask me
+
+### Who should I offer a subscription to?
+
+Customers who have bought the same consumable product at least twice as one-time purchases. They have already shown they like it and reorder on their own, so they are far more likely to stay than someone subscribing on a first visit.
+
+### How much discount should subscribe and save offer?
+
+Enough to be noticed, small enough to protect your margin. Work out what the discount costs you on every order, and consider pairing a smaller saving with free shipping or a gift, which can cost you less.
+
+### When is the best time to ask a customer to subscribe?
+
+Just before they would reorder anyway, based on your normal gap between orders, or right after their second purchase. At both moments the customer is already planning to buy again.
+
+## Want to find the subscribers already on your list?
+
+On a free 30-minute call I'll look at your repeat buyers with you and show you who I'd invite to subscribe, and when. [Book a free audit call](https://www.presageretention.com/work-with-us).
+
+More articles: [Presage Retention blog](https://www.presageretention.com/blog/index.md)
 
 [Back to Presage Retention](https://www.presageretention.com/)
 
