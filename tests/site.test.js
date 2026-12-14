@@ -401,3 +401,14 @@ test('case cards: logo top centre on the dark photo, hidden once the colour retu
   assert.match(logo, /transform: translateX\(-50%\);/);
   assert.match(css, /\.case-card:hover \.case-logo,\n\.case-card\.is-lit \.case-logo \{\n  opacity: 0;/);
 });
+
+test('home: a booking CTA closes the 60 days section and the payback calculator', async () => {
+  const html = await read('index.html');
+  for (const [id, cls] of [['first-60-days', 'days-cta'], ['calculator', 'calc-cta']]) {
+    const start = html.indexOf(`id="${id}"`);
+    const section = html.slice(start, html.indexOf('</section>', start));
+    assert.match(section, new RegExp(`<div class="${cls} reveal">\\s*<a class="button button-primary js-cta" href="/work-with-us">`), id);
+  }
+  const css = await read('styles.css');
+  assert.match(css, /\.days-cta,\s*\.calc-cta \{\s*margin-top/);
+});
