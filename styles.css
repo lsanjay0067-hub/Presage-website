@@ -610,7 +610,8 @@ main .section .button-primary,
 
 /* ---------- case studies ---------- */
 
-/* Three tall cards. At rest each photo is dimmed black and white; on hover
+/* Three tall cards. At rest each photo is dimmed black and white with a
+   dark green tint from the brand colour; on hover
    (or, on touch screens, when the card is fully in view) the colour comes
    back and the photo eases in a little. */
 .cases {
@@ -644,6 +645,24 @@ main .section .button-primary,
   filter: grayscale(1) brightness(0.5) contrast(1.1);
   transform: scale(1.001);
   transition: filter 700ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+/* a dark green wash from the brand green (#bdf7b8) over the black and white */
+.case-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #2b4d28;
+  mix-blend-mode: color;
+  opacity: 0.7;
+  transition: opacity 700ms var(--ease-out);
+  pointer-events: none;
+}
+
+.case-card:hover::before,
+.case-card.is-lit::before {
+  opacity: 0;
 }
 
 /* a dark fade behind the text so it always reads */
@@ -737,7 +756,8 @@ main .section .button-primary,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .case-media img {
+  .case-media img,
+  .case-card::before {
     transition: none;
   }
 

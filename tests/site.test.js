@@ -357,7 +357,7 @@ test('phone menu: Book a call spans the open panel instead of spilling off the l
   assert.ok(!rule.includes('calc(100% + 66px)'));
 });
 
-test('case studies: three tall brand cards right below the stats, black and white until hover', async () => {
+test('case studies: three tall brand cards right below the stats, black and white with a dark green tint until hover', async () => {
   const html = await read('index.html');
   const stats = html.indexOf('class="stats-section"');
   const cases = html.indexOf('id="case-studies"');
@@ -376,6 +376,7 @@ test('case studies: three tall brand cards right below the stats, black and whit
   const css = await read('styles.css');
   assert.match(css, /\.case-media img \{[^}]*filter: grayscale\(1\) brightness\(0\.5\)/);
   assert.match(css, /\.case-card:hover \.case-media img,\n\.case-card\.is-lit \.case-media img \{\n  filter: none;\n  transform: scale\(1\.06\);/);
-  assert.ok(!css.includes('.case-card::before'), 'no colour wash over the photos');
+  assert.match(css, /\.case-card::before \{[^}]*background: #2b4d28;[^}]*mix-blend-mode: color;/, 'dark brand-green tint');
+  assert.match(css, /\.case-card:hover::before,\n\.case-card\.is-lit::before \{\n  opacity: 0;/, 'tint clears on hover');
   assert.match(await read('script.js'), /matchMedia\("\(hover: none\)"\)/);
 });
