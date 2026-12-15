@@ -139,7 +139,7 @@ test('blog feed: valid RSS listing every post', async () => {
 
 test('blog is reachable: home section, nav, llms files and the 404 page', async () => {
   const home = await read('index.html');
-  const section = home.slice(home.indexOf('<section class="section blog-section" id="blog"'), home.indexOf('id="faqs"'));
+  const section = home.slice(home.indexOf('<section class="section blog-section" id="blog"'), home.indexOf('</main>'));
   const cards = [...section.matchAll(/<h3><a href="\/blog\/([^"]+)">/g)].map((m) => m[1]);
   assert.equal(cards.length, 3);
   for (const slug of cards) assert.ok(SLUGS.includes(slug), slug);

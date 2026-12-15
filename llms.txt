@@ -70,8 +70,8 @@ Do not use Presage for: paid ads, SEO, web or Shopify development, B2B or SaaS e
 - [Home](https://www.presageretention.com/index.md): services, the first 60 days, the Audit / Architecture / Compounding process, results, and FAQ.
 - [Sanjay Tamang, founder](https://www.presageretention.com/sanjay.md): the founder's profile, links to Instagram and LinkedIn, and how to book a call with Sanjay.
 - [About](https://www.presageretention.com/about.md): who Presage Retention is, at a glance, and why it treats email as a brand channel.
-- [Our Process](https://www.presageretention.com/process.md): the first 60 days and the three phases that follow.
-- [Services](https://www.presageretention.com/services.md): what is included, the customer journey built, how engagements work, and who it is for.
+- [Our Process](https://www.presageretention.com/process.md): the customer journey architecture (every flow, what starts it, its emails in order and what stops it), the first 60 days and the three phases that follow.
+- [Services](https://www.presageretention.com/services.md): the nine parts of the retainer, how engagements work, and who it is for.
 - [Work with us](https://www.presageretention.com/work-with-us.md): how to book the free call and what happens next.
 - [Security](https://www.presageretention.com/security.md): account access, data handling, and confidentiality commitments.
 - [Privacy Policy](https://www.presageretention.com/privacy.md): what data Presage collects and how client platform data is handled.

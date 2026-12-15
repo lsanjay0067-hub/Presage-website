@@ -1028,22 +1028,95 @@ main .section .button-primary,
   list-style: none;
 }
 
+.journey-hint {
+  margin: 14px 0 0;
+  color: var(--grey-3);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.journey-hint [data-hint-tap] {
+  display: none;
+}
+
+@media (hover: none), (max-width: 760px) {
+  .journey-hint [data-hint-hover] {
+    display: none;
+  }
+
+  .journey-hint [data-hint-tap] {
+    display: inline;
+  }
+}
+
 .journey-node {
   position: relative;
   z-index: 1;
   grid-column: var(--c);
   grid-row: var(--r);
   justify-self: center;
-  display: flex;
-  align-items: center;
-  gap: 12px;
   max-width: 100%;
-  padding: 12px 22px 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   background: var(--surface-1);
   opacity: 0.32;
   transition: opacity 420ms ease, border-color 320ms ease, box-shadow 320ms ease;
+}
+
+/* Each step is a button: hover, focus or tap shows what the step sends. */
+.journey-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px 12px 18px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.journey-trigger:focus-visible {
+  outline: 2px solid var(--pill);
+  outline-offset: 3px;
+}
+
+.journey-more {
+  position: relative;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  transition: border-color 220ms ease, transform 220ms ease;
+}
+
+.journey-more::before,
+.journey-more::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.journey-more::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.journey-node.is-open .journey-more {
+  border-color: var(--pill);
+  transform: rotate(45deg);
 }
 
 .journey-dot {
@@ -1055,13 +1128,27 @@ main .section .button-primary,
   transition: background 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
 }
 
-.journey-node small {
+.journey-node small,
+.journey-pop-kicker {
   display: block;
   color: var(--grey-3);
   font-size: 11px;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.journey-node small i,
+.journey-pop-kicker i {
+  color: var(--pill);
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.journey-node small i::before,
+.journey-pop-kicker i::before {
+  content: "\00b7\00a0";
+  color: var(--grey-3);
 }
 
 .journey-node b {
@@ -1071,8 +1158,8 @@ main .section .button-primary,
   line-height: 1.25;
 }
 
-.journey-hub {
-  padding: 16px 28px 16px 22px;
+.journey-hub .journey-trigger {
+  padding: 16px 20px 16px 22px;
 }
 
 .journey-hub b {
@@ -1094,6 +1181,173 @@ main .section .button-primary,
 
 .journey-hub.is-lit {
   box-shadow: 0 0 28px rgba(189, 247, 184, 0.16);
+}
+
+.journey-node:hover,
+.journey-node:focus-within,
+.journey-node.is-open {
+  border-color: rgba(189, 247, 184, 0.6);
+  opacity: 1;
+}
+
+/* The details card. script.js builds one, fills it from the step's hidden
+   .journey-detail and places it beside the step. It ignores the pointer on
+   desktop, so moving across the map switches steps without getting stuck. */
+.journey-pop {
+  position: absolute;
+  z-index: 70;
+  width: min(350px, calc(100vw - 32px));
+  padding: 18px 20px 16px;
+  border: 1px solid rgba(189, 247, 184, 0.28);
+  border-radius: 18px;
+  background: #10161a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  color: var(--grey-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 200ms var(--ease-out);
+}
+
+.journey-pop.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.journey-pop h3 {
+  margin: 2px 0 12px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.journey-pop p {
+  margin: 0;
+}
+
+.journey-pop b {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.journey-pop ol,
+.journey-pop ul {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  list-style: none;
+  counter-reset: step;
+}
+
+.journey-pop li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: step;
+}
+
+.journey-pop ol li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1px;
+  left: 0;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgba(189, 247, 184, 0.4);
+  border-radius: 50%;
+  color: var(--pill);
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.journey-pop ul li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pill);
+}
+
+.journey-pop > p:last-child {
+  color: var(--grey-3);
+}
+
+.journey-pop-close {
+  display: none;
+}
+
+/* Touch screens and narrow windows: the card becomes a sheet at the bottom
+   of the screen, with its own close button. */
+.journey-pop.is-sheet {
+  position: fixed;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  z-index: 120;
+  width: auto;
+  max-height: min(72vh, 560px);
+  padding: 20px 20px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 14.5px;
+  pointer-events: auto;
+  transform: translateY(16px);
+}
+
+.journey-pop.is-sheet.is-open {
+  transform: none;
+}
+
+.journey-pop.is-sheet .journey-pop-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.journey-pop.is-sheet .journey-pop-close::before,
+.journey-pop.is-sheet .journey-pop-close::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.journey-pop.is-sheet .journey-pop-close::after {
+  transform: rotate(-45deg);
+}
+
+.journey-pop.is-sheet h3 {
+  padding-right: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-pop,
+  .journey-pop.is-sheet {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ---------- retention calculator ---------- */
@@ -2041,120 +2295,84 @@ main .section .button-primary,
 
 /* ---------- footer ---------- */
 
+/* Three bands, each split from the next by a hairline: the brand block
+   beside four link groups, the copyright row, then the oversized wordmark. */
 .site-footer {
-  padding: 64px 0 clamp(48px, 6vw, 80px);
+  padding: clamp(56px, 7vw, 88px) 0 clamp(48px, 6vw, 80px);
   border-top: 1px solid var(--line-2);
   background: #000000;
 }
 
 .footer-inner {
-  width: min(750px, calc(100% - 40px));
+  width: var(--wide);
   margin-inline: auto;
 }
 
-.footer-grid {
+.footer-top {
   display: grid;
-  grid-template-columns: auto auto auto;
-  justify-content: space-between;
-  column-gap: 48px;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 72px);
   align-items: start;
-  padding-bottom: 40px;
-}
-
-.footer-brand {
-  max-width: 300px;
+  padding-bottom: clamp(40px, 5vw, 56px);
 }
 
 .footer-desc {
-  max-width: 300px;
   margin: 0 0 24px;
   color: var(--grey-2);
   font-size: 14px;
   line-height: 1.6;
 }
 
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.15fr);
+}
+
+.footer-col {
+  min-width: 0;
+  padding: 2px 12px 4px 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .footer-label {
-  margin: 0 0 16px;
-  color: #6f6f6f;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  margin: 0 0 18px;
+  color: var(--pill);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  opacity: 0.8;
 }
 
 .footer-nav {
   display: grid;
-  gap: 10px;
+  gap: 12px;
+  justify-items: start;
 }
 
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 15px;
+  line-height: 1.35;
 }
 
-.footer-link {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: var(--nav-link);
-  font-size: 15px;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.footer-link:hover {
-  color: var(--nav-link-hover);
-}
-
-.footer-social {
-  display: flex;
-  gap: 10px;
-}
-
-.footer-social a {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  color: #c9c9c9;
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-}
-
-.footer-social a:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-}
-
-.footer-social svg {
-  width: 16px;
-  height: 16px;
+.footer-nav svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  opacity: 0.8;
 }
 
 .footer-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.footer-legal {
-  display: flex;
-  gap: 18px;
-}
-
-.footer-legal a {
-  color: var(--grey-3);
-  font-size: 12px;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.footer-legal a:hover {
-  color: #ffffff;
+  gap: 12px 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .fine-print {
@@ -2163,17 +2381,177 @@ main .section .button-primary,
   font-size: 12px;
 }
 
+.fine-print a {
+  color: inherit;
+}
+
+.footer-partners {
+  white-space: nowrap;
+}
+
+.footer-partners span {
+  margin-inline: 4px;
+  opacity: 0.6;
+}
+
 /* Oversized wordmark closing the footer; wider than the footer column. */
 .footer-wordmark {
   display: block;
   width: min(1200px, calc(100vw - 40px));
-  margin: clamp(28px, 3.6vw, 40px) 0 0 50%;
+  margin: clamp(32px, 4vw, 48px) 0 0 50%;
   transform: translateX(-50%);
 }
 
 .footer-wordmark img {
   width: 100%;
   height: auto;
+}
+
+/* Tablet: the brand block moves above the four link groups. */
+@media (max-width: 980px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-brand {
+    max-width: 460px;
+  }
+
+  .footer-grid {
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-col:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* Phone: link groups two by two, a hairline between the rows and columns. */
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 0;
+  }
+
+  .footer-col {
+    padding: 26px 8px 26px 20px;
+  }
+
+  .footer-col:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .footer-col:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-nav {
+    gap: 4px;
+  }
+
+  /* Rows tall enough to tap without hitting the neighbour. */
+  .footer-nav a {
+    min-height: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- services: nine blocks, three by three ---------- */
+
+.services-section {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+.services-section .section-heading {
+  width: var(--col);
+  margin-inline: auto;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 30px;
+  border: 1px solid var(--line-1);
+  border-radius: 14px;
+  background: var(--surface-1);
+  transition: transform 220ms var(--ease-out), background 220ms ease, border-color 220ms ease;
+}
+
+.service-num {
+  margin-bottom: 26px;
+  color: var(--pill);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.service-card h3 {
+  margin: 0 0 10px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.service-card p {
+  margin: 0;
+  color: var(--grey-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.service-card a {
+  color: var(--pill);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .service-card:hover {
+    border-color: rgba(189, 247, 184, 0.35);
+    background: var(--surface-2);
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 900px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .service-card {
+    padding: 22px 20px 24px;
+  }
+
+  .service-num {
+    margin-bottom: 16px;
+  }
 }
 
 /* ---------- inner pages (process, services, work with us) ---------- */
@@ -2925,11 +3303,27 @@ body.has-modal {
 
   .journey-node,
   .journey-hub {
+    border-radius: 22px;
+  }
+
+  .journey-trigger,
+  .journey-hub .journey-trigger {
     flex-direction: column;
     gap: 6px;
-    padding: 12px 10px;
-    border-radius: 22px;
+    padding: 12px 8px;
     text-align: center;
+  }
+
+  .journey-more {
+    display: none;
+  }
+
+  .journey-node small i {
+    display: block;
+  }
+
+  .journey-node small i::before {
+    content: none;
   }
 
   .journey-node b {
@@ -3077,42 +3471,6 @@ body.has-modal {
     min-height: 46px;
     margin-top: 8px;
     font-size: 14px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    justify-content: center;
-    gap: 28px;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .footer-desc {
-    margin-inline: auto;
-  }
-
-  .footer-label {
-    display: none;
-  }
-
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 22px;
-  }
-
-  .footer-link {
-    margin-bottom: 12px;
-  }
-
-  .footer-social {
-    justify-content: center;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
   }
 
   .hero-lede span {

@@ -6,42 +6,43 @@ For ecommerce brands on Klaviyo and Shopify. One studio runs the whole channel, 
 
 ## What is included
 
-### Retention strategy
+Nine parts, one retainer. Each one is planned, built and run by Presage inside your own accounts.
 
-The narrative your customers stay for, turned into a plan for every stage of the customer journey, from first visit to repeat order.
+### Retention strategy and margin protection
 
-### Flow architecture
+A plan for the second, third and fourth order that does not train customers to wait for a discount. Built on your real numbers: margin, cost to win a customer and the time between orders.
 
-The automated flows that carry the revenue floor, built and rebuilt in Klaviyo with clear entry points, branches and exits.
+### Subscription strategy and funnel
 
-### Campaign design and copy
+The path from first order to subscriber, and the emails that keep a subscriber: upcoming charge reminders, failed payment recovery, and skip or pause offered before cancel.
 
-On-brand campaigns, written and designed to read as the brand speaking, and tested so the version that ships is the one the list picked.
+### Customer flow architecture and automation
 
-### SMS
+Every automated sequence mapped before it is built: what starts it, what stops it and where the customer goes next. Then built and tested in Klaviyo. [See the map](https://www.presageretention.com/process#journey).
 
-Text messages planned alongside email, so both channels carry the same story without repeating each other.
+### Monthly on-brand campaigns
+
+A planned calendar every month, written and designed to sound like your brand. A real reason to send each time, not a sale every week.
+
+### Strategy, design and Klaviyo build
+
+Planned, written, designed and built inside your Klaviyo account by the same studio. No handoffs between a strategist, a designer and a freelancer.
+
+### Email and retention audits
+
+A line by line review of your flows, campaigns, list health and sending setup, ending in a short list of what to fix first and why.
 
 ### Segmentation and deliverability
 
-The segmentation layer and sending foundations that keep emails landing in the inbox and in front of the right customers.
+The right email to the right customers, landing in the inbox and not in spam. Engaged customers first, clean lists and a correctly authenticated sending domain.
 
-### Reporting
+### Reporting and updates
 
-Founder-readable monthly reporting on revenue per recipient, repeat purchase rate, flow contribution and cohort lifetime value.
+A monthly report a founder can read in five minutes: revenue per recipient, repeat purchase rate and what each flow earned. Then flows and campaigns are updated on what the numbers show.
 
-## The customer journey we build
+### SMS alongside email
 
-A path for every customer at every stage, adapting to what they browse, buy and skip.
-- High-converting pop-ups
-- Welcome nurture
-- Post-nurture
-- Abandoned cart
-- Browse abandonment
-- Site abandonment
-- Post-purchase
-- Cross-sell
-- Campaigns
+Text messages planned together with email, so both channels tell the same story without repeating each other.
 
 ## How we work
 
