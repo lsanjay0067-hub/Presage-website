@@ -1064,8 +1064,19 @@ if (journey) {
     pop.hidden = true;
   };
 
+  // Details show only where the section asks for them (the process page)
+  // and only on a desktop with a mouse or keyboard. Elsewhere the map is a
+  // plain diagram and its steps are skipped by the keyboard.
+  const detailsOn = () => Boolean(journey.closest("[data-journey-details]")) && !sheet.matches;
+  const syncTriggers = () => journey.querySelectorAll(".journey-trigger").forEach((t) => {
+    if (detailsOn()) t.removeAttribute("tabindex"); else t.tabIndex = -1;
+  });
+  syncTriggers();
+  sheet.addEventListener("change", () => { closeDetail(); syncTriggers(); });
+
   const openDetail = (node) => {
     clearTimeout(closeTimer);
+    if (!detailsOn()) return;
     if (openNode === node) return;
     closeDetail();
     const trigger = node.querySelector(".journey-trigger");
