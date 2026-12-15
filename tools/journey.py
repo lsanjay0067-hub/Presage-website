@@ -136,9 +136,8 @@ def node(s):
     return (f'          <li class="{cls}" data-node="{s["key"]}"{to} style="--c: {s["c"]}; --r: {s["r"]}">'
             f'<button class="journey-trigger" type="button" aria-expanded="false">'
             f'<span class="journey-dot" aria-hidden="true"></span>'
-            f'<span><small>{esc(s["kind"])} <i>{esc(s["note"])}</i></small><b>{esc(s["label"])}</b></span>'
-            f'<span class="journey-more" aria-hidden="true"></span></button>'
-            f'<div class="journey-detail" hidden>'
+            f'<span><small>{esc(s["kind"])}</small><b>{esc(s["label"])}</b></span></button>'
+            f'<div class="journey-detail" data-note="{esc(s["note"])}" hidden>'
             f'<p><b>Starts when</b> {esc(s["when"])}</p><{tag}>{items}</{tag}><p>{esc(s["then"])}</p>'
             f'</div></li>')
 

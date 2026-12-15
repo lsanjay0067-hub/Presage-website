@@ -1029,7 +1029,7 @@ if (journey) {
     const roomRight = window.innerWidth - edge - (box.right + gap);
     const roomLeft = box.left - gap - edge;
     const room = Math.max(roomRight, roomLeft);
-    const beside = room >= Math.min(w, 280);
+    const beside = room >= Math.min(w, 240);
     if (beside && room < w) {
       w = Math.floor(room);
       pop.style.width = `${w}px`;
@@ -1073,7 +1073,7 @@ if (journey) {
     if (!detail) return;
     openNode = node;
     pop.innerHTML = `<button class="journey-pop-close" type="button" aria-label="Close details"></button>`
-      + `<p class="journey-pop-kicker">${trigger.querySelector("small").innerHTML}</p>`
+      + `<p class="journey-pop-kicker">${trigger.querySelector("small").innerHTML} <i>${detail.dataset.note}</i></p>`
       + `<h3>${trigger.querySelector("b").innerHTML}</h3>${detail.innerHTML}`;
     pop.hidden = false;
     pop.scrollTop = 0;
