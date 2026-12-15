@@ -545,4 +545,6 @@ test('footer: four separated link groups, Security & data protection, same on ev
   const css = await read('styles.css');
   assert.match(css, /\.footer-col \{[^}]*border-left: 1px solid/);
   assert.match(css, /\.footer-inner \{\s*width: var\(--wide\);/);
+  // group titles in the plain body font, grey
+  assert.match(css, /\.footer-label \{[^}]*color: #6f6f6f;\s*font-family: var\(--font-body\);/);
 });
