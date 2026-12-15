@@ -162,7 +162,7 @@ test('body: payback calculator before the offer, product subscribed branch, bigg
   const calc = html.indexOf('id="calculator"');
   const offer = html.indexOf('id="method"');
   assert.ok(html.indexOf('id="journey"') < calc && calc < offer && offer < html.indexOf('id="how-it-works"'));
-  assert.match(html, /<small>Branch <i>subscribers<\/i><\/small><b>Product subscribed<\/b>/);
+  assert.match(html, /<small>Branch<\/small><b>Product subscribed<\/b>/);
   assert.ok(!html.includes('<b>Subscribed</b>'));
   const css = await read('styles.css');
   assert.match(css, /main \.section \.button-primary,\s*\.strip-cta \.button-primary \{\s*min-height: 54px;\s*padding-inline: 48px;/);
@@ -463,8 +463,9 @@ test('journey map: same generated map on home and process, every step a button w
   assert.equal(new Set(keys).size, 15);
   for (const [, key, , to, body] of nodes) {
     for (const target of (to || '').split(' ').filter(Boolean)) assert.ok(keys.includes(target), `${key} leads to ${target}`);
-    assert.match(body, /^<button class="journey-trigger" type="button" aria-expanded="false">/, key);
-    assert.match(body, /<div class="journey-detail" hidden><p><b>Starts when<\/b> [^<]+<\/p><(ol|ul)>(<li><b>[^<]+<\/b> [^<]+<\/li>){3,5}<\/\1><p>[^<]+<\/p>$/, key);
+    // a plain pill: dot, kind and name, nothing else
+    assert.match(body, /^<button class="journey-trigger" type="button" aria-expanded="false"><span class="journey-dot" aria-hidden="true"><\/span><span><small>[^<]+<\/small><b>[^<]+<\/b><\/span><\/button>/, key);
+    assert.match(body, /<div class="journey-detail" data-note="[^"]+" hidden><p><b>Starts when<\/b> [^<]+<\/p><(ol|ul)>(<li><b>[^<]+<\/b> [^<]+<\/li>){3,5}<\/\1><p>[^<]+<\/p>$/, key);
     assert.ok(!/[\u2013\u2014]/.test(body), `${key} has no dashes`);
   }
   // the subscription branch has its own flows, like the other two
@@ -491,6 +492,10 @@ test('journey details: one card, beside the step on hover and a bottom sheet on 
   const css = await read('styles.css');
   assert.match(css, /\.journey-pop\.is-sheet \{[^}]*position: fixed;[^}]*pointer-events: auto;/);
   assert.match(css, /\.journey-pop \{[^}]*pointer-events: none;/);
+  // quiet hover: a small card that only fades, and cards that do not lift
+  assert.match(css, /\.journey-pop \{[^}]*width: min\(290px,[^}]*transition: opacity 140ms ease;\s*\}/);
+  assert.ok(!/\.service-card:hover \{[^}]*transform/.test(css));
+  assert.ok(!css.includes('journey-more'));
   assert.match(css, /\.journey-trigger:focus-visible \{[^}]*outline: 2px solid var\(--pill\)/);
   for (const page of ['index.html', 'process.html']) {
     const html = await read(page);
