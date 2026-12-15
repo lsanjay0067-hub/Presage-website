@@ -1037,17 +1037,10 @@ main .section .button-primary,
   text-transform: uppercase;
 }
 
-.journey-hint [data-hint-tap] {
-  display: none;
-}
-
+/* Step details are a desktop hover on the process page only. */
 @media (hover: none), (max-width: 760px) {
-  .journey-hint [data-hint-hover] {
+  .journey-hint {
     display: none;
-  }
-
-  .journey-hint [data-hint-tap] {
-    display: inline;
   }
 }
 
@@ -1078,7 +1071,7 @@ main .section .button-primary,
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: default;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1149,11 +1142,13 @@ main .section .button-primary,
   box-shadow: 0 0 28px rgba(189, 247, 184, 0.16);
 }
 
-.journey-node:hover,
-.journey-node:focus-within,
-.journey-node.is-open {
-  border-color: rgba(189, 247, 184, 0.34);
-  opacity: 1;
+@media (hover: hover) and (min-width: 761px) {
+  [data-journey-details] .journey-node:hover,
+  [data-journey-details] .journey-node:focus-within,
+  [data-journey-details] .journey-node.is-open {
+    border-color: rgba(189, 247, 184, 0.34);
+    opacity: 1;
+  }
 }
 
 /* The details card. script.js builds one, fills it from the step's hidden

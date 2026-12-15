@@ -483,7 +483,7 @@ test('journey map: same generated map on home and process, every step a button w
   assert.equal(pkg.scripts.journey, 'python3 tools/journey.py');
 });
 
-test('journey details: one card, beside the step on hover and a bottom sheet on touch', async () => {
+test('journey details: a hover card on desktop, on the process page only', async () => {
   const js = await read('script.js');
   assert.match(js, /pop\.className = "journey-pop";/);
   assert.match(js, /window\.matchMedia\("\(hover: none\), \(max-width: 760px\)"\)/);
@@ -497,10 +497,13 @@ test('journey details: one card, beside the step on hover and a bottom sheet on 
   assert.ok(!/\.service-card:hover \{[^}]*transform/.test(css));
   assert.ok(!css.includes('journey-more'));
   assert.match(css, /\.journey-trigger:focus-visible \{[^}]*outline: 2px solid var\(--pill\)/);
-  for (const page of ['index.html', 'process.html']) {
-    const html = await read(page);
-    assert.match(html, /<p class="journey-hint"><span data-hint-hover>Hover a step<\/span><span data-hint-tap>Tap a step<\/span> to see what it sends and when\.<\/p>/, page);
-  }
+  // only the process page offers details, and only on a desktop
+  assert.match(js, /journey\.closest\("\[data-journey-details\]"\)\) && !sheet\.matches/);
+  const processPage = await read('process.html');
+  assert.ok(processPage.includes('id="journey" aria-labelledby="journey-title" data-journey-details>'));
+  assert.ok(processPage.includes('<p class="journey-hint">Hover a step to see what it sends and when.</p>'));
+  const homePage = await read('index.html');
+  assert.ok(!homePage.includes('data-journey-details') && !homePage.includes('journey-hint'));
 });
 
 test('home ends with booking, then reviews, then the blog', async () => {
