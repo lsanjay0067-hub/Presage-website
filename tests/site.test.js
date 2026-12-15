@@ -53,7 +53,7 @@ test('new pages: own title, description, canonical, breadcrumb and Markdown mirr
   assert.match(booking, /class="calendly-inline-widget"/);
 });
 
-test('footer closes with the oversized wordmark below the legal row', async () => {
+test('footer closes with the oversized wordmark below the copyright row', async () => {
   for (const page of PAGES) {
     const html = await read(page);
     const bottom = html.indexOf('class="footer-bottom"');
@@ -162,7 +162,7 @@ test('body: payback calculator before the offer, product subscribed branch, bigg
   const calc = html.indexOf('id="calculator"');
   const offer = html.indexOf('id="method"');
   assert.ok(html.indexOf('id="journey"') < calc && calc < offer && offer < html.indexOf('id="how-it-works"'));
-  assert.match(html, /<small>Branch<\/small><b>Product subscribed<\/b>/);
+  assert.match(html, /<small>Branch <i>subscribers<\/i><\/small><b>Product subscribed<\/b>/);
   assert.ok(!html.includes('<b>Subscribed</b>'));
   const css = await read('styles.css');
   assert.match(css, /main \.section \.button-primary,\s*\.strip-cta \.button-primary \{\s*min-height: 54px;\s*padding-inline: 48px;/);
@@ -446,4 +446,98 @@ test('home: a booking CTA closes the 60 days section and the payback calculator'
   }
   const css = await read('styles.css');
   assert.match(css, /\.days-cta,\s*\.calc-cta \{\s*margin-top/);
+});
+
+// ---- journey map, services grid, page order and footer ----
+
+const journeyBlock = (html) => html.match(/<div class="journey" data-journey>[\s\S]*?<\/ol>\s*<\/div>/)[0];
+
+test('journey map: same generated map on home and process, every step a button with its email sequence', async () => {
+  const home = await read('index.html');
+  const process = await read('process.html');
+  assert.equal(journeyBlock(home), journeyBlock(process), 'run npm run journey');
+  const map = journeyBlock(home);
+  const nodes = [...map.matchAll(/<li class="journey-node[^"]*" data-node="([^"]+)"( data-to="([^"]+)")?[^>]*>([\s\S]*?)<\/div><\/li>/g)];
+  assert.equal(nodes.length, 15);
+  const keys = nodes.map((n) => n[1]);
+  assert.equal(new Set(keys).size, 15);
+  for (const [, key, , to, body] of nodes) {
+    for (const target of (to || '').split(' ').filter(Boolean)) assert.ok(keys.includes(target), `${key} leads to ${target}`);
+    assert.match(body, /^<button class="journey-trigger" type="button" aria-expanded="false">/, key);
+    assert.match(body, /<div class="journey-detail" hidden><p><b>Starts when<\/b> [^<]+<\/p><(ol|ul)>(<li><b>[^<]+<\/b> [^<]+<\/li>){3,5}<\/\1><p>[^<]+<\/p>$/, key);
+    assert.ok(!/[\u2013\u2014]/.test(body), `${key} has no dashes`);
+  }
+  // the subscription branch has its own flows, like the other two
+  for (const label of ['Subscriber welcome', 'Renewal and payment recovery', 'Skip, pause and cancel save', 'Welcome nurture', 'Post-purchase', 'Win-back', 'Campaigns']) assert.ok(map.includes(`<b>${label}</b>`), label);
+  // the process page opens with the map
+  assert.ok(process.indexOf('id="journey"') > 0 && process.indexOf('id="journey"') < process.indexOf('id="first-60-days"'));
+  // and its text twin carries the same steps
+  const md = await read('process.md');
+  const full = await read('llms-full.txt');
+  for (const text of [md, full]) {
+    assert.ok(text.indexOf('## It starts with the architecture.') < text.indexOf('## Your first 60 days\n'));
+    assert.equal(text.match(/^### .+ \((entry|branch|flow|2 flows|destination), .+\)$/gm).length, 15);
+  }
+  const pkg = JSON.parse(await read('package.json'));
+  assert.equal(pkg.scripts.journey, 'python3 tools/journey.py');
+});
+
+test('journey details: one card, beside the step on hover and a bottom sheet on touch', async () => {
+  const js = await read('script.js');
+  assert.match(js, /pop\.className = "journey-pop";/);
+  assert.match(js, /window\.matchMedia\("\(hover: none\), \(max-width: 760px\)"\)/);
+  assert.match(js, /event\.key === "Escape"\) closeDetail\(\)/);
+  assert.match(js, /setAttribute\("aria-expanded", "true"\)/);
+  const css = await read('styles.css');
+  assert.match(css, /\.journey-pop\.is-sheet \{[^}]*position: fixed;[^}]*pointer-events: auto;/);
+  assert.match(css, /\.journey-pop \{[^}]*pointer-events: none;/);
+  assert.match(css, /\.journey-trigger:focus-visible \{[^}]*outline: 2px solid var\(--pill\)/);
+  for (const page of ['index.html', 'process.html']) {
+    const html = await read(page);
+    assert.match(html, /<p class="journey-hint"><span data-hint-hover>Hover a step<\/span><span data-hint-tap>Tap a step<\/span> to see what it sends and when\.<\/p>/, page);
+  }
+});
+
+test('home ends with booking, then reviews, then the blog', async () => {
+  const html = await read('index.html');
+  const at = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(at('faqs') > 0 && at('faqs') < at('booking') && at('booking') < at('results') && at('results') < at('blog') && at('blog') < html.indexOf('</main>'));
+});
+
+test('services: nine blocks, three by three, at the top of the page', async () => {
+  const html = await read('services.html');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const cards = [...main.matchAll(/<article class="service-card reveal">\s*<span class="service-num" aria-hidden="true">(\d\d)<\/span>\s*<h3>([^<]+)<\/h3>\s*<p>[\s\S]+?<\/p>\s*<\/article>/g)];
+  assert.deepEqual(cards.map((c) => c[1]), ['01', '02', '03', '04', '05', '06', '07', '08', '09']);
+  assert.deepEqual(cards.map((c) => c[2]), [
+    'Retention strategy and margin protection', 'Subscription strategy and funnel', 'Customer flow architecture and automation',
+    'Monthly on-brand campaigns', 'Strategy, design and Klaviyo build', 'Email and retention audits',
+    'Segmentation and deliverability', 'Reporting and updates', 'SMS alongside email',
+  ]);
+  // first section after the intro, and the old journey list is gone
+  assert.ok(main.indexOf('</header>') < main.indexOf('services-section') && main.indexOf('services-section') < main.indexOf('id="how-title"'));
+  assert.equal(main.match(/<section /g).length, 4);
+  assert.ok(!html.includes('The customer journey we build') && !html.includes('pill-list'));
+  const css = await read('styles.css');
+  assert.match(css, /\.service-grid \{\s*display: grid;\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+  // structured data and the text twin list the same nine
+  const md = await read('services.md');
+  for (const [, , title] of cards) {
+    assert.ok(html.includes(`"itemOffered": {"@type": "Service", "name": "${title}"}`), title);
+    assert.ok(md.includes(`### ${title}\n`), title);
+  }
+  assert.ok(!md.includes('The customer journey we build'));
+});
+
+test('footer: four separated link groups, Security & data protection, same on every page', async () => {
+  const footerOf = (html) => html.slice(html.indexOf('<footer class="site-footer">'), html.indexOf('</footer>')).replace(/<a class="footer-wordmark"[\s\S]*?<\/a>/, '').replaceAll('./Assets/', '/Assets/');
+  const first = footerOf(await read('index.html'));
+  assert.deepEqual([...first.matchAll(/<p class="footer-label"[^>]*>([^<]+)<\/p>/g)].map((m) => m[1]), ['Studio', 'Explore', 'Trust', 'Connect']);
+  assert.ok(first.includes('<a href="/security">Security &amp; data protection</a>'));
+  assert.ok(!first.includes('>Security</a>'));
+  assert.ok(first.indexOf('class="footer-top"') < first.indexOf('class="footer-bottom"'));
+  for (const page of PAGES) assert.equal(footerOf(await read(page)), first, page);
+  const css = await read('styles.css');
+  assert.match(css, /\.footer-col \{[^}]*border-left: 1px solid/);
+  assert.match(css, /\.footer-inner \{\s*width: var\(--wide\);/);
 });

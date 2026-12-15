@@ -994,6 +994,134 @@ if (journey) {
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", draw);
   draw();
+
+  // ---- step details ----
+  // Every step carries a hidden .journey-detail (what starts it, the emails
+  // in order, what ends it). One card shows it: beside the step on hover or
+  // keyboard focus, and as a sheet at the bottom of the screen on touch.
+  const pop = document.createElement("div");
+  pop.className = "journey-pop";
+  pop.setAttribute("role", "region");
+  pop.setAttribute("aria-live", "polite");
+  pop.setAttribute("aria-label", "Step details");
+  pop.hidden = true;
+  document.body.append(pop);
+  const sheet = window.matchMedia("(hover: none), (max-width: 760px)");
+  let openNode = null;
+  let closeTimer = 0;
+
+  const place = () => {
+    if (!openNode) return;
+    pop.classList.toggle("is-sheet", sheet.matches);
+    if (sheet.matches) {
+      pop.style.left = "";
+      pop.style.top = "";
+      pop.style.width = "";
+      return;
+    }
+    const box = openNode.getBoundingClientRect();
+    const gap = 14;
+    const edge = 16;
+    pop.style.width = "";
+    let w = pop.offsetWidth;
+    // Beside the step: to its right when there is room, else to its left.
+    // On a tighter window the card narrows a little before it gives up.
+    const roomRight = window.innerWidth - edge - (box.right + gap);
+    const roomLeft = box.left - gap - edge;
+    const room = Math.max(roomRight, roomLeft);
+    const beside = room >= Math.min(w, 280);
+    if (beside && room < w) {
+      w = Math.floor(room);
+      pop.style.width = `${w}px`;
+    }
+    const h = pop.offsetHeight;
+    const header = document.querySelector("[data-header]");
+    const minTop = (header ? header.getBoundingClientRect().bottom : 0) + 12;
+    let left;
+    let top;
+    if (beside) {
+      left = roomRight >= w ? box.right + gap : box.left - gap - w;
+      // Level with the step, clear of the fixed header and inside the window.
+      top = Math.max(minTop, Math.min(box.top + box.height / 2 - h / 2, window.innerHeight - h - 12));
+    } else {
+      // No room on either side: centred under the step, or above it when the
+      // window ends first. It never sits on top of its own step.
+      left = Math.min(Math.max(edge, box.left + box.width / 2 - w / 2), window.innerWidth - edge - w);
+      top = box.bottom + gap;
+      if (top + h > window.innerHeight - 12 && box.top - gap - h >= minTop) top = box.top - gap - h;
+    }
+    pop.style.left = `${Math.round(left + window.scrollX)}px`;
+    pop.style.top = `${Math.round(top + window.scrollY)}px`;
+  };
+
+  const closeDetail = () => {
+    clearTimeout(closeTimer);
+    if (!openNode) return;
+    openNode.classList.remove("is-open");
+    openNode.querySelector(".journey-trigger").setAttribute("aria-expanded", "false");
+    openNode = null;
+    pop.classList.remove("is-open");
+    pop.hidden = true;
+  };
+
+  const openDetail = (node) => {
+    clearTimeout(closeTimer);
+    if (openNode === node) return;
+    closeDetail();
+    const trigger = node.querySelector(".journey-trigger");
+    const detail = node.querySelector(".journey-detail");
+    if (!detail) return;
+    openNode = node;
+    pop.innerHTML = `<button class="journey-pop-close" type="button" aria-label="Close details"></button>`
+      + `<p class="journey-pop-kicker">${trigger.querySelector("small").innerHTML}</p>`
+      + `<h3>${trigger.querySelector("b").innerHTML}</h3>${detail.innerHTML}`;
+    pop.hidden = false;
+    pop.scrollTop = 0;
+    node.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    place();
+    // Next frame, so the card fades in from its resting place.
+    requestAnimationFrame(() => { if (openNode === node) pop.classList.add("is-open"); });
+  };
+
+  Object.values(nodes).forEach((node) => {
+    const trigger = node.querySelector(".journey-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !sheet.matches) openDetail(node);
+    });
+    trigger.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || sheet.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => { if (document.activeElement !== trigger) closeDetail(); }, 140);
+    });
+    trigger.addEventListener("focus", () => { if (!sheet.matches && trigger.matches(":focus-visible")) openDetail(node); });
+    trigger.addEventListener("blur", () => { if (!sheet.matches && openNode === node) closeDetail(); });
+    trigger.addEventListener("click", () => {
+      // A tap opens the sheet and a second tap closes it; a click with a
+      // mouse just keeps the card open.
+      if (sheet.matches && openNode === node) closeDetail();
+      else openDetail(node);
+    });
+  });
+
+  pop.addEventListener("click", (event) => {
+    if (event.target.closest(".journey-pop-close")) closeDetail();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (openNode && !pop.contains(event.target) && !event.target.closest(".journey-trigger")) closeDetail();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDetail();
+  });
+  // Only a change in width closes it: phones fire resize whenever the
+  // browser bar slides away during a scroll.
+  let popWidth = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === popWidth) return;
+    popWidth = window.innerWidth;
+    closeDetail();
+  });
 }
 
 // ---------- retention calculator ----------
