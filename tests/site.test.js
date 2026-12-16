@@ -331,7 +331,7 @@ test('homepage defers the carousel and loads only the hero columns it shows', as
   assert.match(js, /requestIdleCallback/);
 });
 
-test('Calendly shows by itself on desktop; phones never load it from scrolling', async () => {
+test('Calendly shows by itself, with no pop-up or button in front; phones do not load it from scrolling past', async () => {
   for (const page of ['index.html', 'work-with-us.html']) {
     const html = await read(page);
     assert.ok(!html.includes('data-calendar-gate'), page);
@@ -346,7 +346,18 @@ test('Calendly shows by itself on desktop; phones never load it from scrolling',
   assert.match(js, /calendarWatch\.observe\(inlineCalendly\)/);
   assert.match(js, /rootMargin: "400px 0px"/);
   assert.match(js, /const touchScreen = window\.matchMedia\("\(hover: none\), \(max-width: 900px\)"\)\.matches;/);
-  assert.match(js, /inlineCalendly\.replaceWith\(gate\)/);
+  // phones: no gate to tap; it loads after the calendar has stayed on screen
+  assert.match(js, /calendarStay\.observe\(inlineCalendly\)/);
+  assert.match(js, /\}, 900\);\s*\}, \{ threshold: 0\.35 \}\);/);
+  // nothing opens in front of the calendar: booking buttons are plain links
+  const css = await read('styles.css');
+  for (const text of [js, css, await read('index.html')]) {
+    assert.ok(!/booking-modal|data-booking-modal|calendar-gate|has-modal|Connected with Sanjay/.test(text));
+  }
+  for (const page of PAGES) {
+    const html = await read(page);
+    for (const [, href] of html.matchAll(/<a class="[^"]*js-cta[^"]*" href="([^"]+)"/g)) assert.equal(href, '/work-with-us', page);
+  }
   assert.ok(!/addEventListener\("touchstart", warm/.test(js), 'no touch-triggered calendar');
 });
 
