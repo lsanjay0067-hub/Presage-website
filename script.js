@@ -2,9 +2,8 @@ const CALENDLY_URL = "https://calendly.com/sanjay-presageretention/30min?hide_ev
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Booking CTAs link to /work-with-us everywhere (what search engines and
-// no-JS visitors follow). On the homepage script.js opens the booking modal
-// instead; see the .js-cta click handler further down.
+// Booking CTAs are plain links to /work-with-us on every page: the calendar
+// is on that page, with nothing opening in front of it.
 
 document.querySelectorAll("[data-year]").forEach((year) => {
   year.textContent = new Date().getFullYear();
@@ -49,7 +48,7 @@ if (header && hero) {
 // one <canvas> rather than as a dozen full-density composited layers. The
 // backing store is capped at the stitched images' own resolution, so it costs
 // a few MB regardless of screen density. It only paints while the hero is on
-// screen, the tab is visible and no modal is open.
+// screen and the tab is visible.
 const wall = document.querySelector("[data-wall]");
 let heroIdle = false;
 let wallKick = () => {};
@@ -278,7 +277,7 @@ if (wall && wall.getContext) {
     ctx.fillRect(0, 0, wall.width, wall.height);
   };
 
-  const running = () => !prefersReducedMotion && !heroIdle && !document.hidden && !document.body.classList.contains("has-modal");
+  const running = () => !prefersReducedMotion && !heroIdle && !document.hidden;
   const frame = (now) => {
     raf = 0;
     if (!running()) { last = 0; return; }
@@ -589,15 +588,10 @@ if (caseCards.length && window.matchMedia("(hover: none)").matches && "Intersect
   caseCards.forEach((card) => caseWatch.observe(card));
 }
 
-const bookingModal = document.querySelector("[data-booking-modal]");
-const calendlyParent = bookingModal?.querySelector("[data-calendly-parent]");
-let calendlyMounted = false;
-
-// ---------- Calendly: loaded only when someone chooses to book ----------
-// Calendly's calendar is about 3.3MB and takes 20+ seconds on a phone, so it
-// is never fetched by scrolling or by a touch. It loads when someone taps a
-// booking button or "Show available times", or, on desktop, hovers a button
-// with a mouse (fast connections can afford a head start).
+// ---------- Calendly: loaded on demand, never with the page ----------
+// Calendly's calendar is about 3.3MB and takes many seconds on a phone, so
+// it is not part of the first load. Booking buttons are plain links to the
+// booking page; nothing opens in front of the calendar.
 let calendlyLoading = null;
 function loadCalendly() {
   if (window.Calendly) return Promise.resolve();
@@ -625,11 +619,11 @@ function calendarError(parent) {
   parent.innerHTML = `<p class="calendar-error">The calendar could not load. <a href="${CALENDLY_PAGE}" target="_blank" rel="noopener">Open the booking page</a>.</p>`;
 }
 
-// The booking section's calendar shows by itself on desktop, once the visitor
-// scrolls to within about 400px of it. Calendly is about 9MB unpacked and
-// takes many seconds on a phone, so on touch screens it never loads from
-// scrolling: the homepage shows a "Show available times" button instead, and
-// the booking page (marked data-calendar-auto, where booking is the whole
+// The booking section's calendar shows by itself, with nothing to tap first.
+// Desktop: once the visitor scrolls to within about 400px of it. Touch
+// screens: Calendly is about 9MB unpacked, so scrolling past must not load
+// it; it loads once the calendar's place has stayed on screen for a moment.
+// The booking page (marked data-calendar-auto, where booking is the whole
 // point) loads it once the page itself has finished loading.
 const inlineCalendly = document.querySelector(".calendly-inline-widget");
 let inlineMounted = false;
@@ -650,20 +644,20 @@ function mountInlineCalendly() {
 }
 const touchScreen = window.matchMedia("(hover: none), (max-width: 900px)").matches;
 if (inlineCalendly && touchScreen && !inlineCalendly.hasAttribute("data-calendar-auto")) {
-  const gate = document.createElement("div");
-  gate.className = "calendar-gate";
-  gate.innerHTML = `<p class="calendar-gate-title">Pick a time that suits you</p><p>A 30 minute call with Sanjay. Tap to see the calendar.</p><button class="button button-primary" type="button">Show available times</button><a class="calendar-gate-link" href="${CALENDLY_PAGE}" target="_blank" rel="noopener">or open the booking page</a>`;
-  // The widget leaves the page until it is asked for: Calendly's script
-  // fills every .calendly-inline-widget it finds, which would otherwise
-  // load this one too when a booking button opens the pop-up.
-  const holder = inlineCalendly.parentElement;
-  holder.classList.add("is-gated");
-  inlineCalendly.replaceWith(gate);
-  gate.querySelector("button").addEventListener("click", () => {
-    holder.classList.remove("is-gated");
-    gate.replaceWith(inlineCalendly);
+  if ("IntersectionObserver" in window) {
+    let dwell = 0;
+    const calendarStay = new IntersectionObserver((entries) => {
+      clearTimeout(dwell);
+      if (!entries[entries.length - 1].isIntersecting) return;
+      dwell = setTimeout(() => {
+        calendarStay.disconnect();
+        mountInlineCalendly();
+      }, 900);
+    }, { threshold: 0.35 });
+    calendarStay.observe(inlineCalendly);
+  } else {
     mountInlineCalendly();
-  });
+  }
 } else if (inlineCalendly && touchScreen) {
   if (document.readyState === "complete") setTimeout(mountInlineCalendly, 600);
   else window.addEventListener("load", () => setTimeout(mountInlineCalendly, 600), { once: true });
@@ -679,95 +673,6 @@ if (inlineCalendly && touchScreen && !inlineCalendly.hasAttribute("data-calendar
     mountInlineCalendly();
   }
 }
-
-let bookingClosing = false;
-
-// ---------- booking modal: 60-second countdown, restarts on each open ----------
-const bookingTimerEl = bookingModal?.querySelector("[data-booking-timer]");
-const bookingAvatarEl = bookingModal?.querySelector(".booking-modal-avatar");
-let bookingTimerId = null;
-function renderBookingTimer(seconds) {
-  if (bookingTimerEl) bookingTimerEl.textContent = `0:${String(seconds).padStart(2, "0")}`;
-}
-function stopBookingTimer() {
-  clearInterval(bookingTimerId);
-  bookingTimerId = null;
-}
-function startBookingTimer() {
-  if (!bookingTimerEl) return;
-  stopBookingTimer();
-  const endsAt = Date.now() + 60000;
-  renderBookingTimer(60);
-  bookingAvatarEl?.classList.remove("is-off");
-  bookingTimerId = setInterval(() => {
-    const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-    renderBookingTimer(left);
-    if (left === 0) {
-      stopBookingTimer();
-      bookingAvatarEl?.classList.add("is-off");
-    }
-  }, 250);
-}
-
-// Opens the booking modal at once; the calendar inside it loads in the
-// background (a "Loading calendar" note shows until it arrives).
-function openBooking() {
-  if (!bookingModal || !calendlyParent) return false;
-  if (!calendlyMounted) {
-    calendlyMounted = true;
-    loadCalendly()
-      .then(() => window.Calendly.initInlineWidget({ url: CALENDLY_URL, parentElement: calendlyParent }))
-      .catch(() => {
-        calendlyMounted = false;
-        calendarError(calendlyParent);
-      });
-  }
-  bookingClosing = false;
-  bookingModal.classList.remove("is-closing");
-  bookingModal.hidden = false;
-  document.body.classList.add("has-modal");
-  startBookingTimer();
-  bookingModal.querySelector(".booking-modal-close")?.focus();
-  return true;
-}
-
-function closeBooking() {
-  if (!bookingModal || bookingModal.hidden || bookingClosing) return;
-  bookingClosing = true;
-  stopBookingTimer();
-  bookingModal.classList.add("is-closing");
-  const dialog = bookingModal.querySelector(".booking-modal-dialog");
-  let settled = false;
-  const finish = () => {
-    if (settled) return;
-    settled = true;
-    dialog?.removeEventListener("animationend", finish);
-    bookingModal.classList.remove("is-closing");
-    bookingModal.hidden = true;
-    document.body.classList.remove("has-modal");
-    wallKick();
-    bookingClosing = false;
-  };
-  dialog?.addEventListener("animationend", finish);
-  setTimeout(finish, 260); // safety net if the animation never reports back
-}
-
-document.querySelectorAll(".js-cta").forEach((trigger) => {
-  if (!bookingModal) return;
-  // Desktop only: a mouse hovering a booking button gets the calendar a head
-  // start. Touches never trigger it, so phones only download it on a tap.
-  trigger.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") loadCalendly().catch(() => {});
-  }, { once: true });
-  trigger.addEventListener("click", (event) => {
-    if (openBooking()) event.preventDefault();
-  });
-});
-
-bookingModal?.querySelectorAll("[data-booking-close]").forEach((el) => el.addEventListener("click", closeBooking));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeBooking();
-});
 
 // ---------- horizontal email strip: images load after the hero ----------
 // The carousel sits right under the hero, so the browser would otherwise
