@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SS;src:url(ss.ttf);font-weight:200 700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#s{position:absolute;inset:0;font-family:SS;overflow:hidden}
+#band{position:absolute;left:0;top:790px;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.14) 50%,rgba(0,0,0,0))}
+svg{position:absolute;left:0;top:0}
+#lim,#cim{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:0;isolation:isolate}
+#card{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,1px 100%,1px calc(100% - 1px),0 calc(100% - 1px))}
+.im{position:absolute;left:0;top:0;overflow:hidden;box-sizing:border-box;display:none;background:#fff}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.im{background:#fff}
+.pol{position:absolute;left:0;top:0;width:380px;height:446px;box-sizing:border-box;background:#FCFCFA;border:2px solid #DFE3DC;border-radius:8px;display:none}
+.pol img{position:absolute;left:20px;top:20px;width:336px;height:336px;object-fit:cover}
+.pol div{position:absolute;left:0;right:0;top:370px;text-align:center;font-size:33px;font-weight:500;letter-spacing:-.8px;color:#0B0F0C}
+#pgv{position:absolute;left:0;top:0;width:920px;height:640px;overflow:hidden;box-sizing:border-box;border:2px solid #DFE3DC;border-radius:22px;background:#fff;display:none}
+#pgh{position:absolute;left:0;top:0;right:0;height:78px;border-bottom:2px solid #EEF0EC;background:#fff;z-index:2;font-size:32px;color:#0B0F0C;line-height:78px}
+#pgh b{position:absolute;left:24px;top:15px;width:48px;height:48px;border-radius:24px;background:#BDF7B9;color:#1F4A30;text-align:center;line-height:48px;font-weight:500;font-size:28px}
+#pgh span{position:absolute;left:88px;font-weight:500}#pgh em{position:absolute;right:26px;font-style:normal;color:#8A928C;font-size:26px}
+#pg{position:absolute;left:0;top:78px;width:916px;box-sizing:border-box;transform-origin:0 0;font-family:"Liberation Sans",Arial,sans-serif;font-size:27px;line-height:40px;color:#222;padding:24px 28px 60px}
+#pg .ln{white-space:nowrap;height:40px}
+#pg .gap{height:20px}
+#pg b{font-weight:700}
+#pg .hd{font-weight:700;text-decoration:underline}
+#pg s{text-decoration:inherit;background:linear-gradient(#BDF7B9,#BDF7B9) no-repeat;background-size:0% 100%}
+#pg i{font-style:normal;text-decoration:underline wavy rgba(229,72,77,0);text-decoration-thickness:3px;text-underline-offset:6px}
+#cap{position:absolute;left:0;top:0;width:1080px;text-align:center;font-weight:500;font-size:68px;letter-spacing:-1.6px;line-height:1;white-space:nowrap}
+</style></head><body><div id="s"><div id="band"></div><svg id="lv0" width="1080" height="1920"></svg><div id="lim"></div><svg id="lv1" width="1080" height="1920"></svg>
+<div id="card"><svg id="cv0" width="1080" height="1920"></svg><div id="cim"><div id="pgv"><div id="pgh"><b>G</b><span>Graza</span><em>to me</em></div><div id="pg"></div></div></div><svg id="cv1" width="1080" height="1920"></svg></div><div id="cap"></div></div>
+<script src="data.js"></script><script src="email_lines.js"></script><script>
+const MINT='#BDF7B9',MINT2='#74C686',INK='#0B0F0C',G1='#1F4A30',G2='#2F6B45',GREY='#6B746E',LINE='#DFE3DC',SOFT='#F1F4EF',RED='#E5484D',CY=1000;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), p=(t,a,d)=>cl((t-a)/d), eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, L=(a,b,x)=>a+(b-a)*x, F=(x,n=1)=>(+x).toFixed(n);
+const back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, pop=(t,a,d=.3)=>t<a?0:back(p(t,a,d));
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const mc=document.createElement('canvas').getContext('2d');
+const tw=(s,fs,wt=500,ls=-1)=>{mc.font=`${wt} ${fs}px SS`;return mc.measureText(s).width+ls*s.length};
+const w=(s,word,n=0)=>{const c=WT[s].filter(x=>x[0].startsWith(word));return c.length>n?c[n][1]:SC[s][0]}, T0=s=>SC[s][0], T1=s=>SC[s][1];
+const tx=(x,y,s,o={})=>`<text x="${F(x)}" y="${F(y)}" text-anchor="${o.a||'start'}" font-family="SS" font-weight="${o.w||500}" font-size="${o.fs||40}" letter-spacing="${o.ls??-1}" fill="${o.c||INK}" opacity="${F(o.op??1,3)}">${esc(s)}</text>`;
+const rr=(x,y,wd,h,r,a='')=>`<rect x="${F(x)}" y="${F(y)}" width="${F(Math.max(0,wd))}" height="${F(Math.max(0,h))}" rx="${r}" ${a}/>`;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+function tr(t,a,b,o={}){ if(t<a-1e-9||t>=b) return null; const din=o.din||.26,dout=o.dout||.16; let y=(o.dy??240)*(1-eo(p(t,a,din))), op=p(t,a,.1); if(b<1e8&&!o.hold){ const q=p(t,b-dout,dout); y-=(o.uy??150)*ei(q); op*=1-p(t,b-.09,.09)} return {y,o:op} }
+const G=(a,inner)=>a?`<g transform="translate(0,${F(a.y)})" opacity="${F(a.o,3)}">${inner}</g>`:'';
+const PG=(x,y,s,inner,o={})=>`<g transform="translate(${F(x)},${F(y)}) rotate(${F(o.r||0,2)}) scale(${F(s,4)})" opacity="${F(o.o??1,3)}">${inner}</g>`;
+function pill(x,y,str,o={}){ const fs=o.fs||50,padx=o.px??fs*.6,ic=o.icon?fs*1.15:0,wd=tw(str,fs,o.w||500,o.ls??-1)+2*padx+ic,h=o.h||fs*1.85,sk=o.stroke===undefined?LINE:o.stroke;
+  return `<g transform="translate(${F(x)},${F(y)}) rotate(${F(o.r||0,2)}) scale(${F(o.s??1,4)})" opacity="${F(o.o??1,3)}">${rr(-wd/2,-h/2,wd,h,h/2,`fill="${o.fill||'#fff'}" ${sk?`stroke="${sk}" stroke-width="2.5"`:''}`)}${o.icon?`<g transform="translate(${F(-wd/2+padx+fs*.38)},0) scale(${F(fs/50,3)})">${o.icon}</g>`:''}<text x="${F(ic/2)}" y="${F(fs*.345)}" text-anchor="middle" font-family="SS" font-weight="${o.w||500}" font-size="${fs}" letter-spacing="${o.ls??-1}" fill="${o.c||INK}">${esc(str)}</text>${o.strike?`<path d="M${F(-wd/2+padx*.5)} 3 H${F(-wd/2+padx*.5+(wd-padx)*o.strike)}" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>`:''}</g>` }
+pill.w=(str,o={})=>{const fs=o.fs||50;return tw(str,fs,o.w||500,o.ls??-1)+2*(o.px??fs*.6)+(o.icon?fs*1.15:0)};
+function env(cx,cy,wd,open=0,o={}){ const h=wd*.64,sw=o.sw||Math.max(2.5,wd*.022),x=-wd/2,y=-h/2,tip=L(h*.5,-h*.5,open);
+  return `<g transform="translate(${F(cx)},${F(cy)}) rotate(${F(o.r||0,2)}) scale(${F(o.s??1,4)})" opacity="${F(o.o??1,3)}">${rr(x,y,wd,h,wd*.06,`fill="${o.fill||MINT}" stroke="${G1}" stroke-width="${sw}"`)}<path d="M${x+sw} ${y+h-sw} L${-wd*.13} ${y+h*.52} M${-x-sw} ${y+h-sw} L${wd*.13} ${y+h*.52}" stroke="${G1}" stroke-width="${sw}" fill="none" stroke-linecap="round"/><path d="M${x+sw*.5} ${y+sw*.5} L0 ${F(y+tip)} L${-x-sw*.5} ${y+sw*.5}${open>.5?'Z':''}" fill="${open>.5?MINT2:(o.fill||MINT)}" stroke="${G1}" stroke-width="${sw}" stroke-linejoin="round"/></g>` }
+const ICO={ env:`<g transform="translate(0,1)">${rr(-19,-13,38,26,4,`fill="none" stroke="${G1}" stroke-width="4"`)}<path d="M-17 -10 L0 4 L17 -10" fill="none" stroke="${G1}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>`,
+  chat:`<path d="M-19 -15 H19 a5 5 0 0 1 5 5 V8 a5 5 0 0 1 -5 5 H-4 L-14 22 V13 H-19 a5 5 0 0 1 -5 -5 V-10 a5 5 0 0 1 5 -5Z" fill="none" stroke="${G1}" stroke-width="4" stroke-linejoin="round"/>`,
+  check:`<circle r="22" fill="${G1}"/><path d="M-10 1 L-3 8 L11 -8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  heart:`<circle r="24" fill="${G1}"/><path d="M0 12 C-20 -2 -12 -15 0 -6 C12 -15 20 -2 0 12Z" fill="${MINT}"/>`,
+  person:(r,fill=MINT,c=G1)=>`<circle r="${r}" fill="${fill}"/><circle cy="${-r*.2}" r="${r*.3}" fill="${c}"/><path d="M${-r*.56} ${r*.66} a${r*.56} ${r*.5} 0 0 1 ${r*1.12} 0Z" fill="${c}"/>` };
+// ---------- time map
+const WIN=[[w('h2','holiday')-.14,T0('h3')],[T0('e1')-.12,T0('m1')],[CUT.m1-.12,PT.m6[1]],[w('m6','for')-.12,T0('m8')],[w('c1','go')-.1,1e9]], END=DUR;
+const CUES=[]; const cue=(t,n,g=1)=>CUES.push([+t.toFixed(3),n,g]);
+function cardY(t){ for(const [a,b] of WIN){ if(t>=a&&t<b) return 1920*(1-eo(p(t,a,.24))); if(t>=b&&t<b+.2) return -1920*Math.pow(p(t,b,.2),2.2) } return null }
+WIN.forEach(([a,b],i)=>{cue(a-.02,'whoosh',.75); if(b<1e8)cue(b-.02,'whoosh2',.55)});
+// ---------- DOM registries
+const IM={},PL={};
+function mk(id,src,par='cim'){const d=document.createElement('div');d.className='im';const i=document.createElement('img');i.src='img/'+src;d.appendChild(i);$(par).insertBefore(d,par=='cim'?$('pgv'):null);IM[id]={d,i,u:0};return i}
+function im(id,x,y,wd,h,o={}){const e=IM[id];if((o.o??1)<=0.004||(o.s??1)<=0.004)return;e.u=1;const s=e.d.style;s.display='block';s.width=wd+'px';s.height=h+'px';s.transform=`translate(${F(x-wd/2,2)}px,${F(y-h/2,2)}px) rotate(${F(o.r||0,2)}deg) scale(${F(o.s??1,4)})`;s.opacity=F(o.o??1,3);s.borderRadius=(o.rad??18)+'px';s.border=o.bd===0?'none':`2px solid ${LINE}`;s.zIndex=o.z||1;e.i.style.objectPosition=o.pos||'50% 0%';e.i.style.filter=o.f||'none';s.background=o.bg||'#fff'}
+function mkpol(id,src,label){const d=document.createElement('div');d.className='pol';d.innerHTML=`<img src="img/${src}"><div>${label}</div>`;$('cim').insertBefore(d,$('pgv'));PL[id]={d,u:0}}
+function pol(id,x,y,o={}){const e=PL[id];if((o.o??1)<=0.004)return;e.u=1;const s=e.d.style;s.display='block';s.transform=`translate(${F(x-190,2)}px,${F(y-223,2)}px) rotate(${F(o.r||0,2)}deg) scale(${F(1.1*(o.s??1),4)})`;s.opacity=F(o.o??1,3);s.zIndex=o.z||1}
+const ET=['et0.jpg','et1.jpg','et2.jpg','et3.jpg','et4.jpg','et5.jpg','et6.jpg','et7.jpg'],EF=ET.map(x=>x.replace('et','ef'));
+mk('l_duo','p_duo.jpg','lim');
+mkpol('p1','p_gift.jpg','Gift sets');mkpol('p2','p_sizzle.jpg','Compressed bottles');mkpol('p3','p_logo.jpg','Flaking logo');mkpol('p4','p_box.jpg','Long processing times');
+['st2','st6','st7'].forEach((k,i)=>mk(k,EF[[4,0,5][i]]));
+['mb0','mb2','mb5','mb6'].forEach((k,i)=>mk(k,EF[[1,3,6,7][i]]));
+mk('vA','voiceA.jpg');mk('vB','voiceB.jpg');mk('vC','voiceC.jpg');
+for(let i=0;i<8;i++)mk('g'+i,ET[i]);
+for(let i=0;i<7;i++)mk('cv'+i,EF[[0,5,2,6,1,7,3][i]]);
+mk('pres','presage_logo_wordmark.png');
+// email page
+const pg=$('pg'); pg.innerHTML=EMAIL.map(l=>l===''?'<div class="gap"></div>':l[0]=='#'?`<div class="ln hd">${l.slice(1)}</div>`:`<div class="ln">${l}</div>`).join('');
+const POS={}; let PGH=0;
+function measure(){ const r0=pg.getBoundingClientRect(); pg.querySelectorAll('[id]').forEach(e=>{const r=e.getBoundingClientRect();POS[e.id]={x:r.left-r0.left,y:r.top-r0.top,w:r.width,h:r.height,cx:r.left-r0.left+r.width/2,cy:r.top-r0.top+r.height/2}}); PGH=r0.height }
+const PV={x:80,y:250,w:920,h:640,cx:458,cy:281};
+function pageDraw(t,a,b,kfs,hl,ty){ const e=tr(t,a,b,{dy:1500,din:.34,uy:1500,dout:.22}); if(!e){return} const v=$('pgv').style; v.display='block'; v.transform=`translate(${PV.x}px,${F(PV.y+e.y,2)}px)`; v.opacity=1; $('pgv')._u=1;
+  let c={x:458,y:281,z:1}; for(const k of kfs){ if(t<k.at)break; const s=eio(p(t,k.at,k.d)); c={x:L(c.x,k.x??458,s),y:L(c.y,k.y,s),z:L(c.z,k.z??1,s)} }
+  const yy=Math.max(PV.cy/c.z,Math.min(PGH-PV.cy/c.z,c.y)); pg.style.transform=`translate(${F(PV.cx-c.z*c.x,2)}px,${F(PV.cy-c.z*yy,2)}px) scale(${F(c.z,4)})`;
+  for(const id in hl) $(id).style.backgroundSize=`${F(100*eo(p(t,hl[id],.3)),1)}% 100%`;
+  for(const id in ty) $(id).style.textDecorationColor=`rgba(229,72,77,${F(p(t,ty[id],.1),2)})` }
+const vbars=(n,t,ph,amp,pit)=>{let o='';for(let i=0;i<n;i++){const h=10+amp*Math.abs(Math.sin(i*1.31+ph+t*8.5))*(.45+.55*Math.abs(Math.sin(i*.37+ph+t*2.1)));o+=rr((i-(n-1)/2)*pit-4,-h/2,8,h,4,`fill="${G1}"`)}return o};
+// ---------- face overlays (lower third)
+function faceLayer(t){ let a='',b='';
+  { const s=w('h1','this')-.06,e=T0('h2'); if(t>=s&&t<e){ const k=eo(p(t,s,.32)),y=1310+560*(1-k); a+=rr(90,y-180,820,360,36,`fill="#fff" stroke="${LINE}" stroke-width="2"`); im('l_duo',270,y,312,312,{rad:26,bd:0,z:2,pos:'50% 50%',s:.86+.14*pop(t,s+.08,.3)});
+      b+=tx(462,y-66,'Graza',{fs:88,ls:-3})+tx(465,y-16,'Olive oil brand',{fs:36,c:GREY});
+      const c1=pop(t,w('h1','first')-.03,.28),c2=pop(t,w('h1','christmas')-.02,.28); if(c1>0)b+=pill(465+pill.w('11 months old',{fs:36})/2,y+52,'11 months old',{fs:36,fill:MINT,stroke:null,s:c1}); if(c2>0)b+=pill(465+pill.w('5-person team',{fs:36})/2,y+128,'5-person team',{fs:36,s:c2}) } }
+  { const s=w('h3','email')-.06,e=WIN[1][0]+.3; if(t>=s&&t<e){ const k=eo(p(t,s,.3)),y=1250+520*(1-k); a+=rr(90,y-92,820,184,40,`fill="#fff" stroke="${LINE}" stroke-width="2"`)+rr(118,y-58,116,116,28,`fill="${MINT}"`)+PG(176,y,1.9,ICO.env);
+      b+=tx(262,y-8,'Graza',{fs:52,ls:-1.5})+tx(262,y+44,'1 new email',{fs:38,c:GREY})+tx(880,y-10,'now',{fs:34,c:GREY,a:'end'}); const c=pop(t,w('h3','turned')-.02,.3); if(c>0)b+=PG(858,y+34,c,`<circle r="27" fill="${G1}"/>`+tx(0,13,'1',{fs:36,c:'#fff',a:'middle'})) } }
+  { const s=w('m6','brand')-.05,e=WIN[3][0]+.3; if(t>=s&&t<e) b+=pill(500,1262,'Brand channel',{fs:74,fill:MINT,stroke:null,icon:ICO.env,s:pop(t,s,.32),ls:-2}) }
+  { const s=w('m8','every')-.05,e=T0('m9')+.32; if(t>=s&&t<e){ const out=560*ei(p(t,T0('m9'),.3)), st=w('m8c','stay')-.03, fg=w('m8b','forgive')-.03, sl=w('m8b','slip')-.02;
+      for(let i=0;i<4;i++){ const k=pop(t,s+i*.1,.28); if(k<=0)continue; const x=193+i*198,fill=p(t,st+i*.06,.14); let rot=0,dy=0,bad=0; if(i==2){ const q=eo(p(t,fg,.22))*(1-eo(p(t,sl,.3))); rot=-10*q; dy=18*q; bad=q }
+        b+=PG(x,1290+dy+out,k,rr(-89,-95,178,190,28,`fill="${bad>.5?SOFT:fill>.5?MINT:'#fff'}" stroke="${fill>.5&&bad<=.5?MINT:LINE}" stroke-width="2"`)+PG(0,-26,1.5,ICO.env)+tx(0,62,'Week '+(i+1),{fs:32,c:fill>.5?G1:GREY,a:'middle'}),{r:rot});
+        if(i==2){const h=pop(t,sl,.3); if(h>0)b+=PG(x+70,1290-80+out,h,ICO.heart)} } } }
+  { const s=w('m8','email')-.05,e=w('m8','every')-.03; if(t>=s&&t<e+.02){ const k=pop(t,s,.3)*(1-ei(p(t,e-.12,.12)));
+      b+=PG(500,1262,k,rr(-300,-72,600,144,72,`fill="#fff" stroke="${LINE}" stroke-width="2.5"`)+PG(-226,0,1,ICO.person(48))+PG(48,0,1,vbars(26,t,0,56,16))) } }
+  { const s=w('m9','write')-.05,e=CUT.m9+.02; if(t>=s&&t<e){ const out=1-ei(p(t,e-.16,.16)), nm=['You','Teammate','Writer'],av=[[MINT,G1],['#E6EAE4','#6B746E'],['#F1EEDF',G2]],vt=[w('m9','feel')-.04,w('m9','and')-.03,w('m9','sound')-.03];
+      for(let i=0;i<3;i++){ const k=pop(t,s+i*.2,.3)*out; if(k<=0)continue; const v=eo(p(t,vt[i],.22)),bump=1+.07*Math.sin(Math.PI*p(t,vt[i],.26));
+        let c=rr(-125,-105,250,210,26,`fill="${v>.5?MINT:'#fff'}" stroke="${v>.5?MINT:LINE}" stroke-width="2.5"`)+PG(-82,-58,1,ICO.person(26,v>.5?'#fff':av[i][0],v>.5?G1:av[i][1]))+tx(-46,-47,nm[i],{fs:30,c:v>.5?G1:INK});
+        if(v<=.5) c+=rr(-100,-8,200,12,6,`fill="#D5DAD3"`)+rr(-100,20,150,12,6,`fill="#D5DAD3"`)+rr(-100,48,176,12,6,`fill="#D5DAD3"`); else c+=PG(0,36,1,vbars(13,t,i*3.1,44,15));
+        b+=PG(230+i*270,1290,k*bump,c) } } }
+  { const s=T0('c1')+.04,e=WIN[4][0]+.3; if(t>=s&&t<e){ const n=Math.round(5*p(t,w('c1','audit')-.06,.26)); b+=pill(500,1262,'Comment '+'AUDIT'.slice(0,n)+(n<5?'\u2009':''),{fs:70,fill:MINT,stroke:null,icon:ICO.chat,s:pop(t,s,.3),ls:-2}) } }
+  return [a,b] }
+cue(w('h1','this')-.06,'whoosh2',.5);cue(w('h1','first')-.03,'pop',.8);cue(w('h1','christmas')-.02,'pop2',.8);
+cue(w('h3','email')-.06,'send',.6);cue(w('h3','turned')-.02,'tick',.9);
+cue(w('m6','brand')-.05,'pop',.9);
+cue(w('m8','email')-.05,'pop',.7);cue(w('m8','every')-.05,'keys',.6);cue(w('m8c','stay')-.03,'pop2',.8);cue(w('m8b','forgive')-.03,'flick',.7);cue(w('m8b','slip')-.02,'pop3',.8);
+cue(w('m9','write')-.05,'keys',.6);cue(w('m9','feel')-.04,'tick',.8);cue(w('m9','and')-.03,'tick2',.8);cue(w('m9','sound')-.03,'pop',.8);cue(T0('c1')+.04,'pop2',.9);cue(w('c1','audit')-.06,'keys',.6);
+// ---------- card scenes
+function mockDisc(cx,cy,r,big,o={}){ return PG(cx,cy,o.s??1,rr(-165,-270,330,540,20,`fill="#fff" stroke="${LINE}" stroke-width="2"`)+rr(-45,-240,90,16,8,`fill="#D5DAD3"`)+rr(-135,-196,270,250,14,`fill="${SOFT}"`)+tx(0,-98,'We\u2019re sorry',{fs:30,c:GREY,a:'middle'})+tx(0,-8,big,{fs:112,a:'middle',ls:-5})+tx(0,34,'OFF EVERYTHING',{fs:24,a:'middle',ls:1,c:GREY})+rr(-110,86,220,60,30,`fill="${INK}"`)+tx(0,126,'Shop now',{fs:28,c:'#fff',a:'middle'})+rr(-135,176,270,12,6,`fill="#E3E7E1"`)+rr(-135,202,200,12,6,`fill="#E3E7E1"`)+rr(-135,228,240,12,6,`fill="#E3E7E1"`),{r,o:o.o??1}) }
+const PTS=[w('h2','holiday')+.04,w('h2','orders')+.04,w('h2',"that's")-.02,w('h2','how')+.06];
+function scP(t){ const a=WIN[0][0],e=WIN[0][1]+.25; if(t<a||t>=e)return ['','']; const tp=PTS,ps=[[290,520,-5],[790,540,4],[292,1306,3.5],[792,1316,-4]];
+  ps.forEach(([x,y,r],i)=>{ const k=p(t,tp[i],.24); if(k<=0)return; const q=eo(k); pol('p'+(i+1),x,y-70*(1-q),{r:r+14*(1-q),s:1.5-.5*q,o:p(t,tp[i],.07),z:2+i}) });
+  return ['',tx(540,868,'Problems listed in Graza\u2019s own apology email',{fs:30,c:GREY,a:'middle',op:p(t,tp[1],.2)})] }
+PTS.forEach((x,i)=>cue(x+.1,'slap',[.9,.75,.85,.8][i]));
+function scE1(t){ const a=WIN[1][0],e1=w('e1','no')-.04; let A='',B=''; const d1=w('e1','no')-.03,d2=w('e1','no',1)-.03,pl=w('e1','it')-.04;
+  if(t>=a&&t<pl+.2){ // envelope + guesses
+    const k=tr(t,a+.1,e1,{dy:700,din:.36}); if(k){ const bob=6*Math.sin((t-a)*5),sh=14*Math.sin((t-w('e1',"wasn't"))*38)*Math.max(0,1-p(t,w('e1',"wasn't"),.35))*(t>=w('e1',"wasn't")?1:0);
+      B+=G(k,env(540+sh,570+bob,500,0)+(pop(t,w('e1',"wasn't"),.3)>0?PG(770,420+bob,pop(t,w('e1',"wasn't"),.3),`<circle r="62" fill="${INK}"/>`+tx(0,30,'?',{fs:88,c:'#fff',a:'middle'})):'')) }
+    const g1=w('e1','what')-.02,g2=w('e1','expect')-.08, s1=p(t,w('e1','discount')+.04,.22), s2=p(t,w('e1','design')-.02,.22), out=tr(t,a,pl,{dy:0,uy:500,dout:.14});
+    if(out){ if(pop(t,g1)>0)B+=G(out,pill(500,1215,'A big discount?',{fs:58,s:pop(t,g1),strike:s1||0,c:s1>.6?GREY:INK})); if(pop(t,g2)>0)B+=G(out,pill(500,1365,'A polished design?',{fs:58,s:pop(t,g2),strike:s2||0,c:s2>.6?GREY:INK})) } }
+  if(t>=d1&&t<d2+.2){ const o=tr(t,d1,d2+.02,{dy:0,uy:900,dout:.2}); if(o){ [[-150,-9,'40%'],[120,7,'50%']].forEach(([dx,r,s],i)=>{const q=eo(p(t,d1+i*.17,.26)); if(p(t,d1+i*.17,.26)>0) B+=G({y:o.y+1300*(1-q),o:o.o},mockDisc(540+dx,575+i*8,r+10*(1-q),s))}) } }
+  if(t>=d2&&t<pl+.25){ const o=tr(t,d2,pl+.1,{dy:0,uy:1100,dout:.2}); if(o){ [['st6',-215,-10],['st2',0,3],['st7',215,11]].forEach(([id,dx,r],i)=>{ const st=d2+i*.16,q=eo(p(t,st,.26)); if(p(t,st,.26)>0) im(id,540+dx,575+1300*(1-q)+o.y+i*6,320,560,{r:r+8*(1-q),z:3+i,o:o.o}) }) } }
+  return [A,B] }
+cue(WIN[1][0]+.12,'pop2',.6);cue(w('e1',"wasn't"),'flick',.7);cue(w('e1','what')-.02,'pop',.8);cue(w('e1','expect')-.08,'pop3',.8);
+cue(w('e1','no')-.03,'slap',.8);cue(w('e1','no')+.14,'slap',.6);cue(w('e1','discount')+.04,'marker',.6);
+cue(w('e1','no',1)-.03,'slap',.8);cue(w('e1','no',1)+.13,'slap',.6);cue(w('e1','no',1)+.29,'slap',.7);cue(w('e1','design')-.02,'marker',.6);
+// plain email page (E1c-E3)
+const pa=w('e1','it')-.02, pb=T0('e4')-.02;
+function scPage(t){ if(t<pa||t>=pb+.3)return ['','']; if(!scPage.k){ const Y=id=>POS[id].cy,X=id=>POS[id].cx; const t835=w('e1','in'),e2=T0('e2'),ww=w('e2','what')-.05,wy=w('e2','why')-.12,ft=w('e2','and')-.05,so=w('e2','their')-.02,e3=T0('e3'),t1=w('e3','typos')-.1;
+    scPage.k=[{at:t835,d:.95,y:PGH-300},{at:ww,d:.3,y:Y('h1')+215,z:1},{at:wy,d:.28,y:Y('wy2')-10,z:1},{at:ft,d:.28,y:Y('ft2')-60,z:1},{at:so,d:.26,y:Y('so1')-20,x:X('so1')-70,z:1.7},{at:e3,d:.28,y:Y('ty1'),x:X('ty1')-40,z:2.0},{at:t1+.36,d:.2,y:Y('ty2'),x:X('ty2')+30,z:2.0},{at:t1+.7,d:.2,y:Y('ty3'),x:X('ty3')-40,z:2.0}];
+    scPage.hl={h1:ww+.3,h2:ww+.42,wy1:wy+.26,wy2:wy+.34,ft1:ft+.26,ft2:ft+.34,so1:so+.24}; scPage.ty={ty1:t1,ty2:t1+.5,ty3:t1+.84}; }
+  pageDraw(t,pa,pb,scPage.k,scPage.hl,scPage.ty); let B='';
+  { const a=tr(t,w('e1','plain')-.05,w('e2','what')-.1); if(a){ const c0=w('e1','in')+.02,n=835*eo(p(t,c0,.85)); B+=G(a,pill(540,1185,'Plain text',{fs:50,fill:MINT,stroke:null,s:pop(t,w('e1','plain')-.05)})+(t>=c0-.08?tx(540,1410,fmt(n),{fs:220,c:G1,a:'middle',ls:-9,op:p(t,c0-.08,.1)})+tx(540,1500,'words',{fs:58,a:'middle',op:p(t,c0-.08,.1)}):'')) } }
+  { const s=w('e2','what')-.06,a=tr(t,s,w('e2','why')-.14,{dy:0,uy:0,dout:.14}); if(a){ const H=['Gift sets','Compressed bottles','Flaking on the Graza logo','Managing your account','Long processing times']; let g=''; H.forEach((h,i)=>{ const k=eo(p(t,s+i*.09,.24)); if(p(t,s+i*.09,.24)<=0)return; const y=1158+i*84; g+=`<g transform="translate(${F(120*(1-k)-260*ei(p(t,w('e2','why')-.28,.14)))},0)" opacity="${F(p(t,s+i*.09,.1),2)}"><circle cx="150" cy="${y-16}" r="27" fill="${MINT}"/>${tx(150,y-2,i+1,{fs:34,c:G1,a:'middle'})}${tx(200,y,h,{fs:46,ls:-1.2})}</g>` }); B+=G(a,g) } }
+  { const s=w('e2','why')-.1,a=tr(t,s,w('e2','and')-.08,{dy:420,uy:420}); if(a) B+=G(a,rr(90,1140,860,330,36,`fill="${SOFT}"`)+pill(90+pill.w('Why',{fs:40})/2+34,1198,'Why',{fs:40,fill:MINT,stroke:null})+tx(128,1296,'\u201cWe were not prepared with',{fs:52,ls:-1.4})+tx(128,1362,'specific gift packaging\u201d',{fs:52,ls:-1.4})+tx(128,1430,'Graza, on its gift sets',{fs:34,c:GREY})) }
+  { const s=w('e2','and')-.06,a=tr(t,s,T0('e3')-.02,{dy:420,uy:420}); if(a){ let g=tx(540,1182,'Four times in one email',{fs:40,c:GREY,a:'middle',op:p(t,w('e2','fault')-.05,.15)}); const ts=[w('e2','that')-.02,w('e2','it')+.02,w('e2','their')-.02,w('e2','fault')-.02]; [[300,1290],[720,1290],[300,1420],[720,1420]].forEach(([x,y],i)=>{const k=pop(t,ts[i],.28); if(k>0)g+=pill(x,y,'We are sorry.',{fs:50,fill:i==3?G1:MINT,c:i==3?'#fff':INK,stroke:null,s:k,r:[-2,1.5,1.5,-2][i]})}); B+=G(a,g) } }
+  { const s=T0('e3')+.02,a=tr(t,s,pb,{dy:420,uy:600,dout:.2}); if(a){ const t1=w('e3','typos')-.1; let g=tx(540,1182,'Typos, left in',{fs:40,c:GREY,a:'middle'}); [['dissapointed',290,1292,t1],['soltuon',760,1292,t1+.5],['excellenence',530,1424,t1+.84]].forEach(([s2,x,y,tt],i)=>{ const k=pop(t,tt,.28); if(k<=0)return; const wd=tw(s2,54,500,-1); let wv='M'+F(-wd/2)+' 34'; for(let q=0;q<wd/12;q++)wv+=` q3 ${q%2?-7:7} 6 0 t6 0`; g+=PG(x,y,k,pill(0,0,s2,{fs:54})+`<path d="${wv}" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linecap="round" clip-path="inset(0 ${F(100-100*p(t,tt+.1,.2))}% 0 0)"/>`) }); B+=G(a,g) } }
+  return ['',B] }
+function pageCues(){ cue(pa,'whoosh',.6);cue(w('e1','plain')-.05,'pop',.8);cue(w('e1','in')+.02,'keys',.7);cue(w('e2','what')-.06,'tick',.8);cue(w('e2','what')+.22,'marker',.55);cue(w('e2','why')-.1,'whoosh2',.5);cue(w('e2','why')+.16,'marker',.55);cue(w('e2','and')-.06,'whoosh2',.45);
+  [w('e2','that')-.02,w('e2','it')+.02,w('e2','their')-.02,w('e2','fault')-.02].forEach((x,i)=>cue(x,['pop','pop2','pop','pop3'][i],.8)); const t1=w('e3','typos')-.1; cue(T0('e3')+.02,'whoosh2',.45);cue(t1,'flick',.8);cue(t1+.5,'flick',.7);cue(t1+.84,'flick',.8) } pageCues();
+// inbox + subject line (E4)
+const SUBJ=['LAST CHANCE: 30% off ends tonight','Your cart is waiting','FLASH SALE starts now','New drop just landed','24 hours only: free shipping','Back in stock','Don\u2019t miss this','Final hours: 25% off'];
+function inboxRow(y,h,o={}){ const dim=o.dim??1; return `<g transform="translate(0,${F(y)})" opacity="${F(o.o??1,3)}">${rr(60,-h/2,960,h,26,`fill="${o.hot?'#fff':'#FAFBF9'}" stroke="${o.hot?G1:LINE}" stroke-width="${o.hot?3:2}"`)}${o.hot?PG(138,0,1,`<circle r="46" fill="${MINT}"/>`+tx(0,17,'G',{fs:50,c:G1,a:'middle'})):`<circle cx="138" cy="0" r="40" fill="#E6EAE4"/>`}${o.hot?tx(206,-18,'Graza',{fs:44,ls:-1}):rr(206,-40,150+o.n*18,20,10,`fill="#CBD1C9"`)}${o.sub!=null?`<g>${o.hl?rr(200,6,(o.hlw||0),58,10,`fill="${MINT}"`):''}${tx(206,o.hot?50:26,o.sub,{fs:o.hot?46:36,c:o.hot?INK:'#7E8780',ls:-1,w:o.hot?500:400})}</g>`:''}${tx(990,-18,o.time||'',{fs:28,c:'#9AA29C',a:'end'})}</g>` }
+const ZC=`<defs><clipPath id="czT"><rect x="0" y="0" width="1080" height="905"/></clipPath><clipPath id="czB"><rect x="0" y="1100" width="1080" height="820"/></clipPath></defs>`;
+function scInbox(t){ const a=T0('e4')-.02,e=T0('st'); if(t<a||t>=e+.25)return ['','']; const o=tr(t,a,e+.02,{dy:0,uy:1300,dout:.22}); if(!o)return ['','']; const fl=eo(p(t,a,1.0)),off=2400*(1-fl), ty=w('e4','learning')-.06,full='Learning from our mistakes',n=Math.round(full.length*p(t,ty,.62)),hl=eo(p(t,w('e4','mistakes')+.12,.3)),dim=L(1,.45,p(t,ty-.1,.3)); let T='',B='';
+  [18,188,358,762].forEach((y,i)=>{T+=inboxRow(y+off,150,{n:i,sub:SUBJ[i],time:['7:12','8:15','8:40','9:30'][i],o:dim})});
+  T+=inboxRow(560+off,214,{hot:1,sub:full.slice(0,n)+(n<full.length&&t>ty?'|':''),hl:1,hlw:hl*(tw(full,46,500,-1)+14),time:'9:02'});
+  for(let j=1;j<=15;j++){ const y=18-170*j+off; if(y>-90&&y<990)T+=inboxRow(y,150,{n:j%5,sub:SUBJ[(j+3)%8],o:dim}) }
+  [1185,1355,1525,1695,1865].forEach((y,i)=>{B+=inboxRow(y+off,150,{n:(i+2)%5,sub:SUBJ[(i+4)%8],time:['Mon','Mon','Sun','Sat','Sat'][i],o:dim})});
+  for(let j=1;j<=15;j++){ const y=1185-170*j+off; if(y>1010&&y<2010)B+=inboxRow(y,150,{n:(j+1)%5,sub:SUBJ[(j+6)%8],o:dim}) }
+  return ['',G(o,ZC+`<g clip-path="url(#czT)">${T}</g><g clip-path="url(#czB)">${B}</g>`)] }
+cue(T0('e4')-.02,'whoosh',.7);cue(w('e4','learning')-.06,'keys',.7);cue(w('e4','mistakes')+.12,'marker',.6);
+// stats (ST)
+const GC=36,GR=24;
+function scStats(t){ const a=T0('st')-.02,qa=w('st','one')-.1; if(t<a||t>=qa+.3)return ['','']; const o=tr(t,a,qa+.05,{dy:900,din:.34,uy:1300,dout:.22}); if(!o)return ['','']; let g='';
+  const z0=w('st','over')-.08, sc=L(2.6,1,eio(p(t,z0,.75)))*L(1,1.55,eio(p(t,w('st','almost')-.1,.6))), pitch=25*sc, cx=540,cy=570, sw0=w('st','everyone')-.05, op=w('st','eight')-.05, rp=w('st','almost')+.05;
+  let dots=''; for(let j=0;j<GR;j++)for(let i=0;i<GC;i++){ const x=cx+(i-(GC-1)/2)*pitch,y=cy+(j-(GR-1)/2)*pitch; if(x<70||x>1010||y<262||y>878)continue; const h=hash(i*57+j*131),lit=p(t,sw0+.25+(x-90)/900*.9+h*.25,.12),opn=h<.78?p(t,op+(x-90)/900*.8+h*.12,.12):0; const r=8.6*sc*(.8+.2*lit); dots+=`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="${opn>.5?G1:lit>.5?MINT:'#fff'}" stroke="${opn>.5?G1:lit>.5?MINT2:'#CDD3CB'}" stroke-width="${F(Math.max(1,1.3*sc))}"/>` }
+  g+=dots; // envelopes flying in
+  for(let k=0;k<14;k++){ const st=sw0+k*.085,q=p(t,st,.42); if(q<=0||q>=1)continue; const y0=300+hash(k*7.3)*540,x1=140+hash(k*3.1)*800,y1=300+hash(k*5.7)*540,e2=eo(q); g+=env(L(-90,x1,e2),L(y0,y1,e2),74,0,{r:L(-18,0,e2),o:1-p(q,.8,.2),sw:3}) }
+  // reply bubbles
+  for(let k=0;k<26;k++){ const st=rp+k*.045,q=pop(t,st,.26); if(q<=0)continue; const i=Math.floor(hash(k*11.7)*20)+8,j=Math.floor(hash(k*4.3)*12)+6; const x=cx+(i-(GC-1)/2)*pitch,y=cy+(j-(GR-1)/2)*pitch-18; if(x<100||x>980||y<290||y>860)continue; g+=PG(x,y,q*1.05,`<path d="M-24 -20 H24 a8 8 0 0 1 8 8 V8 a8 8 0 0 1 -8 8 H-4 L-16 28 V16 H-24 a8 8 0 0 1 -8 -8 V-12 a8 8 0 0 1 8 -8Z" fill="#fff" stroke="${G1}" stroke-width="4"/><path d="M-16 -6 H16 M-16 4 H6" stroke="${G1}" stroke-width="4" stroke-linecap="round"/>`) }
+  // bottom stat blocks
+  const s1=[a+.05,w('st','over')-.1],s2=[w('st','over')-.08,w('st','seventy')-.1],s3=[w('st','seventy')-.08,w('st','and')-.08],s4=[w('st','and')-.06,qa+.05]; let bz='';
+  { const k=tr(t,s1[0],s1[1],{dy:380}); if(k){ const f0=w('st','in')-.08,n=60*eo(p(t,f0+.2,.65)),ev=pop(t,w('st','everyone')-.04,.3),dk=p(t,f0,.12); let sq=''; for(let q=0;q<60;q++){ const on=q<n; sq+=rr(96+(q%30)*30,1462+Math.floor(q/30)*32,24,24,6,`fill="${on?G1:'#E6EAE4'}"`) }
+    bz+=G(k,rr(90,1118,860,116,30,`fill="#fff" stroke="${LINE}" stroke-width="2.5"`)+tx(128,1192,'To',{fs:44,c:GREY})+(ev>0?pill(200+pill.w('Everyone who ordered',{fs:44})/2,1176,'Everyone who ordered',{fs:44,fill:MINT,stroke:null,s:ev}):'')+(dk>0?`<g opacity="${F(dk,2)}">`+tx(540,1418,'Last '+Math.round(n)+' days',{fs:150,c:G1,a:'middle',ls:-6})+sq+'</g>':'')) } }
+  { const k=tr(t,s2[0],s2[1],{dy:380}); if(k){ const n=35000*eo(p(t,s2[0]+.06,.95)); bz+=G(k,tx(540,1190,'Sent to over',{fs:44,c:GREY,a:'middle'})+tx(540,1400,fmt(n),{fs:216,c:G1,a:'middle',ls:-9})+tx(540,1500,'people',{fs:58,a:'middle'})) } }
+  { const k=tr(t,s3[0],s3[1],{dy:380}); if(k){ const n=78*eo(p(t,w('st','seventy')-.02,.7)); bz+=G(k,tx(540,1190,'Open rate',{fs:44,c:GREY,a:'middle'})+tx(540,1400,Math.round(n)+'%',{fs:230,c:G1,a:'middle',ls:-9})+rr(140,1462,800,26,13,`fill="#E6EAE4"`)+rr(140,1462,8*n,26,13,`fill="${G1}"`)) } }
+  { const k=tr(t,s4[0],s4[1],{dy:380}); if(k){ const n=900*eo(p(t,s4[0]+.08,.85)); bz+=G(k,tx(540,1190,'Almost',{fs:44,c:GREY,a:'middle'})+tx(540,1400,fmt(n),{fs:230,c:G1,a:'middle',ls:-9})+tx(540,1500,'people wrote back',{fs:58,a:'middle'})) } }
+  return ['',G(o,g)+bz] }
+cue(T0('st')-.02,'whoosh',.7);cue(w('st','everyone')-.05,'send',.55);cue(w('st','everyone')+.1,'pop2',.6);cue(w('st','in')+.1,'keys',.6);cue(w('st','over')-.08,'whoosh2',.6);cue(w('st','over')+.1,'tick',.8);cue(w('st','thousand')+.1,'pop',.8);
+cue(w('st','seventy')-.08,'whoosh2',.5);cue(w('st','eight')-.05,'tick2',.8);cue(w('st','opened')+.05,'pop2',.8);cue(w('st','and')-.06,'whoosh2',.5);cue(w('st','almost')+.05,'keys',.6);cue(w('st','hundred')+.12,'pop',.8);
+// letter (Q)
+function mailbox(cx,cy,flag,door){ return PG(cx,cy,1,rr(-22,150,44,235,8,`fill="${G1}"`)+`<path d="M-170 160 V-40 a170 170 0 0 1 340 0 V160 Z" fill="${MINT}" stroke="${G1}" stroke-width="8" stroke-linejoin="round"/><path d="M-128 132 V-36 a128 128 0 0 1 256 0 V132 Z" fill="${door>.02?G1:MINT2}" stroke="${G1}" stroke-width="6" stroke-linejoin="round"/>`+
+  (door>.02?`<g transform="translate(0,132) scale(1,${F(L(1,-.42,door),3)})"><path d="M-128 0 V-168 a128 128 0 0 1 256 0 V0 Z" fill="${MINT2}" stroke="${G1}" stroke-width="6" stroke-linejoin="round"/></g>`:`<circle cy="-20" r="13" fill="${G1}"/>`)+
+  `<g transform="translate(176,60) rotate(${F(L(0,-90,flag),1)})">${rr(-7,-7,128,14,7,`fill="${G1}"`)}${rr(78,-52,56,52,6,`fill="${G1}"`)}</g>`) }
+const QW=[['\u201cI',0,-.1],["won't",0,0],['be',0,.2],['using',0,.34],['the',1,.54],['discount,',1,.67],['but',1,1.14],['I',2,1.34],['will',2,1.54],['be',2,1.94],['reordering.\u201d',3,2.07]];
+function scLetter(t){ const a=w('st','one')-.08,e=T0('m1'); if(t<a||t>=e+.25)return ['','']; const fl=w('st','of',1)-.02,dr=w('st','persons')-.02,ev=w('st','even')-.12,fo=w('st','that')-.06,lt=w('st',"won't")-.16,q0=w('st',"won't"); let g='';
+  const mo=tr(t,a,lt+.02,{dy:900,din:.36,uy:1100,dout:.26}); if(mo) g+=G(mo,mailbox(540,505,eo(p(t,fl,.22)),eo(p(t,dr,.3))));
+  if(t>=ev){ const q=eo(p(t,ev,.5)),ex=540,ey=L(505,1372,q),es=L(.25,1,q),op=eo(p(t,fo,.3)),dn=280*eo(p(t,lt+.1,.4)); const letK=eo(p(t,lt,.5));
+    if(letK<=0) g+=env(ex,ey,460,op,{s:es}); else { // letter rising out
+      g+=env(ex,ey+dn,460,1,{}); const cxL=540,cyL=L(1320,810,letK),sL=L(.3,1,letK),hw=430,hh=400;
+      let c=rr(-hw+16,-hh+18,hw*2,hh*2,30,`fill="${MINT}" transform="rotate(2.2)"`)+rr(-hw,-hh,hw*2,hh*2,30,`fill="#fff" stroke="${LINE}" stroke-width="2.5"`)+PG(-hw+110,-hh+112,1,ICO.person(58))+tx(-hw+192,-hh+104,'A Graza customer',{fs:50,ls:-1.4})+tx(-hw+192,-hh+152,'replied to the apology',{fs:34,c:GREY})+`<path d="M${-hw+52} ${-hh+212} H${hw-52}" stroke="#E6EAE4" stroke-width="2.5"/>`;
+      const fs=82,sp=tw(' ',fs,500,0)+2,lh=104,x0=-hw+58,y0=-hh+330; const hk=eo(p(t,q0+2.07+.1,.34)); const lw=[0,0,0,0]; QW.forEach(([s,l])=>{lw[l]+=tw(s,fs,500,-2)+sp});
+      if(hk>0)c+=rr(x0-10,y0+2*lh-76,(lw[2]-sp+22)*Math.min(1,hk*1.6),96,12,`fill="${MINT}"`)+rr(x0-10,y0+3*lh-76,(lw[3]-sp+22)*cl(hk*1.6-.6),96,12,`fill="${MINT}"`);
+      const xs=[x0,x0,x0,x0]; QW.forEach(([s,l,dt])=>{ const k=p(t,q0+dt-.03,.09); if(k>0)c+=tx(xs[l],y0+l*lh+10*(1-k),s,{fs,ls:-2,op:k}); xs[l]+=tw(s,fs,500,-2)+sp });
+      g+=PG(cxL,cyL,sL,c) } }
+  const o=tr(t,a,e+.02,{dy:0,uy:0,dout:.01}); return ['',g] }
+cue(w('st','one')-.08,'whoosh',.6);cue(w('st','of',1)-.02,'tick',.8);cue(w('st','persons')-.02,'mailbox',.5);cue(w('st','even')-.12,'whoosh2',.55);cue(w('st','that')-.1,'envelope',.9);cue(w('st',"won't")-.16,'pop2',.7);cue(w('st',"won't")+2.07+.08,'marker',.6);
+// before / 58% (M2, M3)
+function miniPage(cx,cy,wd,h,o={}){ let l=''; for(let i=0;i<13;i++)l+=rr(-wd/2+22,-h/2+28+i*24,(wd-44)*(i%4==3?.55:i%5==1?.8:1),9,4.5,`fill="#D5DAD3"`); return PG(cx,cy,o.s??1,rr(-wd/2,-h/2,wd,h,16,`fill="#fff" stroke="${LINE}" stroke-width="2"`)+l,{o:o.o??1}) }
+function scBefore(t){ const a=WIN[2][0],e=T0('m4'); if(t<a||t>=e+.25)return ['','']; const o=tr(t,a,e+.02,{dy:0,uy:1100,dout:.2}); if(!o)return ['','']; let g='';
+  const mv=eio(p(t,w('m2','before')-.02,.62)),dx=1150*mv; g+=miniPage(540+dx,600,300,400)+pill(540+dx,330,'The apology',{fs:40,fill:MINT,stroke:null});
+  ['mb0','mb2','mb5','mb6'].forEach((id,i)=>{ const x=196.5+i*229-1150+dx, bn=18*Math.sin(Math.PI*p(t,w('m3','trust',1)+i*.07,.3)); im(id,x,600+o.y-bn,205,400,{rad:16,o:o.o}) });
+  g+=tx(540-1150+dx,330,'Their normal emails, before it',{fs:40,c:GREY,a:'middle'});
+  { const k=tr(t,a+.2,w('m3','already')-.26,{dy:380}); if(k){ const mx=L(880,300,mv); let ch=''; for(let i=0;i<3;i++){ const ph=((t*1.6+i/3)%1); ch+=`<path d="M${F(mx+150-ph*90+i*0)} 1268 l-18 18 l18 18" fill="none" stroke="${G1}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${F(Math.sin(ph*Math.PI)*mv,2)}"/>` }
+      let tk=''; for(let i=0;i<12;i++) tk+=`<path d="M${F(130+i*68)} 1300 v${i%4==0?26:16}" stroke="#C9CFC7" stroke-width="3" stroke-linecap="round"/>`;
+      g+=G(k,`<path d="M100 1300 H980" stroke="#C9CFC7" stroke-width="3" stroke-linecap="round"/>`+tk+`<circle cx="880" cy="1300" r="15" fill="${G1}"/>`+tx(880,1372,'The apology',{fs:34,c:GREY,a:'middle'})+(mv>0.02?`<path d="M${F(mx)} 1300 H880" stroke="${G1}" stroke-width="6" stroke-linecap="round"/>`+pill(mx,1228,'Before',{fs:46,fill:MINT,stroke:null,s:pop(t,w('m2','before')-.02,.3)})+`<circle cx="${F(mx)}" cy="1300" r="15" fill="${MINT2}" stroke="${G1}" stroke-width="5"/>`+ch:'')) } }
+  const r1=w('m3','already')-.2,r2=w('m3','apology')-.12,br=w('m3','trust',1)-.06,n1=58*eo(p(t,w('m3','58')-.3,.75)),n2=78*eo(p(t,r2+.15,.6)),bw=880;
+  const k1=tr(t,r1,1e9,{dy:380}); if(k1) g+=G(k1,tx(100,1178,'Normal emails',{fs:44,ls:-1})+tx(980,1182,Math.round(n1)+'%',{fs:76,c:G1,a:'end',ls:-3})+rr(100,1198,bw,54,27,`fill="#E9EDE7"`)+rr(100,1198,bw*n1/100,54,27,`fill="${G1}"`));
+  const k2=tr(t,r2,1e9,{dy:380}); if(k2) g+=G(k2,tx(100,1348,'The apology',{fs:44,ls:-1})+tx(980,1352,Math.round(n2)+'%',{fs:76,c:G1,a:'end',ls:-3})+rr(100,1368,bw,54,27,`fill="#E9EDE7"`)+rr(100,1368,bw*n2/100,54,27,`fill="${MINT2}"`)+rr(100,1368,bw*Math.min(n2,58)/100,54,27,`fill="${G1}"`));
+  const kb=eo(p(t,br,.3)); if(kb>0) g+=rr(90,1190,bw*.58+20,242*kb,18,`fill="none" stroke="${G1}" stroke-width="3.5" stroke-dasharray="12 10"`)+pill(92+(bw*.58+16)/2,1492,'Already there',{fs:48,fill:MINT,stroke:null,s:pop(t,w('m3','already',1)-.05)});
+  return ['',G(o,g)] }
+cue(w('m2','before')-.02,'whoosh2',.6);cue(w('m3','already')-.2,'pop',.7);cue(w('m3','58')-.3,'tick',.8);cue(w('m3','58')+.4,'pop2',.8);cue(w('m3','apology')-.12,'pop',.7);cue(w('m3','apology')+.08,'tick2',.7);cue(w('m3','trust',1)-.06,'flick',.7);cue(w('m3','already',1)-.05,'pop3',.9);
+// voice (M4)
+function scVoice(t){ const a=T0('m4')-.02,e=T0('m5'); if(t<a||t>=e+.25)return ['','']; const o=tr(t,a,e+.02,{dy:0,uy:1100,dout:.2}); if(!o)return ['','']; const ts=[a+.06,w('m4','customers')-.04,w('m4','person')-.04];
+  [['vA',430,425,700,350,-2],['vB',650,752,700,268,1.5],['vC',470,1300,660,360,-1.5]].forEach(([id,x,y,wd,h,r],i)=>{ const k=p(t,ts[i],.3); if(k<=0)return; const q=eo(k); im(id,x,y+900*(1-q)+o.y,wd,h,{rad:28,r:r+6*(1-q),o:o.o,z:2+i,pos:'50% 50%'}) });
+  return ['',G(o,tx(540,1535,'Real lines from Graza emails',{fs:30,c:GREY,a:'middle',op:p(t,ts[2]+.2,.2)}))] }
+cue(T0('m4')+.04,'slap',.8);cue(w('m4','customers')-.04,'slap',.7);cue(w('m4','person')-.04,'slap',.8);
+// no buy button (M5)
+function scRule(t){ const a=T0('m5')-.02,e=WIN[2][1]; if(t<a||t>=e+.02)return ['','']; const o=tr(t,a,1e9,{dy:1200,din:.36}); let g=''; const ru=w('m5','one')-.04,by=w('m5','buy')-.04,bt=w('m5','button')+.02,tp=w('m5','at')-.02,gr=w('m5','of')-.02,ev=w('m5','ever')-.03,gk=eio(p(t,gr,.5));
+  const TW=228,TH=218,slots=[]; for(let i=0;i<8;i++)slots.push([174+(i%4)*244,i<4?446:680]);
+  const bx=L(540,slots[0][0],gk),byy=L(565,slots[0][1],gk),bw=L(480,TW,gk),bh=L(640,TH,gk),frac=L(.36,.42,gk); im('g0',bx,byy+o.y,bw,bh,{rad:L(22,14,gk),z:3});
+  for(let i=1;i<8;i++){ const k=pop(t,gr+.14+i*.05,.3); if(k>0) im('g'+i,slots[i][0],slots[i][1],TW,TH,{rad:14,s:k,z:2}) }
+  if(t>=tp){ const k=eo(p(t,tp,.3)); const X=bx-bw/2,Y=byy-bh/2+o.y,hh=bh*frac*k; g+=rr(X-6,Y-6,bw+12,hh+6,L(24,14,gk),`fill="${MINT}" fill-opacity=".3" stroke="${G1}" stroke-width="4" stroke-dasharray="14 10" opacity="${F(1-p(t,gr+.25,.2),2)}"`) }
+  for(let i=0;i<8;i++){ const k=pop(t,gr+.45+i*.055,.28); if(k>0) g+=PG(slots[i][0]+TW/2-34,slots[i][1]-TH/2+34,k*1.0,ICO.check) }
+  g+=tx(540,300,'Top of every email: no buy button',{fs:36,c:GREY,a:'middle',op:p(t,gr+.3,.25)});
+  // bottom zone: the rule
+  const k0=pop(t,ru,.28); if(k0>0) g+=pill(500,1178,'Their one rule',{fs:40,s:k0});
+  if(t>=by){ const k=pop(t,by,.28),x=eo(p(t,bt,.22)); g+=PG(430,1330,k*1.25,rr(-170,-52,340,104,52,`fill="#fff" stroke="${INK}" stroke-width="4" stroke-dasharray="14 10"`)+tx(0,20,'Buy now',{fs:56,a:'middle',c:x>.5?GREY:INK})+(x>0?`<path d="M-200 0 H${F(-200+400*x)}" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>`:''),{r:-3}) }
+  const ke=pop(t,ev,.3); if(ke>0) g+=pill(808,1318,'Ever',{fs:64,fill:G1,c:'#fff',stroke:null,s:ke,r:6});
+  g+=tx(500,1532,'Real Graza emails. Source: reallygoodemails.com',{fs:28,c:GREY,a:'middle',op:p(t,gr+.5,.25)});
+  return ['',g] }
+cue(T0('m5')-.02,'whoosh',.65);cue(w('m5','one')-.04,'pop2',.7);cue(w('m5','buy')-.04,'pop',.8);cue(w('m5','button')+.02,'marker',.6);cue(w('m5','at')-.02,'tick',.8);cue(w('m5','of')-.02,'whoosh2',.6);cue(w('m5','of')+.42,'keys',.6);cue(w('m5','ever')-.03,'pop3',.9);
+// long game (LG) + discount (DC)
+function scLong(t){ const a=WIN[3][0],e=T0('m7'); if(t<a||t>=e+.25)return ['','']; const o=tr(t,a,e+.02,{dy:0,uy:1200,dout:.2}); if(!o)return ['','']; let g='';
+  const d0=w('m6','stronger')-.08,d1=w('m6','for',1)-.04,d2=w('m6','game')+.25, pr=.42*eo(p(t,d0,.75))+.58*eio(p(t,d1,d2-d1)), WW=1900,base=842,top=330;
+  const fy=u=>base-(base-top)*(Math.exp(2.6*u)-1)/(Math.exp(2.6)-1), tipx=110+WW*pr, cam=Math.max(0,tipx-760);
+  let d=`M${110-cam} ${base}`,pts=''; const N=120; for(let i=0;i<=N;i++){ const u=pr*i/N; pts+=` L${F(110+WW*u-cam)} ${F(fy(u))}` }
+  g+=`<path d="${d+pts} L${F(tipx-cam)} ${base} Z" fill="${MINT}" fill-opacity=".55"/><path d="M${F(110-cam)} ${fy(0)}${pts}" fill="none" stroke="${G1}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 ${base} H1020" stroke="${INK}" stroke-width="3"/>`;
+  const LB=[[0,'Week 1'],[.16,'Month 3'],[.36,'Year 1'],[.62,'Year 2'],[.9,'Year 3']]; LB.forEach(([u,s])=>{const x=110+WW*u-cam; if(x>40&&x<1040) g+=`<path d="M${F(x)} ${base} v16" stroke="${INK}" stroke-width="3"/>`+tx(x,base+52,s,{fs:30,c:GREY,a:'middle'})});
+  for(let i=1;i<=26;i++){ const u=i/27; if(u>pr)break; const x=110+WW*u-cam; if(x<30||x>1050)continue; const k=pop(t,0,1)*cl((pr-u)*40); g+=PG(x,fy(u)-44,k,PG(0,0,1.15,rr(-19,-13,38,26,4,`fill="#fff" stroke="${G1}" stroke-width="3.5"`)+`<path d="M-17 -10 L0 4 L17 -10" fill="none" stroke="${G1}" stroke-width="3.5" stroke-linejoin="round"/>`)) }
+  g+=`<circle cx="${F(tipx-cam)}" cy="${F(fy(pr))}" r="17" fill="${G1}"/><circle cx="${F(tipx-cam)}" cy="${F(fy(pr))}" r="30" fill="none" stroke="${G1}" stroke-width="3" opacity=".35"/>`;
+  g+=tx(92,300,'Customers who stay',{fs:34,c:GREY,op:p(t,a+.15,.2)*(1-p(t,d1,.25))})+tx(1000,300,'Illustration',{fs:28,c:'#9AA29C',a:'end',op:p(t,a+.3,.2)});
+  const k1=pop(t,d0+.1,.3)*(1-p(t,d1+.1,.2)); if(k1>0)g+=pill(330,420,'Stronger retention',{fs:50,fill:MINT,stroke:null,s:k1});
+  const k2=pop(t,w('m6','long')-.06,.32); if(k2>0)g+=pill(Math.min(760,tipx-cam-190),fy(pr)-96<300?300:fy(pr)-96,'The long game',{fs:58,fill:G1,c:'#fff',stroke:null,s:k2});
+  // conveyor of real emails
+  const sp=300,x0=(t-a)*sp; for(let i=0;i<7;i++){ const x=((i*236-x0)%(7*236)+7*236)%(7*236)-150; im('cv'+i,x,1322+o.y+Math.max(0,300*(1-eo(p(t,a+.05+i*.03,.4)))),200,300,{rad:14,o:o.o}) }
+  g+=tx(540,1535,'Email after email',{fs:32,c:GREY,a:'middle',op:p(t,d0,.3)});
+  return ['',G(o,g)] }
+cue(WIN[3][0]+.1,'pop',.6);cue(w('m6','stronger')-.08,'riser',.4);cue(w('m6','stronger')+.02,'pop2',.8);cue(w('m6','for',1)-.04,'whoosh2',.5);cue(w('m6','long')-.06,'pop',.95);cue(w('m6','game')+.2,'tick',.7);
+const DSUB=['20% OFF everything','LAST CHANCE: 20% OFF','Extra 15% OFF today','FLASH SALE: 30% OFF','Your code inside: 25% OFF','48 hours only: 20% OFF'];
+function scDisc(t){ const a=T0('m7')-.02,e=T0('m8'); if(t<a||t>=e+.02)return ['','']; let T='',B=''; const fl=eo(p(t,a,.85)),off=2200*(1-fl),cd=w('m7','discount')-.04;
+  [150,320,490,660,830].forEach((y,i)=>{T+=inboxRow(y+off,150,{n:(i*3)%5,sub:DSUB[i],time:['9:02','8:40','8:15','7:30','Mon'][i]})});
+  for(let j=1;j<=14;j++){ const y=150-170*j+off; if(y>-90&&y<990)T+=inboxRow(y,150,{n:j%5,sub:DSUB[j%6]}) }
+  [1185,1355,1525,1695,1865].forEach((y,i)=>{B+=inboxRow(y+off,150,{n:(i+1)%5,sub:DSUB[(i+5)%6],time:['Mon','Sun','Sun','Sat','Fri'][i]})});
+  for(let j=1;j<=14;j++){ const y=1185-170*j+off; if(y>1010&&y<2010)B+=inboxRow(y,150,{n:(j+2)%5,sub:DSUB[(j+2)%6]}) }
+  let g=ZC+`<g clip-path="url(#czT)">${T}</g><g clip-path="url(#czB)">${B}</g>`;
+  const k=pop(t,cd,.3); if(k>0) g+=PG(540,575,k,rr(-330,-92,660,184,24,`fill="#fff" stroke="${INK}" stroke-width="5" stroke-dasharray="20 13"`)+tx(0,-22,'CODE',{fs:34,c:GREY,a:'middle',ls:6})+tx(0,58,'SAVE20',{fs:104,a:'middle',ls:-2}),{r:-6});
+  return ['',g] }
+cue(T0('m7')-.02,'whoosh',.7);cue(w('m7','most')+.05,'keys',.55);cue(w('m7','only')+.02,'tick',.7);cue(w('m7','discount')-.04,'slap',1);cue(w('m7','code')+.05,'pop3',.7);
+// audit (AU)
+function skEmail(cx,cy,o={}){ return PG(cx,cy,o.s??1,rr(-125,-210,250,420,18,`fill="#fff" stroke="${LINE}" stroke-width="2.5"`)+rr(-40,-186,80,14,7,`fill="#CDD3CB"`)+rr(-103,-152,206,150,12,`fill="${o.c||MINT}"`)+rr(-103,22,206,12,6,`fill="#D5DAD3"`)+rr(-103,48,160,12,6,`fill="#D5DAD3"`)+rr(-103,74,190,12,6,`fill="#D5DAD3"`)+rr(-60,118,120,44,22,`fill="${INK}"`),{r:o.r||0}) }
+function scAudit(t){ const a=WIN[4][0]; if(t<a)return ['','']; const o=tr(t,a,1e9,{dy:0}); let g=''; const xs=[250,540,830],cs=[MINT,SOFT,'#DFF3DC'],rs=[-4,0,4],lab=['Flows','Campaigns','Voice'],ck=[w('c1','your')+.02,w('c1','retention')-.02,w('c1','channel')-.02];
+  const cards=xs.map((x,i)=>{const k=eo(p(t,a+.1+i*.08,.36)); return skEmail(x,560+900*(1-k),{c:cs[i],r:rs[i]*k})}).join(''); g+=cards;
+  xs.forEach((x,i)=>{ const k=pop(t,ck[i],.3); if(k>0)g+=PG(x+92,392,k*1.25,ICO.check)+tx(x,848,lab[i],{fs:38,a:'middle',op:p(t,ck[i],.15)}) });
+  const m0=w('c1','through')-.06,m1=w('c1','for')-.02,u=eio(p(t,m0,m1-m0)),lx=L(120,880,u),ly=560-70*Math.sin(u*Math.PI*2)-30,lk=pop(t,m0-.12,.3)*(1-p(t,m1+.25,.2));
+  if(lk>0){ g+=`<defs><clipPath id="lens"><circle cx="${F(lx)}" cy="${F(ly)}" r="118"/></clipPath></defs><g clip-path="url(#lens)"><circle cx="${F(lx)}" cy="${F(ly)}" r="118" fill="#fff"/><g transform="translate(${F(lx)},${F(ly)}) scale(1.7) translate(${F(-lx)},${F(-ly)})">${cards}</g></g>`+PG(lx,ly,lk,`<circle r="118" fill="none" stroke="${G1}" stroke-width="15"/><path d="M86 86 L168 168" stroke="${G1}" stroke-width="30" stroke-linecap="round"/><path d="M-78 -40 a88 88 0 0 1 50 -44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".9"/>`) }
+  const pk=pop(t,a+.2,.34); g+=pill(500,1262,'Comment AUDIT',{fs:74,fill:MINT,stroke:null,icon:ICO.chat,s:pk,ls:-2});
+  const fr=w('c1','free')-.04,fk=pop(t,fr,.32); g+=tx(500,1392,'Free retention channel audit',{fs:44,a:'middle',op:p(t,a+.5,.25)}); if(fk>0)g+=pill(880,1150,'Free',{fs:56,fill:G1,c:'#fff',stroke:null,s:fk,r:8});
+  const lg=p(t,a+.7,.3); im('pres',500,1492,210,38,{bd:0,rad:0,o:lg,f:'brightness(0)',pos:'50% 50%',bg:'transparent'});
+  return ['',G(o,g)] }
+cue(WIN[4][0]+.2,'pop',.9);ck0=[w('c1','your')+.02,w('c1','retention')-.02,w('c1','channel')-.02];cue(w('c1','through')-.18,'shimmer',.5);ck0.forEach((x,i)=>cue(x,['tick','tick2','tick'][i],.85));cue(w('c1','free')-.04,'pop3',1);
+// ---------- captions
+function caption(t,onCard){ const c=$('cap'); let cur=null; for(const q of CAPS){ if(t>=q[0]&&t<q[1]){cur=q;break} } const qs=w('st',"won't")-.2; if(!cur||(t>=qs&&t<T0('m1'))){c.style.display='none';return false}
+  const k=p(t,cur[0],.09); c.style.display='block'; c.textContent=cur[2]; c.style.color=onCard?INK:'#fff'; c.style.opacity=F(k,3); c.style.transform=`translate(0,${F(CY-34+10*(1-eo(k)),2)}px) scale(${F(.96+.04*eo(k),4)})`; return true }
+// ---------- render
+function render(t){ for(const k in IM)IM[k].u=0; for(const k in PL)PL[k].u=0; $('pgv')._u=0;
+  const cy=cardY(t), card=$('card'); if(cy==null){card.style.display='none'} else { card.style.display='block'; card.style.transform=`translate(0,${F(cy,2)}px)` }
+  const onCard=cy!=null&&cy<CY-40&&cy+1920>CY+40;
+  const [l0,l1]=faceLayer(t); $('lv0').innerHTML=l0; $('lv1').innerHTML=l1;
+  let c0='',c1='';
+  if(cy!=null){ for(const f of [scP,scE1,scPage,scInbox,scStats,scLetter,scBefore,scVoice,scRule,scLong,scDisc,scAudit]){ const r=f(t); c0+=r[0]; c1+=r[1] } }
+  $('cv0').innerHTML=c0; $('cv1').innerHTML=c1;
+  for(const k in IM)if(!IM[k].u)IM[k].d.style.display='none'; for(const k in PL)if(!PL[k].u)PL[k].d.style.display='none'; if(!$('pgv')._u)$('pgv').style.display='none';
+  const has=caption(t,onCard); $('band').style.display=(has&&!onCard)?'block':'none' }
+
+function sig(){ let h=2166136261>>>0; const eat=x=>{for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0}};
+  eat($('lv0').innerHTML);eat($('lv1').innerHTML);eat($('cv0').innerHTML);eat($('cv1').innerHTML);eat($('card').style.cssText);eat($('cap').style.cssText+$('cap').textContent);eat($('band').style.cssText);eat($('pgv').style.cssText+pg.style.cssText);
+  for(const k in IM)eat(IM[k].d.style.cssText+IM[k].i.style.cssText); for(const k in PL)eat(PL[k].d.style.cssText);
+  pg.querySelectorAll('s,i').forEach(e=>eat(e.style.cssText)); return h }
+window.rs=t=>{render(t);return sig()};
+window.ready=(async()=>{ await document.fonts.load('500 40px SS'); await document.fonts.load('27px "Liberation Sans"'); await document.fonts.load('bold 27px "Liberation Sans"'); await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode().catch(e=>console.log('img fail',i.src)))); $('pgv').style.display='block'; measure(); $('pgv').style.display='none'; render(0) })();
+</script></body></html>

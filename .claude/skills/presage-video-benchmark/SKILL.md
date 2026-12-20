@@ -50,12 +50,100 @@ Every headshot reel follows these six stages in this order. Each stage ends with
 
 ### Stage 5 in detail: the build
 - **Face or visual:** the face is on screen for the hook, the lines Sanjay marks as emphasis, and the ending. Everything he explains, and every stretch where his eyes are off the camera (reading the laptop), is covered by a full-screen visual. On a 72 s reel the face had about 17 s.
-- **Framing:** closer than the camera frame. Base 1.2x, punch-ins 1.3 to 1.4x on emphasis words, 1.5x at most on the closing line. Hard cut to each new zoom, then a slow 2 to 3% push.
+- **Framing:** closer than the camera frame. Base 1.2x, punch-ins 1.3 to 1.4x on emphasis words, 1.5x at most on the closing line. Hard cut to each new zoom, then a slow 2 to 3% push. From 20 Dec 2026 headshot reels use the tighter crop in Part 0A (chin fixed, base 1.75x to 1.88x).
 - **Emphasis is made with visuals, never with the music.** A big caption, a punch-in, or a full-frame moment (the no-entry sign landing on a dashboard). The music stays level.
 - **Each visual shows the mechanism of its line** so it reads with the sound off. Example: money leaves "YOUR MONEY", goes to "META ADS", comes back into the email tile, and the label flips to "EMAIL REVENUE".
-- **Captions** follow Part 5. On visuals they sit under the graphic; the graphic does not repeat the caption's sentence.
+- **Captions** follow Part 5 and Part 0A. On white cards the caption line stays at the centre of the frame with the graphic above and below it; the graphic does not repeat the caption's sentence.
 - **Labels inside graphics** are at least 22 px in a 1080-wide frame, or a phone cannot read them.
 - Render overlays to their own files first and composite in one pass (`examples/retention-reel/render.js`). Preview stills at every beat before the full render.
+
+---
+
+## Part 0A. Headshot reel system (Sanjay's standing rules, 20 Dec 2026)
+
+These rules came out of the Graza email reel: three versions and one long change list. Sanjay's words: "I can't keep on instructing you." So they apply to every headshot reel from now on without him repeating them. Where an older line in this rulebook says something different, this part wins. The working build, with every script, is in `examples/graza-reel/`.
+
+### The rules that are never broken
+
+1. **No footage of Sanjay looking down. Not one clip.** He called it "very unprofessional". Measure it with the gaze scripts. Do not judge it by eye.
+2. **Sound is its own layer and it never stops.** Build the voice track first, from the best takes. The picture sits on top. When his head is about to drop, the picture cuts to a graphic 0.1 to 0.2 s earlier and the voice carries on underneath. A line that was only ever read head-down is still used for sound and is fully covered by a graphic.
+3. **Best complete takes only.** A phrase is never cut in the middle and never patched from two takes. If a take stumbles inside the phrase, use another take where he finished the whole thing. An audible cut is a failed edit.
+4. **Captions sit at the centre of the frame**: centred, white on footage, ink on white cards, two or three words at a time. **Never a drop shadow, stroke, glow or box on any text, "even by mistake".** The only help allowed is a faint dark band behind the caption line on footage: full width, soft top and bottom, 5 to 15% opacity.
+5. **Every graphic is on a clean white background.** This replaces the dark graphics look for headshot reels.
+6. **Graphics are built from the brand's real material**: its real emails, its real product photos, the real text of the email being discussed. Never a recreated logo and never a generated brand image. A mock-up is allowed only for something generic (a made-up discount email from no one) and is never passed off as the brand's.
+7. **Motion is Seed and Magic Mind**: things slide up into the screen with motion blur, on a whoosh. Emails stack, inbox rows flow, counters roll, one email scales down to reveal a grid. A plain fade-in of a flat chart is "pretty plain" and gets rejected.
+8. **Colour is approved on one frame first.** Nothing else is built until he says yes. Then the same chain goes on every face clip, and grain goes on top of the whole video, graphics included.
+9. **The face is tight, clear and in focus**, cropped like the reference headshots. Nothing sits on the face.
+10. **The CTA starts on camera and ends on a white card.** He says the first words to camera ("Comment AUDIT and I'll"), then the card shows the offer as a motion graphic. The reel never ends on a looking-down clip.
+11. **Always send the file.** A finished video is sent as a file in the chat with its report, never just described.
+
+### Takes and gaze
+
+- Scan the full recordings first (`gaze_full.py`, 5 fps) and print every camera-facing stretch with the words said in it. Facing means nose ratio at or under 0.47 and eye-look-down at or under 0.45. This list decides which lines can show his face.
+- Then measure the chosen face takes at 30 fps (`gaze_takes.py`) to find the frame the head drops. The cut-away goes 0.1 to 0.2 s before it.
+- For each line pick the take in this order: the whole phrase is clean, the wording is on script, he faces the camera. A clean head-down take beats a camera-facing take with a stumble.
+- In the report, tell Sanjay which lines had no clean camera-facing take. Re-recording those to camera is the only way to get more face time.
+- **Speed is set by Sanjay per job.** Graza: 1.4x up to "It went to everyone who'd ordered in the last 60 days", 1.2x after. One slow line may be sped up to match its neighbours (1.3x was used once) so the flow is even. Gaps between phrases stay at 0.1 to 0.26 s.
+- A splice inside a take (to remove a kill-list word such as "actually") is made only at an energy minimum, then checked with `check_joins.py`.
+- When Sanjay strikes a scripted line, do not replace it with new voice. Graza: the spoken brand intro was removed and the brand is introduced by a lower-third card instead (real product photo, name, one-line descriptor, two facts taken from the brand's own email).
+- iPhone footage is 10-bit HLG. Tonemap before anything else: `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`.
+
+### Picture
+
+- **Framing:** the chin is fixed at 48.7% of the frame height (y 935 of 1920) and the eyes land near 37%. Base zoom is 1.75x to 1.88x of the camera frame. Consecutive clips alternate between two zooms so every cut changes size. Punch in 5 to 10% on the key word. A slow 2% push runs inside every clip.
+- **Zoom where attention drops**, and always inside the first 3 s.
+- **On camera:** small inserts sit under the caption, over the chest (58 to 78% of the height): a brand card, a notification toast, a pill label, a row of tiles. They pop in on the spoken word.
+- **Off camera:** a full-screen white card. It slides up in 0.24 s and leaves upward in 0.2 s.
+- **Card layout (1080×1920):** top zone y 240 to 890, caption line centred at y 1000, bottom zone y 1110 to 1540, source line near y 1530. Keep the right 12% of the bottom zone clear for the app's buttons.
+- **Type and colour:** Stack Sans at weight 500 or under. Ink `#0B0F0C` on white. Mint `#BDF7B9` is the accent, dark green `#1F4A30` for strong fills. Red only for a strike-through or a typo underline.
+- **No shadows anywhere in the layout.** Cards separate from white with a hairline border or a flat mint offset.
+- **Assets for these reels are the brand's real material.** Still map them first: script line, the real asset that shows it, where it came from. The dark 3D kit and its render gates in Part 3A are not used on white cards. The one place another typeface is allowed is a replica of the brand's own email, set in a plain system font so it reads as the real thing.
+- **Sources on screen:** every claim has a small source line. An illustrative curve is labelled "Illustration".
+- **Motion blur:** render six sub-frames per output frame across half a frame of time and average them (`render.js`).
+- **Grain:** 3%, strongest in the midtones, added after the composite.
+
+### Scene vocabulary (reuse and extend)
+
+| Line is about | Scene |
+|---|---|
+| What went wrong | Real product photos dropped on white as polaroids, each labelled with a problem from the brand's own words |
+| "No big discount, no polished design" | Three or four emails stacked on top of each other: generic discount mock-ups struck out, then the brand's own polished emails |
+| The exact email | The real text typeset as a page that scrolls, with highlights on the quoted lines and a counter rolling to the word count |
+| The subject line | Inbox rows flowing past, the brand's row lands and the subject types on |
+| Who it went to, open rate | A dot grid that fills, envelopes flying across, the figure rolling under it |
+| A customer quote | A mailbox, an envelope drops out and opens, the letter rises with an avatar and the quote typing word by word |
+| Before and after | Two bars, with a dashed bracket on the part that was "already there" |
+| A rule about their emails | One real email fills the frame, then scales down into a grid of real emails, each ticked |
+| The long game | A compounding curve with an email on every step, a conveyor of real emails under it |
+| "Most brands" | A grey inbox of discount subject lines and a dashed coupon |
+| The audit offer | Email cards, a magnifying glass passing over them, ticks landing |
+
+### Sound
+
+- Every animation in the graphics file calls `cue(t, name, gain)`, so the cue list comes from the same timeline as the picture. Export it with `dump.js`.
+- Prune to **one sound per action**: drop the whoosh on card exits, then keep the highest-priority cue inside any 0.33 s window. The result is about 1.2 sounds per second.
+- Palette: pops at three pitches, ticks at two, a flick, keys for typing, a soft bass-boosted whoosh on card entries, a paper slap for polaroids, a marker for strike-throughs, a mailbox and an envelope. No coin sounds.
+- Music sits 13 to 15 dB under the voice, no drums, with a 0.4 s stop before the closing line.
+- **Voice chain for a noisy phone recording:** denoise, high-pass at 70 Hz, a small low and presence lift, a gentle 1.6 to 1 compressor, a limiter. Keep the loudness range at 3 LU or more. A 3.5 to 1 compressor flattened it to 2.0.
+- **Master:** plain gain to -14 LUFS and a peak limiter. No dynamic normaliser.
+
+### Checks before delivery
+
+1. Stills at every beat before the full render. Compare one face still with the approved colour frame, by eye and by number.
+2. Contact sheets of the whole render at 2 fps, plus single frames around every card entry and exit.
+3. Frame count, loudness, join check, a transcript of the final file read against the script.
+4. `check_video.py --mode headshot`.
+
+**Benchmark gates that fail under these rules.** No threshold has been changed. Report each with its number and say why:
+- Face brightness and the three frame-brightness gates, when the grade Sanjay approved measures outside the bands (Graza: the approved frame itself reads skin luma 147 and median 100).
+- "Has a climax", because the headshot rule is an even level with no swell.
+- "Graphic background fully dark", in the modes that run it, because the cards are white on his instruction.
+
+Open question for Sanjay: should headshot mode skip the climax gate and accept an approved grade in place of the brightness bands?
+
+### The report that goes with the file
+
+Short and plain. What changed against his list. What could not be done and why. Which lines had no camera-facing take. Every on-screen claim that is not verified, with where the number came from. Anything illustrative or mocked up. That the sound was checked by measurement and transcript, not by ear. Any generation credits spent and the balance left.
 
 ---
 
@@ -129,6 +217,8 @@ Every headshot reel follows these six stages in this order. Each stage ends with
 - Never use more than one accent colour in a frame.
 
 ### Graphics colour (explainers, animation inserts)
+**Headshot reels use white cards instead (Part 0A, 20 Dec 2026).** The dark look below stays for explainers, brand films and motion pieces unless Sanjay says otherwise.
+
 - **Background:** completely dark, near black `#000000` to `#050607`. A faint hairline grid or very soft dark glass panels (`#0B0D0F` to `#16191C`) are allowed. No coloured backgrounds. Glow is allowed only where the kit in Part 3A has it: the chrome word, the glass tile rims and the one green stand-out symbol.
 - **Text:** off-white `#EEEEEE` to `#F7F4F8`. Secondary text is grey `#83888D` to `#C4C6C8`.
 - **One accent per piece**, used only on the thing that matters (the active word, the line being drawn, the key number):
@@ -295,7 +385,8 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 4. **Captions** (measured from Sanjay's two reference frames, 13 Dec 2026; sizes for a 1080-wide frame):
    - **Normal lines:** Stack Sans, weight 350, 68 px, tracking -4.5%, line height 0.96. Two to five words, one or two lines, shown as a whole phrase.
    - **Important lines:** weight 300, 124 px, tracking -4%, line height 0.84, up to three lines. Words appear one at a time on the spoken word. The key word is mint.
-   - White, centred, block centre at about 68% of the frame height (chest level). No box and no bar behind them. On footage only, a very soft drop shadow.
+   - White, centred. **No drop shadow, stroke, glow or box, ever** (Sanjay, 20 Dec 2026: "even by mistake"). On headshot reels the caption line sits at the centre of the frame (y 1000 of 1920) and the only help allowed is a faint dark band behind it, 5 to 15% opacity (Part 0A). On white cards the text is ink.
+   - Headshot reels from 20 Dec use one caption size: weight 500, 68 px, tracking -1.6 px, two or three words, one line.
    - Big captions are for the hook, the lines Sanjay names, and the closing call to action. Three to eight per reel.
    - Captions follow the recording and may tidy a spoken slip. They never repeat a headline that is already on screen.
 5. **Stats on footage:** a big number with a small line under it ("$360 / per customer") and an optional hand-drawn arrow. Use this sparingly.
@@ -380,7 +471,7 @@ Full detail is in `video-references/`. One line each on what we take from it:
 | 05 | Vector icon morph | Vector morph chain (circle → dot → icons → ring → zoom-through). One sound per shape on its frame, silence between, soft low plops, one big sub hit | Its pastel background |
 | 06 | Talking-head stills | Face brightest and warmest, the soft S curve, skin swatches, low background saturation, single-word captions, the big-number stat style | The rounded black title box (use only if Sanjay asks) |
 | 07 | Mortgage AI launch film (notes only) | The main explainer template, below | |
-| 08 | Seed + Magic Mind TOF breakdowns (notes only) | **The template for TOF headshot reels:** 5 s product hook with a rolling number, then the face, then proof inserts every 3–8 s showing the real emails, inbox stack and journey arc, then a "Send me a DM" pill. 1–3 word captions low on a black gradient. Cuts every about 2 s. Music bed about 92–103 BPM under the voice. About 5 sound effects per second, about 6 in the hook. See `video-references/08-…` | Peaks over 0 dBFS. Light Presage graphics (light only for a brand's own world) |
+| 08 | Seed + Magic Mind TOF breakdowns (notes only) | **The template for TOF headshot reels:** 5 s product hook with a rolling number, then the face, then proof inserts every 3–8 s showing the real emails, inbox stack and journey arc, then a "Send me a DM" pill. 1–3 word captions. Cuts every about 2 s. Music bed about 92–103 BPM under the voice. See `video-references/08-…`. From 20 Dec 2026: white graphics, captions at the centre, and the motion vocabulary in Part 0A | Peaks over 0 dBFS. Its sound-effect density (ours is one sound per action) |
 
 **Reference 07 in detail.** A launch film for a mortgage product, 74 s, 16:9.
 
@@ -409,6 +500,8 @@ Full detail is in `video-references/`. One line each on what we take from it:
 4. Add one row here.
 
 The rules above still apply.
+
+**Reference 10 (20 Dec 2026, notes only):** two headshot reel screenshots for crop and colour, a colour-reference portrait, and Sanjay's image of Graza's real plain-text apology email. Take: the tight headshot crop, a warm sun-lit grade with lifted shadows and grain, and the rule that the real email is shown as itself. The email was re-typeset from his image so it can scroll and highlight. Don't take: anyone's artwork or audio.
 
 **Reference 09 (13 Dec 2026, notes only):** a Magic Mind customer-journey reel plus two caption frames. Take: the caption sizes and spacing in Part 5, the mix of big and small captions, and soft click and pop sounds. Don't take: its audio, its money sounds, its light backgrounds.
 
@@ -446,13 +539,15 @@ Any FAIL means the video is rejected. Fix it and re-run. Never loosen a threshol
 Claude reviews the full render frame by frame from contact sheets, and the audio from the spectrogram and onsets. Tick every item in the report:
 
 - [ ] The six stages of Part 0 were followed in order: the join check passed, and the colour was approved by Sanjay on a single frame before it was applied.
+- [ ] Headshot reels: no frame shows Sanjay looking down (gaze numbers in the report), the voice track has no audible cut, and every rule in Part 0A holds.
+- [ ] No drop shadow, stroke or box on any text.
 - [ ] The asset report from Part 3A passed before editing began, and every asset in the render is from the kit.
 - [ ] Font is Stack Sans Headline throughout. No mono-caps label style, no weights of 600 or above.
 - [ ] None of the banned chrome from Part 3.
 - [ ] Copy follows Part 2 (founder tone, 1–4 words per beat, real or "Say…" numbers, sources shown).
 - [ ] Every mid-explanation animation matches the exact line being said and is framed close.
 - [ ] Objects flow into each other and the camera follows. No unrelated cuts.
-- [ ] Graphics on a fully dark background, one accent, clean and minimal.
+- [ ] Graphics on a fully dark background (white cards on headshot reels, Part 0A), one accent, clean and minimal.
 - [ ] Footage grade: soft S (not crushed), even natural light across the frame (no face spotlight), skin warm and similar to the swatches.
 - [ ] Music has build, a low point or pause, a climax and a final hit, and is real produced music. Strings layer where the brief calls for intensity.
 - [ ] One sound per object on its frame, silence between, big hits only on big moments.
