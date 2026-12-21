@@ -33,7 +33,8 @@ CL=[('h1',0,1.75,[(wt('h1','saved')-.04,.05),(wt('h1','christmas')-.04,.10)],Non
     ('m6',1,1.75,[(wt('m6','brand')-.04,.06)],49.25),
     ('m8',0,1.75,[],None),('m8c',0,1.88,[],None),('m8b',0,1.76,[],CUT['m8b']),
     ('m9',0,1.78,[(wt('m9','but')-.04,.07)],CUT['m9']),
-    ('c1',0,1.86,[(wt('c1','audit')-.06,.05)],63.98)]
+    ('m10',0,1.86,[],None),('m10',1,1.76,[(wt('m10','support')-.04,.06)],None),
+    ('c1',0,1.86,[(wt('c1','audit')-.06,.05)],WIN[4][0]+.36)]
 def gz(k,ta,tb):
     rows=[r for key,v in G30.items() if key[0]==k for r in v if r[1] is not None and ta<=r[0]<=tb and r[1]<0.47]
     a=np.array([r[4:8] for r in rows]); return np.median(a,0)   # eye x, eye y, eye-chin, face width
@@ -71,7 +72,7 @@ def face_needed(n):
 byn={}
 for c in clips:
     for n in range(c['n0'],c['n1']): byn[n]=c
-PUSH=(math.ceil(CUT['m9']*FPS-1e-6), [c for c in clips if c['sid']=='c1'][0]['n0'])
+PUSH=(math.ceil(CUT['m9']*FPS-1e-6), [c for c in clips if c['sid']=='m10'][0]['n0'])
 print('push frames',PUSH,'total',TOT)
 sem=threading.Semaphore(24)
 def jobs():
@@ -117,7 +118,7 @@ if __name__=='__main__':
     ov=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i','ovs.txt','-fps_mode','passthrough','-f','rawvideo','-pix_fmt','bgra','-'],stdout=subprocess.PIPE,bufsize=W*H*4)
     out=None
     if only is None: out=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf','16','-maxrate','15M','-bufsize','30M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','video.mp4'],stdin=subprocess.PIPE)
-    cB=[c for c in clips if c['sid']=='c1'][0]; Bf=one(cB,cB['n0']) if (only is None or any(PUSH[0]<=q<PUSH[1] for q in only)) else None
+    cB=[c for c in clips if c['sid']=='m10'][0]; Bf=one(cB,cB['n0']) if (only is None or any(PUSH[0]<=q<PUSH[1] for q in only)) else None
     last=None; lastn=0; black=np.zeros((H,W,3),np.uint8); n=0; miss=0
     with Pool(4) as pool:
         for fr in pool.imap(proc,jobs(),chunksize=1):

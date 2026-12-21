@@ -27,6 +27,7 @@ S=[
 ('m8c','F','a',[(160.90,162.52)],"your customers stay for longer,",1.3,None,.05),
 ('m8b','F','a',[(174.03,175.33)],"and they forgive when you slip.",1.2,175.22,.10),
 ('m9','F','a',[(196.46,201.48)],"You don't have to write every single email yourself, but every email should feel and sound like you.",1.2,201.14,.10),
+('m10','F','a',[(233.72,235.02),(238.14,241.10)],"And when things are tough, your customers are the ones who support you first.",1.2,None,.10),
 ('c1','F','a',[(275.80,279.24)],"Comment AUDIT and I'll go through your brand's retention channel for free.",1.2,None,.14)]
 SPOV=json.load(open('spov.json')) if os.path.exists('spov.json') else {}
 PRE=0.06; MINSIL=30; KEEP=0.075

@@ -123,7 +123,12 @@ These rules came out of the Graza email reel: three versions and one long change
 - Every animation in the graphics file calls `cue(t, name, gain)`, so the cue list comes from the same timeline as the picture. Export it with `dump.js`.
 - Prune to **one sound per action**: drop the whoosh on card exits, then keep the highest-priority cue inside any 0.33 s window. The result is about 1.2 sounds per second.
 - Palette: pops at three pitches, ticks at two, a flick, keys for typing, a soft bass-boosted whoosh on card entries, a paper slap for polaroids, a marker for strike-throughs, a mailbox and an envelope. No coin sounds.
-- Music sits 13 to 15 dB under the voice, no drums, with a 0.4 s stop before the closing line.
+- **Level order, always (Sanjay's rule, 21 Dec 2026): voice on top of everything, sound effects much louder than the music, music lowest.** Measure it, don't guess:
+  - Voice about -16 LUFS.
+  - Music about -34 LUFS, which is 18 dB under the voice. This replaces the older "13 to 15 dB under".
+  - Each effect's loudest 50 ms sits at least 10 dB above the music's typical level (median of 0.4 s windows) and stays under the voice.
+  - If the music track has loud and quiet passages, level it first (slow 3 s gain rider) so a loud bar never climbs over an effect.
+- Music has no drums and a 0.4 s stop before the closing line. Violin or a small string duet was asked for on the Graza reel (21 Dec 2026). A library track under a Creative Commons licence needs its credit line in the post caption, so say so in the delivery message.
 - **Voice chain for a noisy phone recording:** denoise, high-pass at 70 Hz, a small low and presence lift, a gentle 1.6 to 1 compressor, a limiter. Keep the loudness range at 3 LU or more. A 3.5 to 1 compressor flattened it to 2.0.
 - **Master:** plain gain to -14 LUFS and a peak limiter. No dynamic normaliser.
 
@@ -406,7 +411,7 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 - **AI voice** only when there's no recording. It should be clear, close and calm (references 02 and 07): an even pace with short phrases and pauses the visuals fill. Pick a mid or light voice for bright pieces, and a deep calm voice for serious explainers.
 
 ### Music (Sanjay's direction)
-- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** music is soft and low under the voice (about 15 dB under the speech). Use felt or electric piano, a warm pad and legato strings, with no drums. This overrides "never too low" below for headshot reels.
+- **Talking-head TOF reels (Sanjay's rule, Dec 2026):** music is soft and low under the voice (about 18 dB under the speech since 21 Dec 2026, and always quieter than the sound effects). Use felt or electric piano, a warm pad and legato strings, with no drums. This overrides "never too low" below for headshot reels.
 - **No swell on the climax (13 Dec 2026).** Sanjay called it unnecessary. The level stays even; the only event is a short stop before the closing line.
 - **It must still be interesting (13 Dec 2026).** A flat pad and arpeggio was rejected as boring. Give it movement without drums: a plucked melody that changes between sections, pizzicato off-beats with a short answer every fourth bar, and a bass line that moves. See `examples/retention-reel/music3.py`.
 - **Never:** isolated, thin, random, dull or too slow. No generic loop that never changes.
@@ -440,6 +445,7 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
 
 ### Mix
 - Voice on top at all times. Duck the music lightly under speech (3–6 dB), never hard.
+- **Headshot reels (21 Dec 2026):** voice, then sound effects, then music. The effects are clearly louder than the music. Numbers are in Part 0A, Sound.
 - Final master: **−14 LUFS integrated (±1), true peak ≤ −1 dBTP, loudness range 3–10 LU.** No dead air longer than 1.5 s except the deliberate stop.
 
 ---

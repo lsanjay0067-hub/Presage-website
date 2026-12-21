@@ -22,20 +22,20 @@ S['flick']=ld(R+'flick.wav'); S['keys']=fade(ld(R+'keys.wav')[:int(.75*SR)],0,.1
 wh=shelf(ld(R+'whoosh.wav'),130,7); wh/=np.abs(wh).max(); S['whoosh']=fade(wh[:int(.9*SR)],0.02,.3); S['whoosh2']=fade(pitch(wh,4)[:int(.5*SR)],0.02,.2)
 S['send']=ld(R+'send.wav'); S['riser']=fade(ld(R+'riser.wav')[:int(1.0*SR)],.2,.25)
 S['slap']=ld('snd/slap.wav'); S['marker']=fade(ld('snd/marker.wav')[:int(.42*SR)],0.01,.1); S['mailbox']=ld('snd/mailbox.wav'); S['envelope']=fade(ld('snd/envelope.wav')[:int(1.0*SR)],0.01,.2); S['shimmer']=fade(ld('snd/shimmer.wav'),0.01,.4)
-GAIN=dict(pop=.26,pop2=.22,pop3=.26,tick=.15,tick2=.13,flick=.15,keys=.24,whoosh=.20,whoosh2=.11,send=.16,riser=.07,slap=.30,marker=.07,mailbox=.17,envelope=.30,shimmer=.12)
+GAIN=dict(pop=.26,pop2=.22,pop3=.26,tick=.15,tick2=.13,flick=.15,keys=.24,whoosh=.20,whoosh2=.15,send=.16,riser=.07,slap=.30,marker=.10,mailbox=.17,envelope=.30,shimmer=.12)
 LEAD=dict(whoosh=.10,whoosh2=.06,flick=.02,keys=.03,riser=.6)
 PRI=dict(mailbox=3,envelope=3,slap=2.2,marker=1.6,pop=2,pop2=2,pop3=2,tick=2,tick2=2,flick=1.8,whoosh=1.9,keys=1.7,send=1.7,shimmer=1.5,riser=1.2,whoosh2=1.0)
 ex=[b-.02 for a,b in TL['WIN'] if b<1e8]
 C=[c for c in TL['CUES'] if not (c[1]=='whoosh2' and any(abs(c[0]-e)<.01 for e in ex))]
 C.sort(key=lambda c:-(PRI[c[1]]+c[2]*.5)); keep=[]
-MINGAP=0.33
+MINGAP=0.33; SFXG=1.45   # effects sit well above the music (Sanjay, 21 Dec): voice > effects > music
 for c in C:
     if all(abs(c[0]-k[0])>=MINGAP for k in keep): keep.append(c)
 keep.sort(); print(len(TL['CUES']),'cues ->',len(keep),'kept, %.2f per s'%(len(keep)/T))
 from collections import Counter; print(Counter(k[1] for k in keep))
 sfx=np.zeros(int((T+1.5)*SR),np.float32)
 for t,k,g in keep:
-    x=S[k]*GAIN[k]*g; i=int(max(0,t-LEAD.get(k,0))*SR); x=x[:len(sfx)-i]; sfx[i:i+len(x)]+=x
+    x=S[k]*GAIN[k]*g*SFXG; i=int(max(0,t-LEAD.get(k,0))*SR); x=x[:len(sfx)-i]; sfx[i:i+len(x)]+=x
 sf.write('sfx.wav',sfx[:int(T*SR)],SR); json.dump(keep,open('cues_kept.json','w'))
 # voice
 def lufs(path):
@@ -46,15 +46,19 @@ subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','cut.wav','-af','volu
 vI,vP=lufs('voice.wav'); print('raw I %.1f peak %.1f | voice I %.1f peak %.1f'%(rI,rP,vI,vP))
 v=ld('voice.wav',False)*10**((-16-vI)/20)
 # music: video t <-> music t+OFF
-OFF=4.0; subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(OFF),'-t','%.3f'%T,'-i','snd/music.mp3','-ac','2','-ar',str(SR),'mus_raw.wav'],check=True)
-mI,_=lufs('mus_raw.wav'); m,_sr=sf.read('mus_raw.wav'); m=m.astype(np.float32)*10**((-16-13.0-mI)/20)
+OFF=86.7; subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(OFF),'-t','%.3f'%T,'-i','snd/violin.mp3','-ac','2','-ar',str(SR),'mus_raw.wav'],check=True)
+m,_sr=sf.read('mus_raw.wav'); m=m.astype(np.float32)
+# slow leveller: hold the bed even (the piece swells late), 70% of the way to its median level, +-7 dB at most
+hp=SR//2; e=np.array([np.sqrt(np.mean(m[i:i+3*SR]**2))+1e-6 for i in range(0,len(m),hp)]); ed=20*np.log10(e); gd=np.clip((np.median(ed)-ed)*.7,-7,7)
+gcur=np.interp(np.arange(len(m)),np.arange(len(gd))*hp+1.5*SR,gd); m*=(10**(gcur/20))[:,None].astype(np.float32)
+sf.write('mus_lev.wav',m,SR,subtype='FLOAT'); mI,_=lufs('mus_lev.wav'); MUS=-34.0; m*=10**((MUS-mI)/20)
 n=int(T*SR); m=np.pad(m,((0,max(0,n-len(m))),(0,0)))[:n]; env=np.ones(n,np.float32)
 fi=int(.4*SR); env[:fi]=np.linspace(0,1,fi); fo=int(.9*SR); env[-fo:]*=np.linspace(1,0,fo)
-a=int((CUT['m9']-.05)*SR); b=int((SC['c1'][0]-.02)*SR); r=int(.07*SR); env[a:a+r]*=np.linspace(1,0,r); env[a+r:b]=0; env[b:b+r]*=np.linspace(0,1,r)
+a=int((SC['c1'][0]-.42)*SR); b=int((SC['c1'][0]-.02)*SR); r=int(.07*SR); env[a:a+r]*=np.linspace(1,0,r); env[a+r:b]=0; env[b:b+r]*=np.linspace(0,1,r)
 m*=env[:,None]
 v=np.pad(v,(0,max(0,n-len(v))))[:n]; s=np.pad(sfx,(0,max(0,n-len(sfx))))[:n]
 mix=m+(v+s)[:,None]; sf.write('mix_pre.wav',mix,SR,subtype='FLOAT'); sf.write('voice_lvl.wav',v,SR,subtype='FLOAT'); sf.write('music_lvl.wav',m,SR,subtype='FLOAT')
-print('music I %.1f -> %.1f ; stop %.2f-%.2f'%(mI,-31,CUT['m9']-.05,SC['c1'][0]))
+print('music I %.1f -> %.1f ; stop %.2f-%.2f'%(mI,MUS,SC['c1'][0]-.42,SC['c1'][0]))
 # master: plain gain to -14 LUFS, then a peak limiter at -1.5 dBFS (no dynamic normaliser)
 g=0.0
 for it in range(3):

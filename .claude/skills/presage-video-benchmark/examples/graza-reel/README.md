@@ -1,6 +1,6 @@
 # Graza email reel: the working build (20 Dec 2026)
 
-This is the build behind `graza_email_v3.mp4`, a 66.7 s headshot reel. It is the worked example for Part 0A of the rulebook. Copy the folder for a new headshot reel and change the script, the takes and the scenes.
+This is the build behind `graza_email_v4.mp4`, a 70.4 s headshot reel (v3 was 66.7 s; v4 added the date, customer icons, real emails over the face, a violin bed and one more closing line). It is the worked example for Part 0A of the rulebook. Copy the folder for a new headshot reel and change the script, the takes and the scenes.
 
 No media is stored here. The camera files, the brand's emails and photos, the font, the music and the sound effects stay outside the repo.
 
@@ -40,7 +40,7 @@ Every script runs from this folder. Paths to the camera files are constants at t
 | `comp.py` | Face clips, framing, grade, composite, grain, encode |
 | `aud.py` | Sound effects, voice, music, master |
 | `script.txt` | Voiceover and every on-screen line, for the benchmark |
-| `benchmark_report.md` | The automatic gates for v3 |
+| `benchmark_report.md` | The automatic gates for v4 |
 
 ## The approved look, in order
 
@@ -57,23 +57,40 @@ Every script runs from this folder. Paths to the camera files are constants at t
 
 Camera-facing takes existed for the hook, "the part people miss", the brand-channel line, the closing lines and the CTA. Every take of the plain-text email section, the 58% line, the "one rule" line and the "discount code" line was read head-down, so those are cards. Camera-facing retakes of the stats lines exist, but one restarts after "replied" and the other says "who would order in last 60 days", so the clean head-down take was used for sound and covered.
 
-Face time came to about 15.6 s of 66.7 s.
+Face time came to about 15.6 s of 66.7 s in v3. v4 adds 3.7 s more to camera ("when things are tough, your customers are the ones who support you first").
 
-## Benchmark result for v3
+## Benchmark result for v4
 
-15 of 22 automatic gates pass. The seven that fail, with the reason:
+17 of 22 automatic gates pass. The five that fail, with the reason:
 
 | Gate | Measured | Why |
 |---|---|---|
-| Face brightness | 145 (band 95 to 145) | The frame Sanjay approved measures 147 |
 | Skin saturation | 0.60 (band 0.28 to 0.58) | Face-only stills measure 0.56 to 0.58. The reading is lifted by warm food photos on the cards |
-| 25th percentile | 63 (band 8 to 45) | Approved frame measures 52. He asked for the shadows to be lifted |
-| Median | 96 (band 25 to 80) | Approved frame measures 100 |
-| 95th percentile | 220 (limit 215) | White insert cards over the face |
-| Shot rhythm | 0.75 s median (band 0.8 to 8) | Slide transitions are read as several cuts |
-| Has a climax | +1.5 dB at 28% | The headshot rule is an even level with no swell |
+| 25th percentile | 61 (band 8 to 45) | Approved frame measures 52. He asked for the shadows to be lifted |
+| Median | 95 (band 25 to 80) | Approved frame measures 100 |
+| 95th percentile | 218 (limit 215) | White insert cards over the face |
+| Has a climax | +1.6 dB at 26% | The headshot rule is an even level with no swell |
 
-No threshold was changed. These are reported to Sanjay with the numbers.
+No threshold was changed. These are reported to Sanjay with the numbers. (v3 passed 15 of 22: face brightness read 145 at the edge of its band and shot rhythm read 0.75 s.)
+
+## Sound levels in v4 (the 21 Dec rule: voice, then effects, then music)
+
+| Layer | Level |
+|---|---|
+| Voice | -16.0 LUFS |
+| Sound effects | loudest 50 ms of each, median -27.5 dBFS |
+| Music | -34.1 LUFS, 0.4 s windows median -39.3 dBFS |
+| Mix | -14.0 LUFS, true peak -1.7 dBTP, loudness range 3.0 LU |
+
+The effects sit about 12 dB over the music. The music is levelled with a slow 3 s gain rider first, so a loud bar never climbs over an effect. The track is a violin and cello duet from a Creative Commons library (CC BY 4.0), so the post caption needs its credit line.
+
+## Sources for the figures
+
+- Email sent December 2022. No source gives the day, so the card shows month and year only.
+- 78% open rate, 58% normal open rate, 35,544 recipients, 868 replies: Wall Street Journal, as quoted by PR Daily.
+- "11 month old 5 person business": the email's own text.
+- 835 words: one count says 835, another 834.
+- "No buy button at the top": the closest published wording is Klaviyo's case study, "keeping all calls to action below the fold".
 
 ## Mistakes made on the way (do not repeat)
 
@@ -83,3 +100,5 @@ No threshold was changed. These are reported to Sanjay with the numbers.
 - Chromium saves a fully opaque screenshot as an RGB PNG, which breaks the ffmpeg pipe mid-stream and drops frames. Keep one transparent pixel in the card (`clip-path` notch) so every frame is RGBA.
 - Images with a z-index painted over the SVG ticks and chips. Put `isolation:isolate` on the image layers.
 - Counters showed 0 before rolling. Start the roll when the block appears.
+- v3 showed You / Teammate / Writer cards on "every email should sound like you". He wanted the brand's real emails there. When a line is about emails, show the emails.
+- v3 had the music close to the effects. The order is voice, then effects, then music, with a clear gap between each.
