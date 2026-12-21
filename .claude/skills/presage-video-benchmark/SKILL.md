@@ -128,7 +128,7 @@ These rules came out of the Graza email reel: three versions and one long change
   - Music about -34 LUFS, which is 18 dB under the voice. This replaces the older "13 to 15 dB under".
   - Each effect's loudest 50 ms sits at least 10 dB above the music's typical level (median of 0.4 s windows) and stays under the voice.
   - If the music track has loud and quiet passages, level it first (slow 3 s gain rider) so a loud bar never climbs over an effect.
-- Music has no drums and a 0.4 s stop before the closing line. Violin or a small string duet was asked for on the Graza reel (21 Dec 2026). A library track under a Creative Commons licence needs its credit line in the post caption, so say so in the delivery message.
+- Music has no drums and a 0.4 s stop before the closing line. Violin or a small string duet was asked for on the Graza reel (21 Dec 2026). Sanjay approved the track used there: "Simple Duet" by Kevin MacLeod, a slow violin and cello duet, at -34 LUFS. A library track under a Creative Commons licence needs its credit line in the post caption, so say so in the delivery message.
 - **Voice chain for a noisy phone recording:** denoise, high-pass at 70 Hz, a small low and presence lift, a gentle 1.6 to 1 compressor, a limiter. Keep the loudness range at 3 LU or more. A 3.5 to 1 compressor flattened it to 2.0.
 - **Master:** plain gain to -14 LUFS and a peak limiter. No dynamic normaliser.
 
