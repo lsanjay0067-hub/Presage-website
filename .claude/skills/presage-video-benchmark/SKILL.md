@@ -408,6 +408,11 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
   - When the memo does have room noise or echo, or Sanjay asks for a cleaner voice, use the clean-up in Part 0, stage 3.
   - Speed is 1.2x (approved 13 Dec 2026; 1.3x was too fast). Use a formant-safe stretcher (Rubber Band R3 engine), with short equal-power crossfades (about 25 ms) at every cut.
   - Prove the sync: transcribe the camera audio and the memo with word timestamps, line them up, and check lip-sync on every camera clip after the cut. Never trust a single cross-correlation peak.
+- **Voice-only memos (no camera), approved chain, 27 Dec 2026.** Three heavier chains were rejected as "robotic" or "too AI" before this one was approved:
+  - Mono mix and a 70 Hz high-pass only. No noise reduction, no compressor, no loudness normaliser, no EQ matching beyond a very light cap (at most +4 dB above 500 Hz).
+  - Speed up in the time domain (ffmpeg `atempo`), never with a phase vocoder. Set the tempo per line from that line's own speaking rate (1.17 to 1.28) so the pace sounds even.
+  - Even out the level with a plain gain per line. Join lines with 35 ms crossfades and leave only a short breath (about 0.1 s) between sections. No gaps.
+  - Make it louder with plain volume and a peak limiter, nothing else. "Raise the volume, do not amplify the effect."
 - **AI voice** only when there's no recording. It should be clear, close and calm (references 02 and 07): an even pace with short phrases and pauses the visuals fill. Pick a mid or light voice for bright pieces, and a deep calm voice for serious explainers.
 
 ### Music (Sanjay's direction)
@@ -461,6 +466,15 @@ Labels on these are normal Stack Sans text. Klaviyo and Shopify appear by name o
    - Then sound effects from the event list, then the master to −14 LUFS.
 5. **Previews:** contact sheets at key beats, checked against this rulebook before the full render.
 6. **Benchmark:** run Part 9 and fix until it passes. Only then deliver.
+
+### Voiceover explainers with one continuous scene (leaky bucket, 27 Dec 2026)
+
+- **One metaphor, one scene.** The whole script plays on a single object (the bucket) that changes state. Labels name each part in the founder's words, and a black name tag lands when the Presage term is said.
+- **Keep the camera moving.** Push in on each section as it is named (each leak), hold, and pull back out when the level rises. Add a slow drift and moving water so no frame sits still. The header, the label column and the captions stay fixed on screen while the scene moves under them; leader lines follow the camera.
+- **Check the fixed type against every camera position.** A zoom can slide a bright object under the header or the caption. Preview each camera keyframe before the full render.
+- **Sound for this format:** paper sounds on camera moves and on anything made of paper (envelopes), a slap when a plug lands, a flick on each name tag, pops for holes. Still one sound per action.
+- **3D version:** render full-quality still plates in Blender Cycles (one physics run of the marbles; a plate with n marbles shows the n lowest), then move everything else in the compositor: marble sprites, plug passes, camera crop and the type overlay. A full per-frame 3D render takes many hours on this machine; plates take a few minutes each.
+- **Counters must add up.** "Poured in" is "stayed" plus "lost" on every frame.
 
 ---
 
